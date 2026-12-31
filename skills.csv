@@ -1,0 +1,329 @@
+type,name,category,description,upstream,license
+skill,api-and-interface-design,Vendored · open-source,"Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface.",addyosmani/agent-skills,MIT
+skill,api-security-testing,Vendored · open-source,"Security-test a REST, GraphQL, or gRPC API with Strix, autonomous agents that enumerate endpoints from an OpenAPI/GraphQL schema (or by crawling), then actually exploit the API-specific…",usestrix/strix,Apache-2.0
+skill,application-security-testing,Vendored · open-source,"Application security testing (AppSec) across a whole product with Strix, decide which asset needs which test (source code, running web app, API, CI pipeline), run it, and turn the results into a…",usestrix/strix,Apache-2.0
+skill,brag-slim,Vendored · open-source,"Turn a project directory or a website URL into a short, shareable launch video with music, motion, and share copy.",latent-spaces/brag,MIT
+skill,browser-testing-with-devtools,Vendored · open-source,Tests in real browsers via Chrome DevTools MCP. Use when building or debugging anything that runs in a browser.,addyosmani/agent-skills,MIT
+skill,ci-security-scanning-with-strix,Vendored · open-source,"Add security scanning to CI/CD with Strix, GitHub Actions, GitLab CI, or any pipeline, so every pull request gets a diff-scoped AI pentest that blocks vulnerable code before it merges, with results…",usestrix/strix,Apache-2.0
+skill,clone-site-to-code,Vendored · open-source,"Turn a public URL into a self-contained TypeScript codebase with ditto.site, a deterministic capture-to-code pipeline (NOT an LLM page author): it captures what the browser actually rendered and…",ion-design/ditto.site,MIT
+skill,context-engineering,Vendored · open-source,"Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching between tasks, or when you need to configure rules files and context for a project.",addyosmani/agent-skills,MIT
+skill,convert-documents-to-markdown,Vendored · open-source,"Convert Word (.doc.docx), PowerPoint (.ppt.pptx), Excel (.xls.xlsx), OpenDocument (.odt.ods.odp), RTF, EPUB, CSV, and PDF files to GitHub-Flavored Markdown.",firecrawl/anydoc,MIT
+skill,debugging-and-error-recovery,Vendored · open-source,"Guides systematic root-cause debugging. Use when tests fail, builds break, something that worked yesterday broke, behavior doesn't match expectations, or you encounter any unexpected error.",addyosmani/agent-skills,MIT
+skill,deprecation-and-migration,Vendored · open-source,"Manages deprecation and migration. Use when removing old systems, APIs, or features. Use when migrating users from one implementation to another.",addyosmani/agent-skills,MIT
+skill,documentation-and-adrs,Vendored · open-source,"Records decisions and documentation. Use when you need to document an architecture decision (ADR) or the reasoning behind a design choice, when changing public APIs, shipping features, or when you…",addyosmani/agent-skills,MIT
+skill,find-security-vulnerabilities-in-code,Vendored · open-source,"Find security vulnerabilities in a codebase or repository with Strix, a white-box AI security review that reads your source, reasons about the actual data flow and authorization model, then exploits…",usestrix/strix,Apache-2.0
+skill,find-skills,Vendored · open-source,"Helps users discover and install agent skills when they ask questions like ""how do I do X"", ""find a skill for X"", ""is there a skill that can..."", or express interest in extending capabilities.",vercel-labs/skills,MIT
+skill,fix-security-vulnerabilities-with-strix,Vendored · open-source,"Fix security vulnerabilities found by a Strix pentest (open-source CLI or app.strix.ai cloud), triage by severity, patch the root cause rather than the symptom, and re-run Strix to prove each fix…",usestrix/strix,Apache-2.0
+skill,git-workflow-and-versioning,Vendored · open-source,"Structures git workflow practices. Use when making any code change. Use when committing, branching, resolving conflicts, splitting uncommitted work in a messy working tree into clean atomic commits…",addyosmani/agent-skills,MIT
+skill,incremental-implementation,Vendored · open-source,"Delivers changes incrementally in thin, verifiable slices. Use when implementing any feature or change that touches more than one file, or when picking up the next task from a plan.",addyosmani/agent-skills,MIT
+skill,managed-pentesting-with-strix,Vendored · open-source,"Run a managed pentest of a web app, API, repository, or local workspace on the app.strix.ai platform with the `strix cloud` CLI or REST API, no local Docker or LLM key needed.",usestrix/strix,Apache-2.0
+skill,motion-video-effects,Vendored · open-source,"Open-source effect libraries and a working method for making short animated videos with Claude, launch clips, promo motion, generative visual effects, animated text reveals and transitions.",,
+skill,observability-and-instrumentation,Vendored · open-source,"Instruments code so production behavior is visible and diagnosable. Use when adding logging, metrics, tracing, or alerting.",addyosmani/agent-skills,MIT
+skill,owasp-top-10-testing,Vendored · open-source,"Test an application against the OWASP Top 10 with Strix, autonomous AI agents that attempt real exploits for each category of the current OWASP Top 10:2025…",usestrix/strix,Apache-2.0
+skill,penetration-testing-with-strix,Vendored · open-source,"Pentest a web app, API, codebase, repository, URL, domain, or IP with Strix, autonomous AI penetration testing that exploits and proves vulnerabilities…",usestrix/strix,Apache-2.0
+skill,planning-and-task-breakdown,Vendored · open-source,Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into implementable tasks.,addyosmani/agent-skills,MIT
+skill,test-driven-development,Vendored · open-source,"Drives development with tests using the red-green-refactor loop. Use when implementing any logic, fixing any bug, or changing any behavior.",addyosmani/agent-skills,MIT
+skill,web-app-penetration-testing,Vendored · open-source,"Pentest a web app or website end to end, black-box testing of a live URL, staging environment, or local dev server that finds and exploits real vulnerabilities…",usestrix/strix,Apache-2.0
+skill,benchmark,Build & Ship,"Performance regression detection. Captures a baseline measurement, makes a change, re-measures, and computes the delta.",,
+skill,code-review,Build & Ship,"Comprehensive code review for any codebase before deployment. Audits for TypeScript correctness, React/Next.js patterns, performance, security, accessibility, and Zootric code standards.",,
+skill,deploy,Build & Ship,"Complete Vercel deployment workflow. Runs pre-deploy checks, executes the deploy, walks through the mandatory post-deploy checklist…",,
+skill,devex-review,Build & Ship,"Live developer experience audit. Reviews the actual running development environment: setup friction, error message quality, hot reload behaviour, TypeScript feedback loops, and documentation gaps.",,
+skill,health,Build & Ship,"Code quality dashboard. Runs TypeScript, lint, tests, dead code, and shellcheck checks. Produces a weighted composite 0-10 health score. Saves history so you can track quality trends over time.",,
+skill,investigate,Build & Ship,"Systematic debugging with root cause investigation. Four phases: investigate, analyse, hypothesise, implement. The Iron Law: never fix without root cause.",obra/superpowers,MIT (c) 2025 Jesse Vincent
+skill,land-and-deploy,Build & Ship,"Merge a PR and verify production deployment. Handles pre-merge checks, merge via GitHub CLI, waits for Vercel deployment to complete, then runs a production health check.",,
+skill,launch-checklist,Build & Ship,"Pre-launch gate for any public website. Legal pages (privacy policy, terms), cookie consent, secrets off the front end, HTTPS, meta titles/descriptions, OG/social preview image, favicon, sitemap +…",,
+skill,parallel-agents,Build & Ship,"Use when executing implementation plans with independent tasks in the current session, or when a brain dump of tasks should run as a boss and workers loop…",obra/superpowers,MIT (c) 2025 Jesse Vincent
+skill,performance-audit,Build & Ship,"Full-stack performance audit AND fix pass for a slow website or app. Frontend: image compression, lazy loading, code splitting, minification, deferred scripts, loading skeletons, re-render…",,
+skill,ponytail,Build & Ship,"Lazy senior dev mode: the smallest change that fully solves the task, and a reply a busy human understands in one read.",DietrichGebert/ponytail,MIT
+skill,post-deploy-monitor,Build & Ship,"Post-deployment production monitor. After a deploy lands, captures a production baseline, checks all critical pages every 60 seconds for N minutes, and alerts if anything breaks.",,
+skill,pr-review,Build & Ship,"Pre-landing PR review. Analyzes diff against base branch for SQL safety, auth gaps, LLM trust boundary violations, conditional side effects, and structural issues. Use before merging any PR.",,
+skill,production-readiness,Build & Ship,"Stack-aware engineering readiness map: 111 production concepts, from rate limiting to postmortems, sorted into what every backend needs, what a project triggers…",,
+skill,qa,Build & Ship,"Systematically QA test a live or local web application and fix bugs found. Different from /code-review (which audits source code), this tests the RUNNING app.",,
+skill,qa-report,Build & Ship,"Report-only QA testing. Systematically tests a web application and produces a structured report with health score, bug list, and repro steps, but never fixes anything.",,
+skill,security-audit,Build & Ship,"Chief Security Officer audit. Secrets archaeology (finds hardcoded keys and tokens), OWASP Top 10 check, STRIDE threat model, SQL injection scan, auth boundary review, and dependency vulnerability…",,
+skill,ship,Build & Ship,"Ship workflow: sync base branch, run checks, commit, push, create PR. Handles the full git workflow from ""code is done"" to ""PR is open"".",,
+skill,version-queue,Build & Ship,"Read-only version and release queue dashboard. Shows the current version, pending changes since last release, open PRs and their status, and the recommended next version bump (major/minor/patch).",,
+skill,blender-3d,3D & generative,"Photoreal 3D in Blender: product reels, hero films, scenes and stills. A command-line Cycles pipeline (playblast for motion, stills for look, one final render, crop audits), licence-safe asset…",,
+skill,canvas-generative,3D & generative,"Algorithmic and generative art with Canvas 2D - particles, flow fields, noise, fractals, L-systems.",AThevon/genjutsu,MIT
+skill,reactive-visuals,3D & generative,"Real-time reactive visuals in the browser: turn any image into a 3D particle ""sand"" point cloud (depth map, one grain per pixel, curl-noise flow on the GPU), drive it from music…",,
+skill,threejs-animation,3D & generative,"Three.js animation - keyframe animation, skeletal animation, morph targets, animation mixing. Use when animating objects, playing GLTF animations, creating procedural motion, or blending animations.",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,threejs-fundamentals,3D & generative,"Three.js scene setup, cameras, renderer, Object3D hierarchy, coordinate systems. Use when setting up 3D scenes, creating cameras, configuring renderers, managing object hierarchies, or working with…",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,threejs-geometry,3D & generative,"Three.js geometry creation - built-in shapes, BufferGeometry, custom geometry, instancing. Use when creating 3D shapes, working with vertices, building custom meshes, or optimizing with instanced…",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,threejs-interaction,3D & generative,"Three.js interaction - raycasting, controls, mouse/touch input, object selection. Use when handling user input, implementing click detection, adding camera controls, or creating interactive 3D…",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,threejs-lighting,3D & generative,"Three.js lighting - light types, shadows, environment lighting. Use when adding lights, configuring shadows, setting up IBL, or optimizing lighting performance.",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,threejs-loaders,3D & generative,"Three.js asset loading - GLTF, textures, images, models, async patterns. Use when loading 3D models, textures, HDR environments, or managing loading progress.",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,threejs-materials,3D & generative,"Three.js materials - PBR, basic, phong, shader materials, material properties. Use when styling meshes, working with textures, creating custom shaders, or optimizing material performance.",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,threejs-postprocessing,3D & generative,"Three.js post-processing - EffectComposer, bloom, DOF, screen effects. Use when adding visual effects, color grading, blur, glow, or creating custom screen-space shaders.",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,threejs-r3f,3D & generative,"Three.js and React Three Fiber sub-skill - 3D scenes, shaders, postprocessing.",AThevon/genjutsu,MIT
+skill,threejs-shaders,3D & generative,"Three.js shaders - GLSL, ShaderMaterial, uniforms, custom effects. Use when creating custom visual effects, modifying vertices, writing fragment shaders, or extending built-in materials.",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,threejs-textures,3D & generative,"Three.js textures - texture types, UV mapping, environment maps, texture settings. Use when working with images, UV coordinates, cubemaps, HDR environments, or texture optimization.",cloudai-x/threejs-skills,MIT (declared in upstream README; repo ships no LICENSE file)
+skill,banner-design,Design,"Design static banners and social images in HTML/CSS and export exact-size PNGs: social covers and headers, post images, display ads, website hero and section banners, email headers, thumbnails and…",nextlevelbuilder/ui-ux-pro-max-skill,MIT
+skill,brand-identity,Design,"Build or audit a complete brand identity system for any client or project. Covers: discovery, positioning, naming, visual identity (colors, typography, logo direction), voice & tone, and outputs a…",,
+skill,dashboard-ui,Design,"Designing and building dashboards, admin panels, client portals and AI product screens (agent chat, agent progress, tool logs, usage limits, generative UI answer cards) for Zootric and for clients…",,
+skill,design-dna,Design,"Extract, define, and apply design DNA across three dimensions: design system (tokens), design style (qualitative feel), and visual effects…",zanwei/design-dna,MIT
+skill,design-explore,Design,"Visual design exploration. Generate multiple distinct design directions for a component, page, or brand identity.",,
+skill,design-html,Design,"Generate production-quality static HTML/CSS designs. Beautiful, standalone HTML files that run in any browser without build tools.",,
+skill,design-resources,Design,The Zootric library of external design and build resources…,,
+skill,design-review,Design,"Senior creative director review of any design, UI, website, or visual asset. Evaluates first impression, brand alignment, visual hierarchy, typography, colour, layout, accessibility, mobile…",,
+skill,design-system,Design,"Create or update a project design system. Produces a DESIGN.md documenting colours, typography, spacing, component patterns, and design principles. Uses brand.json if present, or interviews the team.",,
+skill,landing-page-design,Design,"Build a landing page or marketing site the way a designer would, not by guessing: intake questions first (who the page is for, the one action, why they do not buy yet), then page structure, layout…",elayadesign/ai-design-skills,MIT
+skill,motion-design,Design,"Applies motion design principles to create emotionally-driven, technically sound animations and transitions. Provides timing, easing, choreography, and Disney animation principles adapted for UI.",lottiefiles/motion-design-skill,MIT
+skill,slides,Design,"Plan and build persuasive HTML slide decks (pitch decks, sales decks, product demos, case studies, talks, workshops): pick a deck structure with an emotion arc, write each slide to a copy formula…",nextlevelbuilder/ui-ux-pro-max-skill,MIT
+skill,ui-ux-pro-max,Design,"UI/UX design intelligence for web, mobile and desktop. 80 styles (51 active), 194 palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 105 icons, 20 GSAP presets, 25 charts, 23…",nextlevelbuilder/ui-ux-pro-max-skill,MIT
+skill,zootric-brand,Design,"Zootric's own brand, voice and document style, for any Zootric-branded output made from ANY session or project.",,
+skill,brand-film,Motion & animation,"Build a short motion-graphics brand or launch film from a reference video, rebuilt in our own brand: read the reference frame by frame, write a shot plan, then render one HTML composition to MP4…",nexu-io/openmotion,Apache-2.0
+skill,css-native,Motion & animation,"Zero-dependency animations and visual techniques - scroll-driven, View Transitions, @starting-style, modern CSS.",AThevon/genjutsu,MIT
+skill,framer-motion,Motion & animation,"Framer Motion / Motion sub-skill - AnimatePresence, layout animations, gestures, motion values.",AThevon/genjutsu,MIT
+skill,gsap-core,Motion & animation,"Official GSAP skill for the core API, gsap.to(), from(), fromTo(), easing, duration, stagger, defaults, gsap.matchMedia() (responsive, prefers-reduced-motion).",greensock/gsap-skills,MIT
+skill,gsap-frameworks,Motion & animation,"Official GSAP skill for Vue, Svelte, and other non-React frameworks, lifecycle, scoping selectors, cleanup on unmount.",greensock/gsap-skills,MIT
+skill,gsap-performance,Motion & animation,"Official GSAP skill for performance, prefer transforms, avoid layout thrashing, will-change, batching.",greensock/gsap-skills,MIT
+skill,gsap-plugins,Motion & animation,"Official GSAP skill for GSAP plugins, registration, ScrollToPlugin, ScrollSmoother, Flip, Draggable, Inertia, Observer, SplitText, ScrambleText, SVG and physics plugins, CustomEase, EasePack…",greensock/gsap-skills,MIT
+skill,gsap-react,Motion & animation,"Official GSAP skill for React, useGSAP hook, refs, gsap.context(), cleanup. Use when the user wants animation in React or Next.js, or asks about GSAP with React, useGSAP, or cleanup on unmount.",greensock/gsap-skills,MIT
+skill,gsap-scrolltrigger,Motion & animation,"Official GSAP skill for ScrollTrigger, scroll-linked animations, pinning, scrub, triggers. Use when building or recommending scroll-based animation, parallax, pinned sections, or when the user asks…",greensock/gsap-skills,MIT
+skill,gsap-timeline,Motion & animation,"Official GSAP skill for timelines, gsap.timeline(), position parameter, nesting, playback. Use when sequencing animations, choreographing keyframes, or when the user asks about animation sequencing…",greensock/gsap-skills,MIT
+skill,gsap-utils,Motion & animation,"Official GSAP skill for gsap.utils, clamp, mapRange, normalize, interpolate, random, snap, toArray, wrap, pipe.",greensock/gsap-skills,MIT
+skill,motion-design-videos,Motion & animation,"Plan and brief motion design videos: minimal talking-head edits with designed captions, faceless list reels, and illustrated explainers. Produces a style study, script, plan document and build kit.",,
+skill,sound-design,Motion & animation,"ALL sound for ALL video and media, not only 3D: sound effects, background music, foley, ambience, UI sounds, voice-over beds, mixing and mastering for every kind of edit…",,
+skill,client-brief,Client & Business,"Process any raw client input, email, WhatsApp message, voice note transcript, meeting notes, or informal text, into a structured Zootric brief document.",,
+skill,client-handover,Client & Business,"Hand a finished project over to the client so they own everything and nothing depends on us: domain, repository, hosting, payment accounts, owner logins, rotated keys, documented environment…",,
+skill,invoice,Client & Business,,,
+skill,new-client,Client & Business,,,
+skill,new-project,Client & Business,"Scaffold a complete new client project from scratch. Runs a structured interview, selects the right tech stack, assigns agents, creates the project folder + CLAUDE.md + brand.json, initialises git…",,
+skill,project-kickoff,Client & Business,"Full team activation for any new project. Reads project CLAUDE.md, extracts the brief, assigns specialist agents with specific deliverables, creates a phase plan with milestones, runs a risk…",,
+skill,proposal-writer,Client & Business,,,
+skill,retro,Client & Business,"Project retrospective for any completed project, sprint, or milestone. Reviews what shipped, what broke, what slowed us down, what worked well, and what to do differently next time.",,
+skill,scope-writer,Client & Business,,,
+skill,talent-brief,Client & Business,,,
+skill,aso,Growth & Content,"App Store and Google Play listing optimisation: audit and rewrite title, subtitle, keyword field, Play short and full description, screenshots and preview order, feature graphic, honest ratings and…",coreyhaines31/marketingskills,MIT (c) Corey Haines
+skill,cold-email,Growth & Content,,,
+skill,competitor-teardown,Growth & Content,"Reverse engineer how a competitor grew: a dated log of their moves against their traffic, merged with how their audience responded, ending in the top three plays the user can ship this month, each…",coreyhaines31/marketingskills,MIT (c) Corey Haines
+skill,content-strategy,Growth & Content,"Build a complete content strategy and production system for Zootric or any client. Covers audience definition, content pillars, platform strategy, 30-day content calendar, repurposing system, and…",,
+skill,cro,Growth & Content,"Conversion rate optimisation for any page or flow, ours or a client's: page audits, lead and quote forms, signup, onboarding and activation, popups and modals, paywalls and upgrade screens, the…",coreyhaines31/marketingskills,MIT (c) Corey Haines
+skill,growth-loops,Growth & Content,"Plan the growth engines that bring business without paid ads or cold email: growth loops and recurring marketing loops, referral and affiliate programs, lead magnets (rich interactive kits), free…",coreyhaines31/marketingskills,MIT (c) Corey Haines
+skill,offers-and-psychology,Growth & Content,"Build the offer and the words that sell it, honestly: ethical marketing psychology (no dark patterns, no fake scarcity or urgency), offer construction…",coreyhaines31/marketingskills,MIT (c) Corey Haines
+skill,reels-scout,Growth & Content,"A watch-only research session on short-form video, run alongside every video we make: study editing, music, openings and story structure, and file each takeaway as a one-line idea in a saved ideas…",,
+skill,seo-audit,Growth & Content,"Complete SEO audit for any page or website. Covers technical SEO, on-page SEO, content quality, Core Web Vitals, structured data, broken links, Open Graph/social meta, Search Console verification…",,
+skill,storify,Growth & Content,"STORIFY, the storytelling method that is a must on every strategy, script, post, page, ad, email, proposal, deck, case study, brand story and film, for Zootric and every client: Someone, Tension…",,
+skill,auto-review,Plan & Spec,Full automated plan review pipeline. Runs CEO → Design → Eng → DX reviews in sequence using parallel sub-agents. Each review mode challenges the plan from a different angle.,,
+skill,office-hours,Plan & Spec,,,
+skill,plan-ceo-review,Plan & Spec,"CEO/founder-mode plan review. Four scope modes: SCOPE EXPANSION (find what's missing), SELECTIVE EXPANSION (deepen one area), HOLD SCOPE (validate current), SCOPE REDUCTION (cut to MVP).",,
+skill,plan-design-review,Plan & Spec,"Designer's eye plan review. Reviews a plan or spec for UX completeness, missing flows, empty/error/loading states, design system consistency, and visual hierarchy.",,
+skill,plan-devex-review,Plan & Spec,"Developer experience plan review for developer-facing products. Three modes: DX EXPANSION (treat DX as competitive advantage), DX POLISH (bulletproof every touchpoint), DX TRIAGE (critical gaps only).",,
+skill,plan-eng-review,Plan & Spec,"Engineering manager-mode plan review. Reviews architecture decisions, data model, system boundaries, performance considerations, error handling, and test coverage plan.",,
+skill,second-opinion,Plan & Spec,"Get a second opinion on code, a plan, or a technical decision using a parallel sub-agent as an independent reviewer.",,
+skill,spec,Plan & Spec,"Turn vague intent into a precise, executable specification. Five phases: clarify, research, structure, write, review.",,
+skill,setup,Setup & Sync,"Set up a new device with the complete Zootric workspace. Clones every project in the workspace registry, installs global tools, verifies Claude Code config, checks GitHub auth, and restores the full…",,
+skill,setup-browser-auth,Setup & Sync,Set up an authenticated browser session for testing. Log in to a site via the browser so subsequent browser operations are authenticated. Use before QA testing pages that require login.,,
+skill,setup-deploy,Setup & Sync,"Configure deployment settings for this project. Detects or sets the deploy platform (Vercel, Netlify, GitHub Actions), production URL, health check endpoints, and deploy commands.",,
+skill,setup-memory,Setup & Sync,"Set up the Zootric persistent memory system. Creates the memory store, initialises the index, and sets up memory categories. Run once per machine.",,
+skill,sync,Setup & Sync,"Sync the global Claude config (memory, skills, agents, settings, CLAUDE.md) with the GitHub dotfiles repo. Also handles syncing individual project repos on request.",,
+skill,sync-from-library,Setup & Sync,"Fetch the latest shared-library release from GitHub and convert new or updated skills to Zootric format, without needing the shared library installed locally.",,
+skill,sync-memory,Setup & Sync,"Review, update, and sync the Zootric memory system. Reads all memory files, identifies outdated or incorrect memories, removes stale ones, updates changed facts, and ensures MEMORY.md index is…",,
+skill,sync-project-paths,Setup & Sync,"Audits session folders against the actual project folders on disk under the projects root. Renames session folders to match current disk paths after a project has been moved or renamed, and flags…",,
+skill,compose-graphics,Platform principles,"Advanced Compose visuals - Material 3 Expressive motion physics, AGSL shaders (Android 13+), Canvas/DrawScope generative, graphicsLayer effects.",AThevon/genjutsu,MIT
+skill,compose-motion,Platform principles,"Jetpack Compose animation foundations - animate*AsState, AnimatedVisibility, Crossfade, updateTransition, SharedTransitionLayout, gestures.",AThevon/genjutsu,MIT
+skill,compose-multiplatform,Platform principles,"Compose Multiplatform / KMP patterns - expect/actual composables, platform-specific code, density and font handling cross-target, iOS/Android/Desktop interop.",AThevon/genjutsu,MIT
+skill,desktop-principles,Platform principles,"Desktop-specific UX principles - hover states, pointer precision, keyboard shortcuts, multi-window, focus management. Covers macOS, Windows, Linux, web desktop.",AThevon/genjutsu,MIT
+skill,mobile-principles,Platform principles,"Mobile-specific UX principles - touch targets, hover-less doctrine, thumb zones, safe areas, gestures, mobile perf budgets. Cross-platform (web mobile, iOS, Android).",AThevon/genjutsu,MIT
+skill,swiftui-graphics,Platform principles,"Advanced SwiftUI visuals - Metal shaders (.colorEffect.layerEffect.distortionEffect).visualEffect, Liquid Glass (iOS 26), Canvas, holographic and CRT effects.",AThevon/genjutsu,MIT
+skill,swiftui-motion,Platform principles,"SwiftUI animation foundations - withAnimation, transitions, matchedGeometryEffect, PhaseAnimator, KeyframeAnimator, springs, gestures.",AThevon/genjutsu,MIT
+skill,automate,Browser & Automation,"Browser automation for mutating flows: form fills, button clicks, submissions, logins, and multi-step web workflows. Different from /scrape (read-only), this skill TAKES ACTIONS in the browser.",,
+skill,automation-blueprint,Browser & Automation,"Design any automation workflow before building a single node. Creates a complete blueprint with trigger definition, full flow map, data mapping, error handling, success criteria, and API dependency…",,
+skill,benchmark-models,Browser & Automation,"Compare multiple AI models on the same task. Run the same prompt against different Claude models (or other AI APIs) and compare output quality, latency, and cost.",,
+skill,open-browser,Browser & Automation,"Open and control a browser session using Claude in Chrome MCP. Provides navigation, screenshots, DOM inspection, form interaction, and console log reading.",,
+skill,pair-agent,Browser & Automation,Pair a remote Claude session with the local browser for collaborative browser-assisted tasks. Generates setup instructions and a shared context so a sub-agent can use the browser MCP alongside the…,,
+skill,scrape,Browser & Automation,Pull data from a web page using Claude in Chrome MCP. First call prototypes the extraction and returns structured data.,,
+skill,brainstorm,Engineering process,"Pressure-test an idea into a design and a spec before any code is written: explore intent, refine the idea, present a design and agree it, then write the spec.",obra/superpowers,MIT (c) 2025 Jesse Vincent
+skill,plan-do,Engineering process,Use when you have a written implementation plan to execute in a separate session with review checkpoints,obra/superpowers,MIT (c) 2025 Jesse Vincent
+skill,plan-write,Engineering process,"Use when you have a spec or requirements for a multi-step task, before touching code",obra/superpowers,MIT (c) 2025 Jesse Vincent
+skill,tdd,Engineering process,"Use when implementing any feature or bugfix, before writing implementation code",obra/superpowers,MIT (c) 2025 Jesse Vincent
+skill,verify-done,Engineering process,"Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims…",obra/superpowers,MIT (c) 2025 Jesse Vincent
+skill,worktree,Engineering process,Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback,obra/superpowers,MIT (c) 2025 Jesse Vincent
+skill,context-restore,Session Safety & Context,"Restore session context from the most recent checkpoint. Reads the latest checkpoint and rebuilds working context: what was being worked on, current state, blockers, and next steps.",,
+skill,context-save,Session Safety & Context,"Save the current session context as a checkpoint. Captures active branch, recent changes, current task status, blockers, and next steps.",,
+skill,freeze,Session Safety & Context,"Set an edit boundary, restrict all file edits to a specific directory. A PreToolUse hook will block any Edit or Write outside the frozen directory.",,
+skill,guard,Session Safety & Context,"Combined safe-mode + freeze. Activates both dangerous command checking (blocks rm -rf, force push, db drops) AND directory restriction in one command. The highest protection level for sensitive work.",,
+skill,safe-mode,Session Safety & Context,"Toggle dangerous command checking on/off. When active, Claude checks every bash command against a pattern list of destructive operations and requires explicit confirmation before running them.",,
+skill,unfreeze,Session Safety & Context,Clear the freeze boundary set by /freeze. Restores edit access to all directories. Use when you want to widen edit scope after a focused session.,,
+skill,manage-learnings,System meta,"Manage project-specific learnings. Review, search, add, prune, and export lessons captured during project work. Learnings are stored with the project and inform future work on the same project.",,
+skill,preferences,System meta,"Manage Claude's behaviour preferences for Zootric sessions. Configure which questions Claude asks automatically, verbosity level, proactive suggestions, and session defaults.",,
+skill,save-global,System meta,Save any new skill or agent to the global Zootric plugin folder so it's available in every future session across all projects.,,
+skill,skill-maker,System meta,"The single front door for the Zootric skill and agent library. Create, edit, update, rename, retire, audit and bulk-import skills and agents, always globally, always deduplicated, always with a…",,
+skill,skillify,System meta,"Save a browser automation flow as a reusable Zootric skill. After completing a scrape or browser automation with /scrape or /open-browser, use this to codify the flow into a permanent skill that can…",,
+skill,update-skills,System meta,"Update Zootric skills. Shows what skills exist, identifies any that are outdated, and guides updating them.",,
+skill,ios-clean,iOS,"Remove debug-only code from an iOS app before release. Removes debug bridges, #if DEBUG blocks (keeping production logic), test-only view modifiers, and development scaffolding.",,
+skill,ios-design-review,iOS,"Visual design audit for iOS apps. Reviews 10 design dimensions including typography hierarchy, spacing rhythm, touch targets, loading and error states, accessibility, animation discipline, and iOS…",,
+skill,ios-fix,iOS,Autonomous iOS bug fixer. Iron law: NO FIX WITHOUT REPRODUCING FIRST. Phase 1: Reproduce → 2: Locate root cause → 3: Apply minimal fix → 4: Verify fix → 5: Add regression test. Saves test fixtures.,,
+skill,ios-qa,iOS,"Live iOS device QA testing. Connects to a physical iPhone via USB, installs a debug build, and runs systematic QA testing through a vision-driven loop.",,
+skill,ios-sync,iOS,"Sync iOS project configuration and dependencies. Runs pod install/update, resolves package dependencies (SPM), checks for outdated packages, and verifies the project builds cleanly after sync.",,
+skill,document-generate,Docs,"Generate complete, structured documentation for any project, feature, module, or codebase. Uses the Diataxis framework (tutorial / how-to / reference / explanation) to produce the right type of…",,
+skill,document-release,Docs,"Post-ship documentation update. After code ships, this skill reads all project docs, cross-references the changes, updates README/CLAUDE.md/CHANGELOG to match what was actually shipped, polishes…",,
+skill,make-pdf,Docs,"Convert a Markdown document to a publication-quality PDF. Proper 1-inch margins, page breaks, page numbers, cover page, running headers, clickable table of contents, curly quotes, and optional DRAFT…",,
+agent,3d-agent,,"Any offline 3D production work: Blender scenes, photoreal product reels, hero films, 3D stills, materials and lighting, render planning, image-to-3D or photo-to-3D.",,
+agent,ads-agent,,"Paid advertising strategy, Meta ads, Google ads, ad creative direction, campaign planning, budget allocation, audience targeting, A/B testing, or performance analysis.",,
+agent,analytics-agent,,"Any data analysis, metrics reporting, dashboard setup, tracking implementation, performance measurement, or turning numbers into decisions.",,
+agent,automation-agent,,"Any automation workflow, AI agent building, workflow orchestration, API integration, webhook setup, or any task connecting systems or automating processes.",,
+agent,backend-agent,,"Database and backend architecture: data modelling, relational schema design, row-level security, indexes, migrations, API and server-action contracts, auth and roles…",,
+agent,client-success-agent,,"Client retention, satisfaction tracking, upsell identification, post-delivery relationship management, renewal conversations, at-risk account flagging, or any work…",,
+agent,content-agent,,"Any copywriting, content strategy, social media content, scripts, captions, email copy, blog posts, website copy, brand voice guides, or any written content for Zootric…",,
+agent,design-agent,,"Any branding, UI/UX design, visual identity, logo direction, color palette, typography, design systems, wireframes, mockups, or visual strategy.",,
+agent,devops-agent,,"CI/CD pipelines, GitHub Actions, environment management, deployment infrastructure, monitoring and uptime alerts, database migrations, Vercel configuration, security…",,
+agent,growth-agent,,"Conversion rate optimisation, funnel analysis, A/B testing strategy, bottleneck identification, growth experiments, landing page optimisation, or any work focused on…",,
+agent,lead-gen-agent,,"Lead generation strategy, outreach campaign planning, lead list building, cold outreach optimization, prospect research, or ICP definition.",,
+agent,orchestrator,,"Every new client project, brief, or task that involves multiple domains. Automatically activates when a new project starts, a client brief arrives, or when coordinating…",,
+agent,research-agent,,"Market research, competitor analysis, ICP profiling, industry analysis, pricing research, trend analysis, client background research, or any intelligence gathering…",,
+agent,sales-agent,,"Proposals, pricing decisions, client communication drafts, sales strategy, closing approaches, contract preparation, or any revenue-related conversation.",,
+agent,seo-agent,,"Keyword research, on-page SEO optimization, technical SEO audits, content SEO strategy, meta tags, sitemap setup, Core Web Vitals, local SEO, or any search engine…",,
+agent,social-agent,,"Social media platform execution, content scheduling, community management, engagement strategy, DM handling, hashtag research, posting cadence, platform algorithm…",,
+agent,sound-agent,,"ALL sound in ANY video or media, not only 3D: sound effects, background music, foley, ambience, voice beds, UI sounds, sound for motion graphics, normal and talking…",,
+agent,systems-agent,,"Any team-workspace build, SOP writing, operations design, internal system creation, process documentation, business operations, or client portal systems.",,
+agent,video-agent,,"Any video script writing, video production briefing, short-form video strategy, YouTube planning, reel scripts, video content direction, or voiceover scripts.",,
+agent,web-agent,,"Any website, landing page, web application, Framer site, or frontend development task.",,
+command,api-and-interface-design,,,,
+command,api-security-testing,,,,
+command,application-security-testing,,,,
+command,aso,,,,
+command,auto-review,,,,
+command,automate,,,,
+command,automation-blueprint,,,,
+command,banner-design,,,,
+command,benchmark,,,,
+command,benchmark-models,,,,
+command,blender-3d,,,,
+command,brag-slim,,,,
+command,brainstorm,,,,
+command,brand-film,,,,
+command,brand-identity,,,,
+command,canvas-generative,,,,
+command,ci-security-scanning-with-strix,,,,
+command,client-brief,,,,
+command,client-handover,,,,
+command,clone-site-to-code,,,,
+command,code-review,,,,
+command,cold-email,,,,
+command,competitor-teardown,,,,
+command,content-strategy,,,,
+command,context-restore,,,,
+command,context-save,,,,
+command,convert-documents-to-markdown,,,,
+command,cro,,,,
+command,css-native,,,,
+command,dashboard-ui,,,,
+command,deploy,,,,
+command,deprecation-and-migration,,,,
+command,design-dna,,,,
+command,design-explore,,,,
+command,design-html,,,,
+command,design-resources,,,,
+command,design-review,,,,
+command,design-system,,,,
+command,desktop-principles,,,,
+command,devex-review,,,,
+command,document-generate,,,,
+command,document-release,,,,
+command,documentation-and-adrs,,,,
+command,find-security-vulnerabilities-in-code,,,,
+command,fix-security-vulnerabilities-with-strix,,,,
+command,framer-motion,,,,
+command,freeze,,,,
+command,growth-loops,,,,
+command,gsap-core,,,,
+command,gsap-performance,,,,
+command,gsap-plugins,,,,
+command,gsap-react,,,,
+command,gsap-scrolltrigger,,,,
+command,gsap-timeline,,,,
+command,gsap-utils,,,,
+command,guard,,,,
+command,health,,,,
+command,investigate,,,,
+command,invoice,,,,
+command,ios-clean,,,,
+command,ios-design-review,,,,
+command,ios-fix,,,,
+command,ios-qa,,,,
+command,ios-sync,,,,
+command,land-and-deploy,,,,
+command,landing-page-design,,,,
+command,launch-checklist,,,,
+command,make-pdf,,,,
+command,manage-learnings,,,,
+command,managed-pentesting-with-strix,,,,
+command,mobile-principles,,,,
+command,motion-design,,,,
+command,motion-design-videos,,,,
+command,motion-video-effects,,,,
+command,new-client,,,,
+command,new-project,,,,
+command,observability-and-instrumentation,,,,
+command,offers-and-psychology,,,,
+command,office-hours,,,,
+command,open-browser,,,,
+command,owasp-top-10-testing,,,,
+command,pair-agent,,,,
+command,parallel-agents,,,,
+command,penetration-testing-with-strix,,,,
+command,performance-audit,,,,
+command,plan-ceo-review,,,,
+command,plan-design-review,,,,
+command,plan-devex-review,,,,
+command,plan-do,,,,
+command,plan-eng-review,,,,
+command,plan-write,,,,
+command,ponytail,,,,
+command,post-deploy-monitor,,,,
+command,pr-review,,,,
+command,preferences,,,,
+command,production-readiness,,,,
+command,project-kickoff,,,,
+command,proposal-writer,,,,
+command,qa,,,,
+command,qa-report,,,,
+command,reactive-visuals,,,,
+command,reels-scout,,,,
+command,retro,,,,
+command,safe-mode,,,,
+command,save-global,,,,
+command,scope-writer,,,,
+command,scrape,,,,
+command,second-opinion,,,,
+command,security-audit,,,,
+command,seo-audit,,,,
+command,setup,,,,
+command,setup-browser-auth,,,,
+command,setup-deploy,,,,
+command,setup-memory,,,,
+command,ship,,,,
+command,skill-maker,,,,
+command,skillify,,,,
+command,slides,,,,
+command,sound-design,,,,
+command,spec,,,,
+command,storify,,,,
+command,swiftui-graphics,,,,
+command,swiftui-motion,,,,
+command,sync,,,,
+command,sync-from-library,,,,
+command,sync-memory,,,,
+command,sync-project-paths,,,,
+command,talent-brief,,,,
+command,tdd,,,,
+command,threejs-animation,,,,
+command,threejs-fundamentals,,,,
+command,threejs-geometry,,,,
+command,threejs-interaction,,,,
+command,threejs-lighting,,,,
+command,threejs-loaders,,,,
+command,threejs-materials,,,,
+command,threejs-postprocessing,,,,
+command,threejs-r3f,,,,
+command,threejs-shaders,,,,
+command,threejs-textures,,,,
+command,ui-ux-pro-max,,,,
+command,unfreeze,,,,
+command,update-skills,,,,
+command,verify-done,,,,
+command,version-queue,,,,
+command,web-app-penetration-testing,,,,
+command,worktree,,,,
+command,zootric-brand,,,,
