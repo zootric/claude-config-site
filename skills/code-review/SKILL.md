@@ -521,6 +521,13 @@ If no tests: flag as important (not critical) for post-launch.
 
 ---
 
+## Risky changes: three angles, then prove each finding
+
+For changes that touch money, auth, client data or migrations, send three reviewer subagents at the same time, one each
+for correctness, security and performance. Give each the diff and its one angle, not the others' findings. Then check
+every finding against the code: keep it if the failure can be shown (input, line, wrong result), drop it if not. Never
+drop a finding only because one reviewer saw it; different angles see different things. Small changes keep one reviewer.
+
 ## Advanced: Requesting & Receiving Review
 
 > How to package a change for review and how to act on review you receive. Reviewer prompt: `code-reviewer.md`.
@@ -835,9 +842,10 @@ When replying to inline review comments on GitHub, reply in the comment thread (
 
 ## Stack note
 
-This copy names no products. Where it says "the payment provider", "the database
-platform", "the auth provider" and so on, it means whichever one the project in
-front of you already uses.
+Where this copy says "the payment provider", "the database platform", "the auth
+provider" and so on, a product name was removed, and it means whichever one the
+project in front of you already uses. Where it names a tool outright, that name
+is part of the method and was left alone.
 
 Work that out before you act on this skill: read the dependency manifest, the
 environment example file and the existing configuration. If it is still ambiguous,

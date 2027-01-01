@@ -504,9 +504,10 @@ Note: "[Spec says X, code does Y — confirm which is correct]"
 
 ## Stack note
 
-This copy names no products. Where it says "the payment provider", "the database
-platform", "the auth provider" and so on, it means whichever one the project in
-front of you already uses.
+Where this copy says "the payment provider", "the database platform", "the auth
+provider" and so on, a product name was removed, and it means whichever one the
+project in front of you already uses. Where it names a tool outright, that name
+is part of the method and was left alone.
 
 Work that out before you act on this skill: read the dependency manifest, the
 environment example file and the existing configuration. If it is still ambiguous,

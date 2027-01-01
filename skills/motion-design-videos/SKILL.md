@@ -310,6 +310,15 @@ shape, crop and scale so it lines up; cut; hold the final picture that matters.
 Use it when a line says "again and again", "everyone", "through history" or "all the same". The idea picks the shape,
 and each brand picks its own. Real archive objects are preferred to generated pictures for this.
 
+## 8d. Real archive footage (added 2027-01-01)
+
+For true stories and then-and-now cuts use real old film, not an old film filter. Find the shot by describing it on
+findanyfootage.com (search free, 5 downloads a month free) or destockd.com (US government shots, not verified one by one), then take the full original free from the archive it names.
+Also: movingimagearchive.com (sets: grain, countdowns, maps, objects on black), Prelinger on archive.org (many are NOT public domain: only those marked with the Public Domain Dedication), loc.gov,
+catalog.archives.gov, NASA. Read the licence on each item's own page and keep a copy. Mute the film's own sound unless
+cleared. In client adverts avoid recognisable people and trademarks. Keep 4:3 whole, add no fake scratches, grade all
+clips to one look. Never a YouTube copy. Full method: docs/ section 5 in your team repo.
+
 ## Prompt library (reference, MIT)
 `github.com/yihui-dev/awesome-opus5-5-videos` (MIT, 2026-12-06 from reel DeQWqNXOa72): 703 prompts behind videos people
 made with Claude Opus 5.5 as code (HTML, Canvas, SVG, Three.js): motion graphics, explainers, 3D scenes, games;

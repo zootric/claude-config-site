@@ -12,6 +12,12 @@ Restart Claude Code, then type `/` to see them.
 
 Browse first: https://claude-config-zootric.vercel.app
 
+## Or set the whole thing up with one prompt
+
+The files above are the skills. [SETUP-PROMPT.md](SETUP-PROMPT.md) is the system around them: paste it into a new Claude Code chat and it builds the configuration, which is the global rules that load in every session, the project structure every build starts from, two layers of memory, the hooks that make those automatic, and this library installed at the end.
+
+It asks you seven questions first and writes your rules from your answers, so you get the shape of the system on your own stack and your own work, not a copy of somebody else's setup. Read it before you run it: it writes to `~/.claude`, and if you say yes to the git repository it pushes that folder to a remote you supply.
+
 **Before you install:** a skill with the same name as one of yours will overwrite it. If you have edited yours, take a copy first. The script also writes to `~/.claude/agents/`, so check that folder too.
 
 ## Take only what you want
@@ -27,6 +33,7 @@ Skills are independent of each other. Copy one folder from `skills/` into `~/.cl
 | `install.sh` | Copies skills to `~/.claude/skills/` and agents to `~/.claude/agents/` |
 | `zootric-skills.zip` | Everything in one download |
 | `skills.json`, `skills.csv` | The catalogue as data |
+| `SETUP-PROMPT.md` | The prompt that sets up the whole configuration |
 | `CREDITS.md` | Attribution for every third-party skill |
 | `LICENSES/` | The full MIT and Apache-2.0 licence texts |
 | `index.html` | The web page |
@@ -35,7 +42,7 @@ Skills are independent of each other. Copy one folder from `skills/` into `~/.cl
 
 These are real working files with the identity removed. Client names, project names, email addresses, personal handles, machine paths and the company's own name are rewritten before publishing.
 
-Technology and platform names are replaced with the role they play. A skill says "the payment provider" instead of naming one, and tells the agent to detect what your project actually uses and work with that. So the skills are not tied to one company's stack.
+Where a skill only assumed a vendor, the name is replaced with the role it played. It says "the payment provider" or "the database platform" instead, and tells the agent to work out what your project actually uses and apply the method to that. Where a skill is about a named tool, it still names it, because there the name is the method: a skill about animating React components cannot stop saying React and still mean anything. 18 files carry a note saying which kind they are.
 
 Inside code the placeholder is `YOUR_PROVIDER`, in capitals on purpose. **Fill those in before you run anything.** A search or a check left unfilled will still run, find nothing, and look like a pass. That matters most in the security skills.
 

@@ -95,6 +95,16 @@ R3F, GSAP, Lenis and Motion (framer-motion), so prefer those there.
 Rules: CSS first when CSS can do it; one engine per element and one library per job; heavy libraries load dynamically
 after a poster, pause off screen and respect reduced motion; Lighthouse 90+ stands.
 
+## Text effects: choose by job (learned 2027-01-01)
+
+Press: Roll Over, Underline, Hover Fill, Brackets. Confirm: Copied, Tab Slide, To Tag, Autocorrect. Working: AI Stream,
+Typing Dots, Skeleton. Mark one word: Circle It, Find, Edits, Focus. Guide reading: Scroll Fill, Unmask, Word Wheel.
+Compare or demo: Compare, Resize, Reflow. Play: Dock, Magnetic, Repel, Ripple, Width Wave, On a Path.
+One for links, one for the key statement, at most one playful effect per site. Build with CSS first, then GSAP SplitText or
+Framer Motion, then rough-notation, NumberFlow, Torph or Pretext (all MIT). Avoid typed.js (GPL-3.0) in client work.
+Real text stays in the page, keyboard focus works, reduced motion shows the finished word. Full table: the 36 text
+effects section of docs/ in your team repo.
+
 ## Offline 3D (Blender, product reels, image to 3D)
 
 Photoreal renders and films made in Blender are a separate skill: `/blender-3d` (pipeline, assets, and the AI 3D toolbox: Blender MCP, TRELLIS.2, Nerfstudio). Its renders can feed a web hero as a scroll-scrubbed frame sequence or video.
@@ -175,9 +185,10 @@ A resource is information, not a style reference: never add the reel or post it 
 
 ## Stack note
 
-This copy names no products. Where it says "the payment provider", "the database
-platform", "the auth provider" and so on, it means whichever one the project in
-front of you already uses.
+Where this copy says "the payment provider", "the database platform", "the auth
+provider" and so on, a product name was removed, and it means whichever one the
+project in front of you already uses. Where it names a tool outright, that name
+is part of the method and was left alone.
 
 Work that out before you act on this skill: read the dependency manifest, the
 environment example file and the existing configuration. If it is still ambiguous,

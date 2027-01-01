@@ -227,6 +227,7 @@ Most people only see the small profile-grid tile, so design from the tile out: t
 
 ## Match cuts and free archive pictures (the owner, 2026-12-22)
 For real historical photos, objects and art, search ten free libraries first: Wikimedia Commons, Europeana, Internet Archive, Library of Congress, Smithsonian Open Access, Rijksmuseum, The Met, New York Public Library, NASA Image and Video Library, National Gallery of Art. Use only items marked public domain or CC0 on their own page, and keep a credits file. A match cut locks one shape (circle, both eyes, horizon) in the same place while pictures change every 2 to 3 frames, in families of 5 to 10, then holds on the one that matters. Full method: /motion-design-videos section 8c.
+For moving archive film (true stories, then and now): /motion-design-videos section 8d. Real film, never an old film filter.
 
 ## FRAME CHECK: every frame, every project (the owner, 2026-12-23)
 Before any still, storyboard, generated image, render or video frame is shown, score it 1 to 5 on: thumbnail (clear at 150 px, one subject), light (one key light you can point to), colour (only 10 to 15% loud, on the subject), shadows (never flat black, detail inside), depth (foreground, middle ground, background). Any score under 4: fix or replace it. Simple composition, rich detail inside the subject, the same standard in every frame. Full version: brand-film/PROMPT-MOTION.md section 4 and your team docs/
