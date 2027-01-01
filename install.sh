@@ -10,7 +10,10 @@ n=0
 if [ -d "$src/skills" ]; then
   for d in "$src"/skills/*/; do
     [ -f "$d/SKILL.md" ] || continue
-    cp -R "$d" "$HOME/.claude/skills/"
+    # Strip the trailing slash. "cp -R src/ dest/" copies the CONTENTS of src, so
+    # with it every skill's SKILL.md lands at the top of ~/.claude/skills/ and
+    # overwrites the last one: 46 skills in, one file out. Caught by running it.
+    cp -R "${d%/}" "$HOME/.claude/skills/"
     n=$((n+1))
   done
 fi
