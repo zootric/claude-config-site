@@ -48,7 +48,9 @@ Inside code the placeholder is `YOUR_PROVIDER`, in capitals on purpose. **Fill t
 
 A file that could not be cleaned was left out. This library is smaller than the full system it comes from: 28 skills are held back, almost all of them about running a business rather than building software.
 
-Companion documents that a skill depends on are included, 16 of them, and they went through the same checks. A few skills still mention a helper script that is not shipped; the skill reads and works without it.
+Companion documents that a skill depends on are included, 16 of them, and they went through the same checks.
+
+Separately, 16 files point at a path under `~/.claude/` that is not shipped: a helper script, or a note holding one of the author's own working rules. Those pointers will not resolve on your machine. The skill reads and works without them, and nothing in it depends on what they held.
 
 ## Who wrote what
 
