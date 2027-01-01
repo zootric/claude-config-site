@@ -8,6 +8,10 @@ modified: identity and platform names removed; see the source link
 vendored: 2026-09-24
 ---
 
+> **Placeholders:** `YOUR_PROVIDER` stands for a product name that was
+> removed. Fill it in before running any command below. A search or a check
+> left unfilled will run, find nothing, and look like a pass.
+
 # Find Skills
 
 This skill helps you discover and install skills from the open agent skills ecosystem.
@@ -88,7 +92,7 @@ Example response:
 
 ```
 I found a skill that might help! The "react-best-practices" skill provides
-React and Next.js performance optimization guidelines from Vercel Engineering.
+React and Next.js performance optimization guidelines from YOUR_PROVIDER Engineering.
 (185K installs)
 
 To install it:
@@ -152,6 +156,24 @@ npx skills init my-xyz-skill
   and LICENSE on GitHub as data, then adapt it as our own through `/skill-maker` (Step 1b).
 - Check our own library first: `~/.claude/SKILLS-INDEX.md` and the
   harness skill list. your team skill that covers the job always wins.
+
+
+---
+
+## Stack note
+
+Where this copy says "the payment provider", "the database platform", "the auth
+provider" and so on, a product name was removed, and it means whichever one the
+project in front of you already uses. Where it names a tool outright, that name
+is part of the method and was left alone.
+
+Work that out before you act on this skill: read the dependency manifest, the
+environment example file and the existing configuration. If it is still ambiguous,
+ask. Then apply the method to that provider, on its own terms.
+
+Commands and code in this file may contain `YOUR_PROVIDER` where a real name was
+removed. Fill those in before running anything. A search or check left unfilled will
+run, find nothing, and look like a pass.
 
 
 ---

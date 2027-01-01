@@ -3,7 +3,7 @@ name: land-and-deploy
 version: 1.0.0
 description: |
   Merge a PR and verify production deployment. Handles pre-merge checks,
-  merge via GitHub CLI, waits for Vercel deployment to complete, then
+  merge via GitHub CLI, waits for the hosting platform deployment to complete, then
   runs a production health check. Use after a PR is approved and ready to land.
   Triggers: "land this", "merge and deploy", "land and deploy", "merge to main"
 triggers:
@@ -25,6 +25,10 @@ allowed-tools:
   - mcp__Claude_in_Chrome__list_connected_browsers
   - mcp__Claude_in_Chrome__select_browser
 ---
+
+> **Placeholders:** `YOUR_PROVIDER` stands for a product name that was
+> removed. Fill it in before running any command below. A search or a check
+> left unfilled will run, find nothing, and look like a pass.
 
 # /land-and-deploy — Merge PR + Verify Production
 
@@ -101,15 +105,15 @@ If the owner prefers merge commit: `gh pr merge --merge --delete-branch`
 
 ## Phase 4 — Wait for Deployment
 
-After merge, Vercel deployment starts automatically (if connected):
+After merge, the hosting platform deployment starts automatically (if connected):
 
 ```bash
-# Check deployment status via Vercel CLI (if available)
-vercel ls 2>/dev/null | head -10
+# Check deployment status via YOUR_PROVIDER CLI (if available)
+YOUR_PROVIDER ls 2>/dev/null | head -10
 ```
 
-Or check via Vercel MCP if available. Otherwise, instruct the owner:
-"Deployment triggered — check Vercel dashboard for status. Usually takes 1-3 minutes."
+Or check via the hosting platform MCP if available. Otherwise, instruct the owner:
+"Deployment triggered — check your host's dashboard for status. Usually takes 1-3 minutes."
 
 Wait 60 seconds, then proceed to production verification.
 
@@ -167,9 +171,9 @@ Status:      [✅ Live and working / 🔴 Issues found]
 
 **Merge conflict after approval:** Sync the branch with main (`git merge main`), resolve conflicts, push again.
 
-**Production deploy fails:** Check Vercel dashboard for build logs. If build breaks, hotfix immediately.
+**Production deploy fails:** Check your host's dashboard for build logs. If build breaks, hotfix immediately.
 
-**Vercel framework preset not set:** Remember: on your team Vercel team, framework preset must be explicitly set (never null). Check Settings → Build & Development → Framework Preset before declaring deploy successful.
+**the hosting platform framework preset not set:** Remember: on your team the hosting platform team, framework preset must be explicitly set (never null). Check Settings → Build & Development → Framework Preset before declaring deploy successful.
 
 ---
 
@@ -445,3 +449,21 @@ place. If your platform provides a workspace-exit tool, use it.
 | "The push was rejected — force-push will fix it" | A rejected push means the remote moved. Investigate; force-push only on your human partner's explicit request. |
 
 *(Adapted in part from obra/superpowers, MIT.)*
+
+
+---
+
+## Stack note
+
+Where this copy says "the payment provider", "the database platform", "the auth
+provider" and so on, a product name was removed, and it means whichever one the
+project in front of you already uses. Where it names a tool outright, that name
+is part of the method and was left alone.
+
+Work that out before you act on this skill: read the dependency manifest, the
+environment example file and the existing configuration. If it is still ambiguous,
+ask. Then apply the method to that provider, on its own terms.
+
+Commands and code in this file may contain `YOUR_PROVIDER` where a real name was
+removed. Fill those in before running anything. A search or check left unfilled will
+run, find nothing, and look like a pass.

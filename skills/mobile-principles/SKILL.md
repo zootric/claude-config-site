@@ -47,7 +47,7 @@ The hit area can extend beyond the visible glyph (use padding, `hitSlop`, or a t
 **SwiftUI - tap and long-press, no pseudo-hover:**
 ```swift
 Image(systemName: "heart")
-  .onTapGesture { toggleLike() }
+  .onTapGesture { toggleLike }
   .contextMenu {
     Button("Share", systemImage: "square.and.arrow.up", action: share)
     Button("Report", systemImage: "flag", role: .destructive, action: report)
@@ -59,8 +59,8 @@ Image(systemName: "heart")
 Box(
   modifier = Modifier
     .combinedClickable(
-      onClick = { toggleLike() },
-      onLongClick = { showContextMenu() },
+      onClick = { toggleLike },
+      onLongClick = { showContextMenu },
     )
 ) {
   Icon(Icons.Default.Favorite, contentDescription = "Like")
@@ -115,7 +115,7 @@ Steven Hoober's research shows portrait phone use is overwhelmingly one-handed o
 ```swift
 ScrollView { content }
   .safeAreaInset(edge: .bottom) {
-    PrimaryCTA().padding()
+    PrimaryCTA.padding
   }
 ```
 
@@ -123,7 +123,7 @@ ScrollView { content }
 ```kotlin
 Column(
   modifier = Modifier
-    .fillMaxSize()
+    .fillMaxSize
     .windowInsetsPadding(WindowInsets.safeDrawing)
 ) { /* content */ }
 ```
@@ -168,7 +168,7 @@ UIView.animate(withDuration: duration) {
 **Compose (helper pattern):**
 ```kotlin
 @Composable
-fun rememberReduceMotion(): Boolean {
+fun rememberReduceMotion: Boolean {
   val context = LocalContext.current
   return remember {
     Settings.Global.getFloat(
@@ -179,11 +179,11 @@ fun rememberReduceMotion(): Boolean {
   }
 }
 
-val reduceMotion = rememberReduceMotion()
-val spec = if (reduceMotion) snap() else tween<Float>(durationMillis = 300)
+val reduceMotion = rememberReduceMotion
+val spec = if (reduceMotion) snap else tween<Float>(durationMillis = 300)
 ```
 
-> Note: `ANIMATOR_DURATION_SCALE` only reflects the developer-options "Animations off" toggle, not the user-facing accessibility setting. For the latter ("Remove animations" in Settings -> Accessibility on Android 14+), use `AccessibilityManager.areTransitionsEnabled()` (API 34+). Deep dive in `references/accessibility-mobile.md`.
+> Note: `ANIMATOR_DURATION_SCALE` only reflects the developer-options "Animations off" toggle, not the user-facing accessibility setting. For the latter ("Remove animations" in Settings -> Accessibility on Android 14+), use `AccessibilityManager.areTransitionsEnabled` (API 34+). Deep dive in `references/accessibility-mobile.md`.
 
 ---
 
@@ -258,10 +258,10 @@ IconButton(
 ```swift
 // BAD - the CTA sits under the home indicator on every modern iPhone
 VStack {
-  Spacer()
+  Spacer
   Button("Continue", action: next)
     .frame(maxWidth: .infinity)
-    .padding()
+    .padding
 }
 ```
 
@@ -271,7 +271,7 @@ ScrollView { content }
   .safeAreaInset(edge: .bottom) {
     Button("Continue", action: next)
       .frame(maxWidth: .infinity)
-      .padding()
+      .padding
   }
 ```
 

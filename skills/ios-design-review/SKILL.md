@@ -122,7 +122,7 @@ Rate each 0-10. Explain what a 10 looks like for anything below 8.
 ### D9 — Animation Discipline (0-10)
 - Animations purposeful (not decorative noise)?
 - Transitions use system conventions (not janky custom)?
-- `.animation(.easeInOut)` vs `.animation(.spring())` used appropriately?
+- `.animation(.easeInOut)` vs `.animation(.spring)` used appropriately?
 - `reducedMotion` respected?
 - A 10: Only system-idiomatic animations, all respect `accessibilityReduceMotion`
 

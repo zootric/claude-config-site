@@ -42,6 +42,10 @@ allowed-tools:
   - mcp__Claude_in_Chrome__browser_batch
 ---
 
+> **Placeholders:** `YOUR_PROVIDER` stands for a product name that was
+> removed. Fill it in before running any command below. A search or a check
+> left unfilled will run, find nothing, and look like a pass.
+
 # /open-browser — Browser Control via Claude in Chrome MCP
 
 Navigate, inspect, screenshot, and automate web pages using the Claude in Chrome MCP.
@@ -164,4 +168,22 @@ read_page → describe mobile layout
 
 **JavaScript-heavy page (SPA):** After navigation, wait a moment and call `read_page` again to get the fully-rendered DOM.
 
-**Page behind auth (Vercel deployment protection):** Log in via browser first, then navigate. Or use `setup-browser-auth` skill.
+**Page behind auth (your host's deployment protection):** Log in via browser first, then navigate. Or use `setup-browser-auth` skill.
+
+
+---
+
+## Stack note
+
+Where this copy says "the payment provider", "the database platform", "the auth
+provider" and so on, a product name was removed, and it means whichever one the
+project in front of you already uses. Where it names a tool outright, that name
+is part of the method and was left alone.
+
+Work that out before you act on this skill: read the dependency manifest, the
+environment example file and the existing configuration. If it is still ambiguous,
+ask. Then apply the method to that provider, on its own terms.
+
+Commands and code in this file may contain `YOUR_PROVIDER` where a real name was
+removed. Fill those in before running anything. A search or check left unfilled will
+run, find nothing, and look like a pass.

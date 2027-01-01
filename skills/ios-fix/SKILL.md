@@ -128,7 +128,7 @@ mkdir -p test/fixtures/ios-fix/
 
 Test file location: `[TestTarget]/[FeatureName]Tests.swift`
 
-Test naming: `func test_[description_of_bug_that_was_fixed]()`
+Test naming: `func test_[description_of_bug_that_was_fixed]`
 
 ---
 

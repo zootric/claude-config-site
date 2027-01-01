@@ -63,7 +63,7 @@ Create a rules file that persists across sessions. This is the highest-leverage 
 - Functional components with hooks (no class components)
 - Named exports (no default exports)
 - colocate tests next to source: `Button.tsx` → `Button.test.tsx`
-- Use `cn()` utility for conditional classNames
+- Use `cn` utility for conditional classNames
 - Error boundaries at route level
 
 ## Boundaries

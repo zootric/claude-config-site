@@ -299,7 +299,7 @@ const dashedMaterial = new THREE.LineDashedMaterial({
 
 // Required for dashed lines
 const line = new THREE.Line(geometry, dashedMaterial);
-line.computeLineDistances();
+line.computeLineDistances;
 ```
 
 ## ShaderMaterial
@@ -317,7 +317,7 @@ const material = new THREE.ShaderMaterial({
     varying vec2 vUv;
     uniform float time;
 
-    void main() {
+    void main {
       vUv = uv;
       vec3 pos = position;
       pos.z += sin(pos.x * 10.0 + time) * 0.1;
@@ -329,8 +329,8 @@ const material = new THREE.ShaderMaterial({
     uniform vec3 color;
     uniform sampler2D texture1;
 
-    void main() {
-      // Use texture2D() for GLSL 1.0, texture() for GLSL 3.0 (glslVersion: THREE.GLSL3)
+    void main {
+      // Use texture2D for GLSL 1.0, texture for GLSL 3.0 (glslVersion: THREE.GLSL3)
       vec4 texColor = texture2D(texture1, vUv);
       gl_FragColor = vec4(color * texColor.rgb, 1.0);
     }
@@ -340,7 +340,7 @@ const material = new THREE.ShaderMaterial({
 });
 
 // Update uniform in animation loop
-material.uniforms.time.value = clock.getElapsedTime();
+material.uniforms.time.value = clock.getElapsedTime;
 ```
 
 ### Built-in Uniforms (auto-provided)
@@ -368,7 +368,7 @@ Full control - no built-in uniforms/attributes.
 const material = new THREE.RawShaderMaterial({
   uniforms: {
     projectionMatrix: { value: camera.projectionMatrix },
-    modelViewMatrix: { value: new THREE.Matrix4() },
+    modelViewMatrix: { value: new THREE.Matrix4 },
   },
   vertexShader: `
     precision highp float;
@@ -376,14 +376,14 @@ const material = new THREE.RawShaderMaterial({
     uniform mat4 projectionMatrix;
     uniform mat4 modelViewMatrix;
 
-    void main() {
+    void main {
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
   `,
   fragmentShader: `
     precision highp float;
 
-    void main() {
+    void main {
       gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
     }
   `,
@@ -443,7 +443,7 @@ const materials = [
 const mesh = new THREE.Mesh(geometry, materials);
 
 // Custom groups
-geometry.clearGroups();
+geometry.clearGroups;
 geometry.addGroup(0, 6, 0); // start, count, materialIndex
 geometry.addGroup(6, 6, 1);
 ```
@@ -452,7 +452,7 @@ geometry.addGroup(6, 6, 1);
 
 ```javascript
 // Load cube texture
-const cubeLoader = new THREE.CubeTextureLoader();
+const cubeLoader = new THREE.CubeTextureLoader;
 const envMap = cubeLoader.load([
   "px.jpg",
   "nx.jpg", // positive/negative X
@@ -471,7 +471,7 @@ scene.environment = envMap;
 
 // HDR environment (recommended)
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
-const rgbeLoader = new RGBELoader();
+const rgbeLoader = new RGBELoader;
 rgbeLoader.load("environment.hdr", (texture) => {
   texture.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = texture;
@@ -483,7 +483,7 @@ rgbeLoader.load("environment.hdr", (texture) => {
 
 ```javascript
 // Clone material
-const clone = material.clone();
+const clone = material.clone;
 clone.color.set(0x00ff00);
 
 // Modify at runtime
@@ -507,7 +507,7 @@ material.needsUpdate = true; // Only needed for some changes
 
 ```javascript
 // Material pooling
-const materialCache = new Map();
+const materialCache = new Map;
 function getMaterial(color) {
   const key = color.toString(16);
   if (!materialCache.has(key)) {
@@ -517,7 +517,7 @@ function getMaterial(color) {
 }
 
 // Dispose when done
-material.dispose();
+material.dispose;
 ```
 
 ## See Also

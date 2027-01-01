@@ -208,7 +208,7 @@ Open [http://localhost:3000](http://localhost:3000).
 | Framework | Next.js 15 | [reason] |
 | Styling | Tailwind v4 | [reason] |
 | Database | YOUR_PROVIDER | [reason] |
-| Deployment | Vercel | [reason] |
+| Deployment | YOUR_PROVIDER | [reason] |
 
 ---
 
@@ -400,7 +400,7 @@ Non-technical. Written for the client's team, not developers.
 
 | Service | What it's for | Account owner | Access info |
 |---|---|---|---|
-| Vercel | Hosting | your team | Client added as member |
+| YOUR_PROVIDER | Hosting | your team | Client added as member |
 | YOUR_PROVIDER | Database | your team | Client added as member |
 | Domain | Web address | [who] | [registrar] |
 

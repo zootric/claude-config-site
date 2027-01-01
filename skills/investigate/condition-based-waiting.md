@@ -22,7 +22,7 @@ digraph when_to_use {
 ```
 
 **Use when:**
-- Tests have arbitrary delays (`setTimeout`, `sleep`, `time.sleep()`)
+- Tests have arbitrary delays (`setTimeout`, `sleep`, `time.sleep`)
 - Tests are flaky (pass sometimes, fail under load)
 - Tests timeout when run in parallel
 - Waiting for async operations to complete
@@ -36,41 +36,41 @@ digraph when_to_use {
 ```typescript
 // ❌ BEFORE: Guessing at timing
 await new Promise(r => setTimeout(r, 50));
-const result = getResult();
-expect(result).toBeDefined();
+const result = getResult;
+expect(result).toBeDefined;
 
 // ✅ AFTER: Waiting for condition
-await waitFor(() => getResult() !== undefined);
-const result = getResult();
-expect(result).toBeDefined();
+await waitFor( => getResult !== undefined);
+const result = getResult;
+expect(result).toBeDefined;
 ```
 
 ## Quick Patterns
 
 | Scenario | Pattern |
 |----------|---------|
-| Wait for event | `waitFor(() => events.find(e => e.type === 'DONE'))` |
-| Wait for state | `waitFor(() => machine.state === 'ready')` |
-| Wait for count | `waitFor(() => items.length >= 5)` |
-| Wait for file | `waitFor(() => fs.existsSync(path))` |
-| Complex condition | `waitFor(() => obj.ready && obj.value > 10)` |
+| Wait for event | `waitFor( => events.find(e => e.type === 'DONE'))` |
+| Wait for state | `waitFor( => machine.state === 'ready')` |
+| Wait for count | `waitFor( => items.length >= 5)` |
+| Wait for file | `waitFor( => fs.existsSync(path))` |
+| Complex condition | `waitFor( => obj.ready && obj.value > 10)` |
 
 ## Implementation
 
 Generic polling function:
 ```typescript
 async function waitFor<T>(
-  condition: () => T | undefined | null | false,
+  condition:  => T | undefined | null | false,
   description: string,
   timeoutMs = 5000
 ): Promise<T> {
-  const startTime = Date.now();
+  const startTime = Date.now;
 
   while (true) {
-    const result = condition();
+    const result = condition;
     if (result) return result;
 
-    if (Date.now() - startTime > timeoutMs) {
+    if (Date.now - startTime > timeoutMs) {
       throw new Error(`Timeout waiting for ${description} after ${timeoutMs}ms`);
     }
 

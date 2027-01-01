@@ -62,9 +62,9 @@ struct ToolbarButton: View {
 ```kotlin
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-fun ToolbarButton(onClick: () -> Unit) {
-  val interactionSource = remember { MutableInteractionSource() }
-  val hovered by interactionSource.collectIsHoveredAsState()
+fun ToolbarButton(onClick:  -> Unit) {
+  val interactionSource = remember { MutableInteractionSource }
+  val hovered by interactionSource.collectIsHoveredAsState
 
   Box(
     modifier = Modifier
@@ -109,9 +109,9 @@ const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 window.addEventListener("keydown", (e) => {
   const cmdOrCtrl = isMac ? e.metaKey : e.ctrlKey;
-  if (cmdOrCtrl && e.key.toLowerCase() === "k") {
-    e.preventDefault();
-    openCommandPalette();
+  if (cmdOrCtrl && e.key.toLowerCase === "k") {
+    e.preventDefault;
+    openCommandPalette;
   }
 });
 ```
@@ -128,10 +128,10 @@ Button("Find", action: focusSearch)
 **Compose Desktop - onKeyEvent + KeyShortcut:**
 ```kotlin
 @OptIn(ExperimentalComposeUiApi::class)
-fun Modifier.commandShortcut(key: Key, onTrigger: () -> Unit) =
+fun Modifier.commandShortcut(key: Key, onTrigger:  -> Unit) =
   onKeyEvent { event ->
     if (event.type == KeyEventType.KeyDown && event.isMetaPressed && event.key == key) {
-      onTrigger(); true
+      onTrigger; true
     } else false
   }
 
@@ -161,20 +161,20 @@ A new window is the wrong answer for transient confirmations, brief settings pan
 @main
 struct MyApp: App {
   var body: some Scene {
-    WindowGroup("Document") { DocumentView() } // peer windows, one per doc
+    WindowGroup("Document") { DocumentView } // peer windows, one per doc
 
-    Window("Inspector", id: "inspector") { InspectorView() }
+    Window("Inspector", id: "inspector") { InspectorView }
       .windowResizability(.contentSize) // tracks intrinsic content size
 
-    Settings { SettingsView() } // ⌘+, target on macOS
+    Settings { SettingsView } // ⌘+, target on macOS
   }
 }
 ```
 
 **Compose Desktop - Window composables, application scope:**
 ```kotlin
-fun main() = application {
-  val docs = remember { mutableStateListOf(Document()) }
+fun main = application {
+  val docs = remember { mutableStateListOf(Document) }
 
   docs.forEach { doc ->
     Window(onCloseRequest = { docs.remove(doc) }, title = doc.title) {
@@ -184,7 +184,7 @@ fun main() = application {
 
   if (showInspector) {
     Window(onCloseRequest = { showInspector = false }, title = "Inspector") {
-      InspectorView()
+      InspectorView
     }
   }
 }
@@ -223,23 +223,23 @@ struct LoginForm: View {
 
 **Compose - FocusRequester + LocalFocusManager:**
 ```kotlin
-val emailFocus = remember { FocusRequester() }
-val passwordFocus = remember { FocusRequester() }
+val emailFocus = remember { FocusRequester }
+val passwordFocus = remember { FocusRequester }
 val focusManager = LocalFocusManager.current
 
 TextField(
   value = email, onValueChange = { email = it },
-  modifier = Modifier.focusRequester(emailFocus).focusable(),
-  keyboardActions = KeyboardActions(onNext = { passwordFocus.requestFocus() }),
+  modifier = Modifier.focusRequester(emailFocus).focusable,
+  keyboardActions = KeyboardActions(onNext = { passwordFocus.requestFocus }),
 )
 
 TextField(
   value = password, onValueChange = { password = it },
-  modifier = Modifier.focusRequester(passwordFocus).focusable(),
-  keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus(); submit() }),
+  modifier = Modifier.focusRequester(passwordFocus).focusable,
+  keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus; submit }),
 )
 
-LaunchedEffect(Unit) { emailFocus.requestFocus() }
+LaunchedEffect(Unit) { emailFocus.requestFocus }
 ```
 
 **Web - tabindex + :focus-visible:**

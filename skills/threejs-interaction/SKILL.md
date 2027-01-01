@@ -23,8 +23,8 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
 // Raycasting for click detection
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
+const raycaster = new THREE.Raycaster;
+const mouse = new THREE.Vector2;
 
 function onClick(event) {
   mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
@@ -46,7 +46,7 @@ window.addEventListener("click", onClick);
 ### Basic Raycasting
 
 ```javascript
-const raycaster = new THREE.Raycaster();
+const raycaster = new THREE.Raycaster;
 
 // From camera (mouse picking)
 raycaster.setFromCamera(mousePosition, camera);
@@ -74,7 +74,7 @@ const intersects = raycaster.intersectObjects(objects, recursive);
 ### Mouse Position Conversion
 
 ```javascript
-const mouse = new THREE.Vector2();
+const mouse = new THREE.Vector2;
 
 function updateMouse(event) {
   // For full window
@@ -84,7 +84,7 @@ function updateMouse(event) {
 
 // For specific canvas element
 function updateMouseCanvas(event, canvas) {
-  const rect = canvas.getBoundingClientRect();
+  const rect = canvas.getBoundingClientRect;
   mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
   mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
 }
@@ -94,7 +94,7 @@ function updateMouseCanvas(event, canvas) {
 
 ```javascript
 function onTouchStart(event) {
-  event.preventDefault();
+  event.preventDefault;
 
   if (event.touches.length === 1) {
     const touch = event.touches[0];
@@ -116,7 +116,7 @@ renderer.domElement.addEventListener("touchstart", onTouchStart);
 ### Raycaster Options
 
 ```javascript
-const raycaster = new THREE.Raycaster();
+const raycaster = new THREE.Raycaster;
 
 // Near/far clipping (default: 0, Infinity)
 raycaster.near = 0;
@@ -144,7 +144,7 @@ raycaster.layers.set(1);
 // Throttle raycast for hover effects
 let lastRaycast = 0;
 function onMouseMove(event) {
-  const now = Date.now();
+  const now = Date.now;
   if (now - lastRaycast < 50) return; // 20fps max
   lastRaycast = now;
 
@@ -188,8 +188,8 @@ controls.autoRotateSpeed = 2.0;
 controls.target.set(0, 1, 0);
 
 // Update in animation loop
-function animate() {
-  controls.update(); // Required for damping and auto-rotate
+function animate {
+  controls.update; // Required for damping and auto-rotate
   renderer.render(scene, camera);
 }
 ```
@@ -205,8 +205,8 @@ controls.rollSpeed = Math.PI / 24;
 controls.dragToLook = true;
 
 // Update with delta
-function animate() {
-  controls.update(clock.getDelta());
+function animate {
+  controls.update(clock.getDelta);
   renderer.render(scene, camera);
 }
 ```
@@ -224,8 +224,8 @@ controls.constrainVertical = true;
 controls.verticalMin = Math.PI / 4;
 controls.verticalMax = (Math.PI * 3) / 4;
 
-function animate() {
-  controls.update(clock.getDelta());
+function animate {
+  controls.update(clock.getDelta);
 }
 ```
 
@@ -237,21 +237,21 @@ import { PointerLockControls } from "three/addons/controls/PointerLockControls.j
 const controls = new PointerLockControls(camera, document.body);
 
 // Lock pointer on click
-document.addEventListener("click", () => {
-  controls.lock();
+document.addEventListener("click",  => {
+  controls.lock;
 });
 
-controls.addEventListener("lock", () => {
+controls.addEventListener("lock",  => {
   console.log("Pointer locked");
 });
 
-controls.addEventListener("unlock", () => {
+controls.addEventListener("unlock",  => {
   console.log("Pointer unlocked");
 });
 
 // Movement
-const velocity = new THREE.Vector3();
-const direction = new THREE.Vector3();
+const velocity = new THREE.Vector3;
+const direction = new THREE.Vector3;
 const moveForward = false;
 const moveBackward = false;
 
@@ -266,10 +266,10 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-function animate() {
+function animate {
   if (controls.isLocked) {
     direction.z = Number(moveForward) - Number(moveBackward);
-    direction.normalize();
+    direction.normalize;
 
     velocity.z -= direction.z * 0.1;
     velocity.z *= 0.9; // Friction
@@ -290,8 +290,8 @@ controls.zoomSpeed = 1.2;
 controls.panSpeed = 0.8;
 controls.staticMoving = true;
 
-function animate() {
-  controls.update();
+function animate {
+  controls.update;
 }
 ```
 
@@ -335,7 +335,7 @@ transformControls.addEventListener("dragging-changed", (event) => {
   orbitControls.enabled = !event.value;
 });
 
-transformControls.addEventListener("change", () => {
+transformControls.addEventListener("change",  => {
   renderer.render(scene, camera);
 });
 
@@ -352,7 +352,7 @@ window.addEventListener("keydown", (event) => {
       transformControls.setMode("scale");
       break;
     case "Escape":
-      transformControls.detach();
+      transformControls.detach;
       break;
   }
 });
@@ -393,8 +393,8 @@ dragControls.addEventListener("dragend", (event) => {
 ### Click to Select
 
 ```javascript
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
+const raycaster = new THREE.Raycaster;
+const mouse = new THREE.Vector2;
 let selectedObject = null;
 
 function onMouseDown(event) {
@@ -453,7 +453,7 @@ document.addEventListener("pointerup", (event) => {
     0.5,
   );
 
-  const selected = selectionBox.select();
+  const selected = selectionBox.select;
   console.log("Selected objects:", selected);
 });
 ```
@@ -461,8 +461,8 @@ document.addEventListener("pointerup", (event) => {
 ### Hover Effects
 
 ```javascript
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
+const raycaster = new THREE.Raycaster;
+const mouse = new THREE.Vector2;
 let hoveredObject = null;
 
 function onMouseMove(event) {
@@ -483,7 +483,7 @@ function onMouseMove(event) {
     hoveredObject = intersects[0].object;
     if (!hoveredObject.userData.originalColor) {
       hoveredObject.userData.originalColor =
-        hoveredObject.material.color.getHex();
+        hoveredObject.material.color.getHex;
     }
     hoveredObject.material.color.set(0xff6600);
     document.body.style.cursor = "pointer";
@@ -508,7 +508,7 @@ document.addEventListener("keyup", (event) => {
   keys[event.code] = false;
 });
 
-function update() {
+function update {
   const speed = 0.1;
 
   if (keys["KeyW"]) player.position.z -= speed;
@@ -526,7 +526,7 @@ function update() {
 
 ```javascript
 function worldToScreen(position, camera) {
-  const vector = position.clone();
+  const vector = position.clone;
   vector.project(camera);
 
   return {
@@ -553,10 +553,10 @@ function screenToWorld(screenX, screenY, camera, targetZ = 0) {
 
   vector.unproject(camera);
 
-  const dir = vector.sub(camera.position).normalize();
+  const dir = vector.sub(camera.position).normalize;
   const distance = (targetZ - camera.position.z) / dir.z;
 
-  return camera.position.clone().add(dir.multiplyScalar(distance));
+  return camera.position.clone.add(dir.multiplyScalar(distance));
 }
 ```
 
@@ -564,10 +564,10 @@ function screenToWorld(screenX, screenY, camera, targetZ = 0) {
 
 ```javascript
 function getRayPlaneIntersection(mouse, camera, plane) {
-  const raycaster = new THREE.Raycaster();
+  const raycaster = new THREE.Raycaster;
   raycaster.setFromCamera(mouse, camera);
 
-  const intersection = new THREE.Vector3();
+  const intersection = new THREE.Vector3;
   raycaster.ray.intersectPlane(plane, intersection);
 
   return intersection;
@@ -586,14 +586,14 @@ class InteractionManager {
     this.camera = camera;
     this.renderer = renderer;
     this.scene = scene;
-    this.raycaster = new THREE.Raycaster();
-    this.mouse = new THREE.Vector2();
+    this.raycaster = new THREE.Raycaster;
+    this.mouse = new THREE.Vector2;
     this.clickables = [];
 
-    this.bindEvents();
+    this.bindEvents;
   }
 
-  bindEvents() {
+  bindEvents {
     const canvas = this.renderer.domElement;
 
     canvas.addEventListener("click", (e) => this.onClick(e));
@@ -602,19 +602,19 @@ class InteractionManager {
   }
 
   updateMouse(event) {
-    const rect = this.renderer.domElement.getBoundingClientRect();
+    const rect = this.renderer.domElement.getBoundingClientRect;
     this.mouse.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
     this.mouse.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
   }
 
-  getIntersects() {
+  getIntersects {
     this.raycaster.setFromCamera(this.mouse, this.camera);
     return this.raycaster.intersectObjects(this.clickables, true);
   }
 
   onClick(event) {
     this.updateMouse(event);
-    const intersects = this.getIntersects();
+    const intersects = this.getIntersects;
 
     if (intersects.length > 0) {
       const object = intersects[0].object;
@@ -629,7 +629,7 @@ class InteractionManager {
     object.userData.onClick = callback;
   }
 
-  dispose() {
+  dispose {
     // Remove event listeners
   }
 }
@@ -674,7 +674,7 @@ Most visitors take an interactive scene for a video. Make it answer before they 
 
 ```javascript
 // pointer in normalised -1..1 (see Mouse Position Conversion); hovering = raycast hit on the hero object
-const lean = new THREE.Vector2();
+const lean = new THREE.Vector2;
 const rest = new THREE.Vector2(0, 0);
 let idle = 1; // 1 = idle drift on, eases to 0 while hovered
 function tick(t, dt) {

@@ -30,6 +30,10 @@ allowed-tools:
   - AskUserQuestion
 ---
 
+> **Placeholders:** `YOUR_PROVIDER` stands for a product name that was
+> removed. Fill it in before running any command below. A search or a check
+> left unfilled will run, find nothing, and look like a pass.
+
 # /launch-checklist — Pre-Launch Gate
 
 Every public launch runs this list. Each item: **PASS / FAIL / WAIVED (reason)**.
@@ -58,7 +62,7 @@ Deep audits are delegated — this skill is the gate, not a duplicate:
 - [ ] If any non-essential cookies/tracking run (GA, pixels, session replay): consent
       banner shown BEFORE those scripts fire, with a real decline option
 - [ ] Decline actually blocks the scripts (test it — most banners fake this)
-- [ ] Analytics-free sites or cookieless analytics (Vercel Analytics, Plausible):
+- [ ] Analytics-free sites or cookieless analytics (your host's analytics, Plausible):
       banner not required — record as WAIVED with that reason, don't add banner theatre
 
 ---
@@ -78,7 +82,7 @@ grep -rn "sk_live\|service_role" .next/static/ 2>/dev/null | head -5
 ### S-2: Force HTTPS
 - [ ] HTTP → HTTPS redirect live (`curl -sI http://domain.com` → 301/308 to https)
 - [ ] No mixed content (no `http://` asset/API URLs in the page source)
-- [ ] Vercel/Netlify: automatic — verify the redirect, don't rebuild it
+- [ ] a managed host: automatic — verify the redirect, don't rebuild it
 
 ---
 
@@ -140,7 +144,7 @@ grep -rn "sk_live\|service_role" .next/static/ 2>/dev/null | head -5
       silently drops leads is worse than no form
 
 ### C-3: Analytics
-- [ ] Analytics live (Vercel Analytics / Plausible / GA4 per project) and
+- [ ] Analytics live (your host's analytics / Plausible / GA4 per project) and
       receiving events — verify a real pageview, not just the snippet
 - [ ] If GA4/pixels: gated behind cookie consent (see L-3)
 - [ ] Conversion events tracked on the primary CTA (not just pageviews)
@@ -210,3 +214,21 @@ Module 8. A FAIL here never blocks the launch, it delays the announcement.
 - [ ] Deep audits run (or scheduled) where quick checks flagged problems
 
 *(Adapted in part from coreyhaines31/marketingskills, MIT.)*
+
+
+---
+
+## Stack note
+
+Where this copy says "the payment provider", "the database platform", "the auth
+provider" and so on, a product name was removed, and it means whichever one the
+project in front of you already uses. Where it names a tool outright, that name
+is part of the method and was left alone.
+
+Work that out before you act on this skill: read the dependency manifest, the
+environment example file and the existing configuration. If it is still ambiguous,
+ask. Then apply the method to that provider, on its own terms.
+
+Commands and code in this file may contain `YOUR_PROVIDER` where a real name was
+removed. Fill those in before running anything. A search or check left unfilled will
+run, find nothing, and look like a pass.

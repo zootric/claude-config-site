@@ -2,20 +2,18 @@
 name: deploy
 version: 2.0.0
 description: |
-  Complete Vercel deployment workflow. Runs pre-deploy checks, executes the
-  deploy, walks through the mandatory post-deploy checklist (framework preset,
-  root directory, deployment protection, domain aliases), and surfaces the
-  right URL to the-owner. Prevents the #1 silent Vercel failure: framework preset null.
-  Triggers: "deploy", "push to production", "deploy to Vercel", "go live",
-  "ship it", "release", "vercel deploy"
+  Deployment workflow for any host. Detects what the project actually deploys to,
+  runs the pre-deploy checks, performs the deploy, then verifies the deployed URL
+  really serves, which a green build does not prove. Carries the known silent
+  failures of the common hosts so a 404 after a successful build is diagnosed in
+  order instead of guessed at.
+  Triggers: "deploy", "push to production", "go live", "ship it", "release"
 triggers:
   - deploy
   - push to production
-  - deploy to vercel
   - go live
   - ship it
   - release
-  - vercel deploy
   - launch
 allowed-tools:
   - Read
@@ -24,335 +22,159 @@ allowed-tools:
   - AskUserQuestion
 ---
 
-# /deploy — Vercel Deployment Checklist
+# /deploy
 
-Run before AND after every Vercel deployment.
-Never skip — lessons from Sentinel-X (April 2026) apply to every project.
+Run before AND after every deployment. The rule this skill exists for:
 
-## Preamble
+> **A green build does not mean the site serves.** Every platform has at least one
+> setting that makes a perfectly built project return 404 on every URL. The build
+> log will not tell you. Only fetching the real URL will.
+
+## Phase 0 - Find out where this deploys
+
+Do not assume. Read the repository:
 
 ```bash
-TODAY=$(date +"%Y-%m-%d")
-PROJECT_DIR=$(pwd)
-PACKAGE_JSON="$PROJECT_DIR/package.json"
-VERCEL_JSON="$PROJECT_DIR/vercel.json"
-
-echo "📁 Project: $PROJECT_DIR"
-echo "📄 package.json: $([ -f "$PACKAGE_JSON" ] && echo "FOUND" || echo "NOT FOUND — wrong directory?")"
-echo "📄 vercel.json: $([ -f "$VERCEL_JSON" ] && echo "FOUND" || echo "none (using defaults)")"
-
-# Check git status
-git status --short 2>/dev/null || echo "Not a git repo"
+# configuration that names a host
+ls -a | grep -iE 'vercel.json|netlify.toml|wrangler.toml|fly.toml|railway.json|render.yaml|Procfile|Dockerfile|captain-definition|amplify.yml'
+ls .github/workflows 2>/dev/null
+# and what the project is built with
+cat package.json 2>/dev/null | head -40 || cat requirements.txt pyproject.toml go.mod Gemfile 2>/dev/null | head -20
+git remote -v
 ```
+
+If that is conclusive, say which host you found and what told you. If two hosts
+appear, or none does, **ask before deploying**. Deploying to the wrong place is
+not a recoverable mistake when a live URL is already in use.
+
+Record the answer in the project's own notes so the next run does not re-ask.
+
+## Phase 1 - Pre-deploy checks
+
+These are the same everywhere.
+
+```bash
+git status                  # nothing unexpected, nothing secret staged
+rm -rf node_modules/.cache  # or the equivalent for the toolchain
+<build command>             # must exit 0
+<type check>                # must exit 0, where the language has one
+```
+
+- **Environment variables.** List every variable the code reads, then compare it
+  against what the host has set. A variable that exists locally and not on the host
+  is the second most common cause of "works on my machine, breaks in production".
+- **Secrets.** Nothing secret in client-side code, nothing secret in the repository.
+- **Small screens.** Check the real layout at 375px before shipping, not after.
+
+Do not continue past a failing check. Fix it or stop and say so.
+
+## Phase 2 - Deploy
+
+Three routes, in order of preference:
+
+1. **Push to the branch the host builds.** The normal path. Commit with a message
+   that says what changed and why, then push.
+2. **The host's CLI**, when the repository is not linked or a build must be forced.
+3. **The host's dashboard**, which is also the only way to redeploy after changing a
+   setting rather than the code.
+
+## Phase 3 - Verify, do not assume
+
+Fetch the deployed URL and read the status code. Do this every time.
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://<the deployed url>/
+```
+
+Then check, in this order:
+
+1. **Does the root URL return 200?** If not, go to Phase 4.
+2. **Is the URL you are about to share the one that actually serves?** A dashboard
+   can show a domain as correctly configured while that domain serves nothing.
+   The only proof is a request. Never hand over a URL you have not fetched.
+3. **Is access protection set the way this project needs?** Most hosts put preview
+   and staging behind authentication by default. Decide before sharing: internal
+   means leave it on and share the authenticated URL, public means turn it off.
+   Never send someone a protected URL without saying so.
+4. **Did you change a setting after the last build?** Settings changes usually do
+   not rebind an existing deployment. Trigger a fresh deploy, without the build
+   cache, or you are looking at the old one.
+
+## Phase 4 - 404 after a successful build
+
+Work down this list. Stop at the first thing that is wrong, fix it, redeploy, and
+re-fetch.
+
+1. **Does the host know what framework this is?** On platforms that auto-detect, a
+   detection that came back empty routes nothing, and the build still passes. This
+   is the single most common silent failure. Check it first, every time.
+2. **Is the root directory right?** It must point at the folder holding the
+   manifest. Monorepos and projects in a subfolder get this wrong constantly.
+3. **Is the output directory right?** The host must be serving the folder the build
+   actually wrote.
+4. **Are you using a URL format this host really serves?** Some hosts have alias
+   formats that look canonical and serve nothing.
+5. **Is access protection returning 401 or 404 to you?** Some hosts hide protected
+   deployments as 404 rather than 401, which looks exactly like a routing failure.
+6. **Was there a deploy after the setting changed?** If not, redeploy without cache.
+7. **Only now read the build log** for rendering and pre-render errors.
+
+## Phase 5 - Custom domain
+
+1. Add the domain in the host, and let it tell you the records it wants.
+2. Add those records at the registrar. Take the values from the host's own
+   instructions for your project, not from memory and not from another project:
+   they differ per host and they change.
+3. Wait for propagation, then fetch both the apex and the `www` form.
+4. Confirm the certificate is issued and that HTTP redirects to HTTPS.
+
+## Phase 6 - Environment variables
+
+Set them through the host, per environment. After any change, redeploy: almost no
+platform applies a new variable to an already-built deployment. Keep
+`.env.example` current in the repository, with placeholders and never a real value.
+
+## Phase 7 - Report
+
+Give the person:
+
+- the URL you actually fetched, and the status code it returned
+- which environment it is, and whether it is protected
+- anything they must do by hand, as a numbered list
+- anything you could not verify, said plainly as not verified
+
+## Quality gates
+
+- [ ] Build and type check pass
+- [ ] No secret in client code or in the repository
+- [ ] Checked at 375px
+- [ ] Deployed URL fetched and returning 200
+- [ ] Protection set deliberately, not left at the default
+- [ ] `.env.example` current
+
+## Known silent failures, by host
+
+Reference only. Find your host in Phase 0 first; nothing above assumes one.
+
+| Host | The trap that passes the build and serves 404 |
+|---|---|
+| Vercel | Framework Preset set to null or Other routes nothing. Settings, Build and Development. Bare `<project>.vercel.app` may not serve on team accounts; use the production alias or a custom domain. Settings changes need a manual redeploy. |
+| Netlify | Publish directory pointing at the repository root instead of the build output. A missing SPA redirect rule gives 404 on every path but `/`. |
+| Cloudflare Pages | Build output directory wrong, or a Functions directory the project does not actually use. |
+| GitHub Pages | Serving from the wrong branch or folder, and a project site served from a subpath needs the base path set in the build. |
+| Railway, Render, Fly | No start command, or the process binding to localhost instead of `0.0.0.0`, or ignoring the injected `PORT`. |
+| Any container host | The image builds and the container exits immediately. Read the container log, not the build log. |
+
+If your host is not listed, the pattern still holds: find its equivalent of "what
+framework is this", "which folder do I serve", and "which URL is real".
+
 
 ---
 
-## Phase 1 — Pre-Deploy Checks
-
-Run ALL of these before touching git:
-
-### 1a — Build check
-
-```bash
-# Clean install and build
-rm -rf .next/ out/ dist/ 2>/dev/null
-npm ci                    # or: bun install / pnpm install
-npm run build
-echo "Build exit code: $?"
-```
-
-⛔ If build fails → STOP. Fix all errors first. Never deploy a broken build.
-
-### 1b — TypeScript check
-
-```bash
-npx tsc --noEmit
-echo "TypeScript exit code: $?"
-```
-
-⛔ If TypeScript errors → STOP. No `any` workarounds without the owner's explicit approval.
-
-### 1c — Environment variable audit
-
-```bash
-# List all env vars used in code
-grep -r "process.env\." . \
-  --include="*.ts" \
-  --include="*.tsx" \
-  --include="*.js" \
-  -h | grep -o 'process\.env\.[A-Z_]*' | sort -u
-```
-
-For each `process.env.VAR_NAME` found:
-- [ ] Exists in `.env.local` ✓
-- [ ] Added to Vercel project settings ✓
-- [ ] Sensitive vars use `NEXT_PUBLIC_` prefix ONLY when browser-safe ✓
-- [ ] No API keys in `NEXT_PUBLIC_` vars ✓
-
-### 1d — Mobile & production sanity
-
-- [ ] Tested at 375px viewport (iPhone SE — smallest common)
-- [ ] No horizontal scroll on mobile
-- [ ] All images use `next/image` (no raw `<img>` tags)
-- [ ] No console.log statements with sensitive data
-- [ ] No `TODO` or `FIXME` in files being shipped
-
----
-
-## Phase 2 — Deploy
-
-### Option A — Via git push (standard)
-
-```bash
-# Stage and commit
-git add -A
-git status  # review what's staged
-
-# Commit with meaningful message
-git commit -m "feat: [brief description of what was built]
-
-[Optional: bullet points of major changes if needed]
-
-Co-Authored-By: Claude Sonnet 4.6 <you@example.com>"
-
-# Push
-git push origin main
-echo "✅ Pushed — Vercel auto-deploy triggered"
-```
-
-### Option B — Redeploy from dashboard (settings change)
-
-When you've changed framework preset, root directory, or env vars AFTER
-the last deployment:
-> "⚠️ Settings changed after last deploy — Vercel won't auto-rebind.
->  Go to Vercel dashboard → Deployments → Redeploy (WITHOUT build cache)."
-
-### Option C — Force deploy via Vercel CLI
-
-```bash
-npx vercel --prod
-```
-
----
-
-## Phase 3 — Post-Deploy Checklist (MANDATORY)
-
-Present this to the owner as manual tasks to verify in Vercel dashboard.
-Never skip. Never assume Vercel auto-detected correctly.
-
-### ✅ Task 1 — Framework Preset (CRITICAL — #1 silent failure)
-
-```
-Vercel dashboard → [Project] → Settings → Build & Development Settings
-→ Framework Preset
-
-Expected: "Next.js" (or your actual framework)
-Bad value: null / "Other"
-
-⚠️ If null or Other:
-   Every URL returns 404 even when build is green and pages prerender.
-   Set it to the correct framework, then Redeploy.
-```
-
-### ✅ Task 2 — Root Directory
-
-```
-Vercel dashboard → [Project] → Settings → Build & Development Settings
-→ Root Directory
-
-Check: does it point to where package.json lives?
-
-If repo has a subfolder structure:
-  - Monorepo with /dashboard → set to "dashboard"
-  - App inside /app subfolder → set to "app"
-  - Root package.json → leave blank / "."
-```
-
-### ✅ Task 3 — Deployment Protection
-
-```
-Vercel dashboard → [Project] → Settings → Deployment Protection
-
-Decide BEFORE sharing the URL:
-  Internal use only → KEEP protection on, share team-slug URL + login
-  Public launch     → DISABLE protection
-
-Never share a protected URL externally without warning.
-```
-
-### ✅ Task 4 — Domain Reality Check (your team Vercel Team)
-
-```
-⚠️ On the "your team" Vercel team:
-Bare <project>.vercel.app NEVER works, even if dashboard shows
-"Valid Configuration".
-
-WORKING URL FORMATS:
-  ✅ <project>-your-team.vercel.app          (production alias)
-  ✅ <project>-git-main-your-team.vercel.app (branch alias)
-  ✅ <subdomain>.<custom-domain>.com        (custom domain)
-
-BROKEN:
-  ❌ <project>.vercel.app                  (bare team alias)
-
-Recommendation: Add a custom domain if a clean URL is required.
-For internal previews: use the -your-team.vercel.app alias.
-```
-
-### ✅ Task 5 — Production Redeploy After Settings Change
-
-```
-If you changed framework preset or root directory AFTER the latest deploy:
-→ Vercel does not auto-rebind
-→ Must manually trigger: Deployments tab → Redeploy → WITHOUT build cache
-
-Signs you need this:
-  - Changed framework preset from null → Next.js
-  - Added a domain
-  - Changed root directory
-  - Updated build command
-```
-
----
-
-## Phase 4 — 404 Debug Decision Tree
-
-When "URL returns 404" after deploy — ALWAYS check in this order:
-
-```
-1. Framework preset set to correct value?
-   → If null/Other → SET IT, Redeploy, done
-   ↓ If correct, continue
-
-2. Root directory set correctly?
-   → If wrong → Fix it, Redeploy
-   ↓ If correct, continue
-
-3. Using correct URL format?
-   → If bare *.vercel.app → Use -your-team.vercel.app alias
-   ↓ If correct format, continue
-
-4. Deployment protection disabled (for public URLs)?
-   → If on → Disable or use authenticated team URL
-   ↓ If off, continue
-
-5. Redeployed AFTER changing any settings?
-   → If not → Redeploy without build cache
-   ↓ If yes, continue
-
-6. Check build logs for SSG/ISR errors
-   → Vercel dashboard → Deployments → latest → Build Logs
-```
-
----
-
-## Phase 5 — Custom Domain Setup
-
-If adding a custom domain for the first time:
-
-```bash
-# Via Vercel CLI
-npx vercel domains add <your-domain.com>
-
-# Then in DNS settings (at registrar):
-# Add CNAME: www → cname.vercel-dns.com
-# Add A record: @ → 76.76.21.21
-```
-
-Verify propagation:
-```bash
-dig +short www.<domain.com>
-nslookup <domain.com>
-```
-
-DNS propagation: usually 5–30 minutes, up to 48 hours.
-
----
-
-## Phase 6 — Environment Variables
-
-For each environment variable:
-
-```bash
-# Add via Vercel CLI
-npx vercel env add [VAR_NAME] production
-
-# Or pull existing to .env.local
-npx vercel env pull .env.local
-```
-
-**Environment variable rules:**
-- `NEXT_PUBLIC_*` = exposed to browser — NEVER put secrets here
-- Non-prefixed vars = server-only — safe for API keys, DB URLs
-- Never commit `.env.local` to git (already in .gitignore)
-- Always add new vars to Vercel BEFORE they're needed in code
-
----
-
-## Phase 7 — Confirm to the owner
-
-```
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-✅ DEPLOYED: [PROJECT_NAME]
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-LIVE URL
-  [URL — use correct alias format, not bare *.vercel.app]
-
-BUILD
-  ✅ Build passed — [build time]
-  ✅ TypeScript clean
-  ✅ No critical console errors
-
-POST-DEPLOY STATUS
-  Framework preset  : [value — e.g. "Next.js"] ✅ / ⚠️ needs set
-  Root directory    : [value] ✅ / ⚠️ needs check
-  Deployment protect: [On / Off]
-  Domain type       : [Custom domain / Team alias]
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-⚠️ MANUAL TASKS FOR the owner
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-[List any items from checklist that need the owner's action in dashboard]
-OR "None — all verified ✅"
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-```
-
----
-
-## Quality Gates
-
-- [ ] `npm run build` passes with zero errors
-- [ ] `tsc --noEmit` passes with zero errors
-- [ ] All env vars present in Vercel project settings
-- [ ] No API keys in `NEXT_PUBLIC_` vars
-- [ ] Post-deploy checklist surfaced to the owner (all 5 items)
-- [ ] URL shared uses correct format (not bare *.vercel.app on your team)
-- [ ] Framework preset confirmed NOT null before sharing any URL
-
----
-
-## Edge Cases
-
-**Build passes locally, fails on Vercel:**
-1. Check Node.js version mismatch (set in `package.json` `engines` field or Vercel settings)
-2. Check for missing env vars (local .env.local vs Vercel project settings)
-3. Check for absolute imports that work locally but not in Vercel build context
-
-**Custom domain shows Vercel default page:**
-Framework preset is null. Set it and redeploy.
-
-**Multiple environments (staging + production):**
-```bash
-# Deploy to staging (preview branch)
-git push origin staging
-
-# Deploy to production (main branch)
-git push origin main
-```
-Use separate env vars per environment in Vercel dashboard.
-
-**Monorepo with multiple apps:**
-Each app gets its own Vercel project with its own root directory.
-Never try to deploy multiple apps from one Vercel project.
+## About this copy
+
+This is a host-neutral rewrite. The author's own version of this skill is written
+around one platform, because that is the platform they deploy to, and a skill that
+assumes your host is worse than useless to you. The method here is the same one.
+What was taken out is a set of choices that were theirs to make and are yours to
+make differently: detect what your project actually runs on, then apply it.

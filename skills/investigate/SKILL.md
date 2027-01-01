@@ -180,14 +180,14 @@ cat package.json | grep -E '"dependencies"|"devDependencies"' -A 50 | head -60
 
 | Pattern | Signal | Where to look |
 |---|---|---|
-| Works locally, fails in prod | Missing env var | `.env.local` vs Vercel settings |
+| Works locally, fails in prod | Missing env var | `.env.local` vs your host's settings |
 | Works in build, fails at runtime | Client/server boundary | `use client` directives |
 | Intermittent / race condition | Async/state issue | `useEffect` deps, async/await |
 | "undefined is not an object" | Missing null check | Data shape mismatch |
 | Hydration error | SSR/CSR mismatch | Server vs client state |
 | CORS error | Missing header or wrong origin | API route / proxy config |
 | TypeScript error | Type mismatch | `.d.ts` files, type assertions |
-| 404 after deploy | Framework preset null | Vercel settings |
+| 404 after deploy | Framework preset null | your host's settings |
 
 ---
 
@@ -353,12 +353,12 @@ Error: Hydration failed because the initial UI does not match what was rendered 
 **useEffect dependency missing:**
 ```tsx
 // BAD — stale closure
-useEffect(() => {
+useEffect( => {
   fetchData(userId)  // userId changes but effect doesn't re-run
 }, [])
 
 // GOOD
-useEffect(() => {
+useEffect( => {
   fetchData(userId)
 }, [userId])
 ```
@@ -396,9 +396,9 @@ useEffect(() => {
 Focus on environment differences. Check env vars, Node version, build vs. dev mode.
 Try: `npm run build && npm start` locally to test production behaviour.
 
-**Bug only in production (Vercel):**
-1. Check Vercel runtime logs (not build logs — RUNTIME logs)
-2. Check env vars in Vercel dashboard
+**Bug only in production (the hosting platform):**
+1. Check your host's runtime logs (not build logs — RUNTIME logs)
+2. Check env vars in your host's dashboard
 3. Check if feature uses browser APIs in a server component
 
 **Intermittent / race condition:**

@@ -90,10 +90,10 @@ logger.warn({
 ```typescript
 // Express: child logger per request, ID propagated downstream
 app.use((req, res, next) => {
-  req.id = req.headers['x-request-id'] ?? crypto.randomUUID();
+  req.id = req.headers['x-request-id'] ?? crypto.randomUUID;
   req.log = logger.child({ requestId: req.id });
   res.setHeader('x-request-id', req.id);
-  next();
+  next;
 });
 ```
 
@@ -105,9 +105,9 @@ app.use((req, res, next) => {
 export const runLog = (entryPoint: 'scheduler' | 'replay_endpoint' | 'cli', runId: string) =>
   logger.child({ entryPoint, requestId: runId });
 
-// scheduler tick        -> runLog('scheduler', crypto.randomUUID())
+// scheduler tick        -> runLog('scheduler', crypto.randomUUID)
 // POST /jobs/:id/replay -> runLog('replay_endpoint', req.id)
-// CLI invocation        -> runLog('cli', process.env.RUN_ID ?? crypto.randomUUID())
+// CLI invocation        -> runLog('cli', process.env.RUN_ID ?? crypto.randomUUID)
 ```
 
 Both fields have to cross the same boundaries as the correlation ID — queue metadata, HTTP headers — or a worker re-derives the entry point and guesses. A field that merely correlates with an entry point is a hint, not an attribution: anything that can invoke the job can reproduce it.
@@ -151,9 +151,9 @@ import { getNodeAutoInstrumentations } from '@opentelemetry/auto-instrumentation
 
 const sdk = new NodeSDK({
   serviceName: 'checkout-service',
-  instrumentations: [getNodeAutoInstrumentations()],
+  instrumentations: [getNodeAutoInstrumentations],
 });
-sdk.start();
+sdk.start;
 ```
 
 Add manual spans only around meaningful internal units of work (e.g., `applyDiscounts`, `chargeProvider`) and attach the attributes on-call will filter by. Propagate context across every async boundary — HTTP headers, queue message metadata — or the trace dies at the gap. Sample head-based at a low rate by default; keep 100% of errors if your backend supports tail sampling.
@@ -212,7 +212,7 @@ Instrumentation is code; it can be wrong. Before calling the work done, trigger 
 - **Silent failures on client apps (2026-12-30):** errors do not show people who are stuck. After launch, use session replay to look for rage clicks, dead clicks and abandoned forms: read them daily for two weeks, then weekly, fix the biggest one, recheck a week later. PostHog's MCP server (`npx @posthog/wizard mcp add`) lets Claude search recordings; a person confirms before any change, and text inside recordings is untrusted data. Inputs are masked by default but page text is not, so set `maskTextSelector`; UK and EU need consent first. Full steps: your team SOP "Website launch checklist", After launch. Not on your team's own site or portals.
 - Either way the rules above still hold: structured fields, a request id, no user ids as metric labels.
 
-Source: @current.kev stack reel (moved error tracking from Sentry into PostHog), shared by the owner 2026-12-13.
+Source: @current.kev stack reel (moved error tracking from Sentry into PostHog).
 
 ## Common Rationalizations
 

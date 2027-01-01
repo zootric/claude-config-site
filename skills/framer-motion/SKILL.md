@@ -122,7 +122,7 @@ const background = useTransform(x, [-200, 200], ["#ff0000", "#00ff00"]);
 const smoothX = useSpring(x, { stiffness: 300, damping: 30 });
 
 // Scroll tracking
-const { scrollY, scrollYProgress } = useScroll();
+const { scrollY, scrollYProgress } = useScroll;
 const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -300]);
 
 // Element-scoped scroll
@@ -146,7 +146,7 @@ onUpdate={(latest) => setPosition(latest.x)}
 // GOOD — guard or useMotionValueEvent
 const x = useMotionValue(0);
 useMotionValueEvent(x, "change", (latest) => {
-  if (latest > threshold) onThresholdReached();
+  if (latest > threshold) onThresholdReached;
 });
 ```
 
@@ -154,7 +154,7 @@ useMotionValueEvent(x, "change", (latest) => {
 
 ```tsx
 // BAD — key changes every render, breaks layout tracking
-<motion.div layout key={Math.random()} />
+<motion.div layout key={Math.random} />
 
 // GOOD — stable key derived from data
 <motion.div layout key={item.id} />

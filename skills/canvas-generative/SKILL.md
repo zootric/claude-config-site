@@ -46,10 +46,10 @@ function handleResize(canvas, ctx, draw) {
     canvas.width = width * dpr;
     canvas.height = height * dpr;
     ctx.scale(dpr, dpr);
-    draw(); // re-render after resize
+    draw; // re-render after resize
   });
   ro.observe(canvas.parentElement);
-  return () => ro.disconnect();
+  return  => ro.disconnect;
 }
 ```
 
@@ -126,13 +126,13 @@ function spawn(x, y) {
   if (aliveCount >= POOL_SIZE) return;
   const p = particles[aliveCount++];
   p.x = x; p.y = y;
-  p.vx = (Math.random() - 0.5) * 2;
-  p.vy = (Math.random() - 0.5) * 2;
-  p.life = 0; p.maxLife = 60 + Math.random() * 60;
+  p.vx = (Math.random - 0.5) * 2;
+  p.vy = (Math.random - 0.5) * 2;
+  p.life = 0; p.maxLife = 60 + Math.random * 60;
   p.active = true;
 }
 
-function update() {
+function update {
   for (let i = aliveCount - 1; i >= 0; i--) {
     const p = particles[i];
     p.x += p.vx; p.y += p.vy;
@@ -214,7 +214,7 @@ function drawLSystem(ctx, commands, len, angle) {
       case '+': ctx._a += angle; break;
       case '-': ctx._a -= angle; break;
       case '[': stack.push({ x: ctx._x, y: ctx._y, a: ctx._a }); break;
-      case ']': { const s = stack.pop(); ctx._x = s.x; ctx._y = s.y; ctx._a = s.a; ctx.moveTo(s.x, s.y); } break;
+      case ']': { const s = stack.pop; ctx._x = s.x; ctx._y = s.y; ctx._a = s.a; ctx.moveTo(s.x, s.y); } break;
     }
   }
 }
@@ -232,7 +232,7 @@ offscreen.width = canvas.width;
 offscreen.height = canvas.height;
 const offCtx = offscreen.getContext('2d');
 
-function render() {
+function render {
   // Draw to offscreen
   offCtx.fillStyle = 'rgba(0, 0, 0, 0.05)'; // trail fade
   offCtx.fillRect(0, 0, offscreen.width, offscreen.height);
@@ -266,7 +266,7 @@ ctx.fillRect(0, 0, w, h);
 
 ```js
 // BAD -- 60fps GPU readback
-function loop() {
+function loop {
   const data = ctx.getImageData(0, 0, w, h); // blocks rendering pipeline
   processPixels(data);
   requestAnimationFrame(loop);
@@ -300,11 +300,11 @@ ctx.scale(dpr, dpr);
 
 ### 4. Never allocate in the hot loop
 
-No `new`, no object spread, no array creation inside `update()` or `render()`. Pre-allocate everything.
+No `new`, no object spread, no array creation inside `update` or `render`. Pre-allocate everything.
 
 ```js
 // BAD
-function update() {
+function update {
   particles.forEach(p => {
     const force = { x: Math.cos(a), y: Math.sin(a) }; // new object every frame per particle
     p.vx += force.x;
@@ -313,7 +313,7 @@ function update() {
 
 // GOOD
 let fx = 0, fy = 0; // reuse
-function update() {
+function update {
   for (let i = 0; i < aliveCount; i++) {
     fx = Math.cos(a); fy = Math.sin(a);
     particles[i].vx += fx;

@@ -10,13 +10,13 @@ description: |
   "visualizer", "react to the beat", "particles from an image", "image to particles", "point cloud", "depth map",
   "hand tracking", "webcam control", "gesture control", "MediaPipe", "Depth Anything", "VJ visuals", "DJ visuals",
   "interactive installation".
-source: "Reel by @be.of.dao (DAO), Substance 1.0, shared by the owner 2026-12-13 (instagram.com/reel/DgwEtCaOvqA)"
+source: "Reel by @be.of.dao (DAO), Substance 1.0 (instagram.com/reel/DgwEtCaOvqA)"
 license: house-authored
 ---
 
 # Reactive visuals: image to particles, music and hands
 
-Learned from @be.of.dao's reel (2026-12-13) launching **Substance 1.0**, a free browser prototype: load any image and
+From @be.of.dao's reel launching **Substance 1.0**, a free browser prototype: load any image and
 it becomes 3D sand; load a track and the kick, snare, hats, lows, mids and highs move it on the beat; or play it live
 with your hands and head on a webcam, or mouse and keyboard. No download, no account. The creator says how it is
 built: depth map per image, a point cloud with one grain per pixel, flowing noise on the graphics card, WebGL,

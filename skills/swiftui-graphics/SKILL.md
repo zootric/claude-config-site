@@ -28,7 +28,7 @@ vendored: 2026-07-20
 | Full layer with overlay (mix shader + bg) | `.layerEffect(ShaderLibrary....)` |
 | View modifier with geometry context | `.visualEffect { content, geometry in }` |
 | Custom drawing (paths, gradients) | `Canvas { context, size in }` |
-| iOS 26+ glassmorphism | `.glassEffect()` / `GlassEffectContainer` |
+| iOS 26+ glassmorphism | `.glassEffect` / `GlassEffectContainer` |
 | Performance dump | `Canvas` with `.opaque(true)` then export |
 
 > **Default order of escalation:** built-in modifiers -> `.visualEffect` -> `Canvas` -> Metal shader. Reach for shaders only when the effect is per-pixel and animated.
@@ -57,8 +57,8 @@ struct RippleView: View {
 
     var body: some View {
         Image("photo")
-            .resizable()
-            .scaledToFit()
+            .resizable
+            .scaledToFit
             .layerEffect(
                 ShaderLibrary.ripple(
                     .float2(Float(rippleOrigin.x), Float(rippleOrigin.y)),
@@ -126,14 +126,14 @@ half4 holographic(float2 position, half4 color, float time) {
 
 ```swift
 struct HolographicCard: View {
-    let startTime = Date()
+    let startTime = Date
 
     var body: some View {
         TimelineView(.animation) { timeline in
             let elapsed = Float(timeline.date.timeIntervalSince(startTime))
             Image("card")
-                .resizable()
-                .scaledToFit()
+                .resizable
+                .scaledToFit
                 .colorEffect(
                     ShaderLibrary.holographic(.float(elapsed))
                 )
@@ -220,14 +220,14 @@ struct HeroCard: View {
     var body: some View {
         if #available(iOS 26.0, *) {
             Image("hero")
-                .resizable()
-                .scaledToFit()
+                .resizable
+                .scaledToFit
                 .glassEffect(.regular)
                 .glassEffectID("hero", in: glassNS)
         } else {
             Image("hero")
-                .resizable()
-                .scaledToFit()
+                .resizable
+                .scaledToFit
                 .background(.ultraThinMaterial)
         }
     }
@@ -384,7 +384,7 @@ LazyVStack {
 // GOOD -- glass on the floating tab bar, opaque cards underneath
 ZStack(alignment: .bottom) {
     ScrollView { LazyVStack { ForEach(items) { Card(item: $0) } } }
-    TabBar().glassEffect(.regular)
+    TabBar.glassEffect(.regular)
 }
 ```
 

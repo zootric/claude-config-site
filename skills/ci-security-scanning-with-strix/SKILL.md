@@ -81,7 +81,7 @@ Strix writes SARIF 2.1.0 to `strix_runs/<run>/findings.sarif`:
 
 ```yaml
       - name: Upload SARIF
-        if: always()
+        if: always
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: strix_runs

@@ -292,8 +292,7 @@ committing to an approach, when an error keeps recurring, before declaring
 done). The advisor reads the full conversation and returns guidance; Claude
 applies it and keeps building. Docs: code.claude.com/docs/en/advisor.
 
-Source: a reel by Arsenii (@ask.arsenii, "How to make Claude Fable cheap",
-shared by the owner 2026-12-13), checked against the docs.
+Source: a reel by Arsenii (@ask.arsenii, "How to make Claude Fable cheap"), checked against the docs.
 
 - **Set it:** `/advisor` opens a picker (Fable, Opus, Sonnet, off), or
   `/advisor opus`; it saves to `advisorModel` in user settings. One session

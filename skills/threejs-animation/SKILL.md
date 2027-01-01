@@ -18,11 +18,11 @@ vendored: 2026-07-20
 import * as THREE from "three";
 
 // Simple procedural animation
-const clock = new THREE.Clock();
+const clock = new THREE.Clock;
 
-function animate() {
-  const delta = clock.getDelta();
-  const elapsed = clock.getElapsedTime();
+function animate {
+  const delta = clock.getDelta;
+  const elapsed = clock.getElapsedTime;
 
   mesh.rotation.y += delta;
   mesh.position.y = Math.sin(elapsed) * 0.5;
@@ -30,7 +30,7 @@ function animate() {
   requestAnimationFrame(animate);
   renderer.render(scene, camera);
 }
-animate();
+animate;
 ```
 
 ## Animation System Overview
@@ -80,8 +80,8 @@ new THREE.VectorKeyframeTrack(".position", times, [
 ]);
 
 // Quaternion track (rotation)
-const q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0));
-const q2 = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI, 0));
+const q1 = new THREE.Quaternion.setFromEuler(new THREE.Euler(0, 0, 0));
+const q2 = new THREE.Quaternion.setFromEuler(new THREE.Euler(0, Math.PI, 0));
 new THREE.QuaternionKeyframeTrack(
   ".quaternion",
   [0, 1],
@@ -132,11 +132,11 @@ const mixer = new THREE.AnimationMixer(model);
 
 // Create action from clip
 const action = mixer.clipAction(clip);
-action.play();
+action.play;
 
 // Update in animation loop
-function animate() {
-  const delta = clock.getDelta();
+function animate {
+  const delta = clock.getDelta;
   mixer.update(delta); // Required!
 
   requestAnimationFrame(animate);
@@ -148,11 +148,11 @@ function animate() {
 
 ```javascript
 mixer.addEventListener("finished", (e) => {
-  console.log("Animation finished:", e.action.getClip().name);
+  console.log("Animation finished:", e.action.getClip.name);
 });
 
 mixer.addEventListener("loop", (e) => {
-  console.log("Animation looped:", e.action.getClip().name);
+  console.log("Animation looped:", e.action.getClip.name);
 });
 ```
 
@@ -164,14 +164,14 @@ Controls playback of an animation clip.
 const action = mixer.clipAction(clip);
 
 // Playback control
-action.play();
-action.stop();
-action.reset();
+action.play;
+action.stop;
+action.reset;
 action.halt(fadeOutDuration);
 
 // Playback state
-action.isRunning();
-action.isScheduled();
+action.isRunning;
+action.isScheduled;
 
 // Time control
 action.time = 0.5; // Current time
@@ -200,7 +200,7 @@ action.blendMode = THREE.AdditiveAnimationBlendMode;
 
 ```javascript
 // Fade in
-action.reset().fadeIn(0.5).play();
+action.reset.fadeIn(0.5).play;
 
 // Fade out
 action.fadeOut(0.5);
@@ -209,11 +209,11 @@ action.fadeOut(0.5);
 const action1 = mixer.clipAction(clip1);
 const action2 = mixer.clipAction(clip2);
 
-action1.play();
+action1.play;
 
 // Later, crossfade to action2
 action1.crossFadeTo(action2, 0.5, true);
-action2.play();
+action2.play;
 ```
 
 ## Loading GLTF Animations
@@ -223,7 +223,7 @@ Most common source of skeletal animations.
 ```javascript
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-const loader = new GLTFLoader();
+const loader = new GLTFLoader;
 loader.load("model.glb", (gltf) => {
   const model = gltf.scene;
   scene.add(model);
@@ -241,13 +241,13 @@ loader.load("model.glb", (gltf) => {
   // Play first animation
   if (clips.length > 0) {
     const action = mixer.clipAction(clips[0]);
-    action.play();
+    action.play;
   }
 
   // Play specific animation by name
   const walkClip = THREE.AnimationClip.findByName(clips, "Walk");
   if (walkClip) {
-    mixer.clipAction(walkClip).play();
+    mixer.clipAction(walkClip).play;
   }
 
   // Store mixer for update loop
@@ -255,8 +255,8 @@ loader.load("model.glb", (gltf) => {
 });
 
 // Animation loop
-function animate() {
-  const delta = clock.getDelta();
+function animate {
+  const delta = clock.getDelta;
   if (window.mixer) window.mixer.update(delta);
 
   requestAnimationFrame(animate);
@@ -290,8 +290,8 @@ scene.add(helper);
 ### Programmatic Bone Animation
 
 ```javascript
-function animate() {
-  const time = clock.getElapsedTime();
+function animate {
+  const time = clock.getElapsedTime;
 
   // Animate bone
   const headBone = skeleton.bones.find((b) => b.name === "Head");
@@ -300,7 +300,7 @@ function animate() {
   }
 
   // Update mixer if also playing clips
-  mixer.update(clock.getDelta());
+  mixer.update(clock.getDelta);
 }
 ```
 
@@ -342,8 +342,8 @@ mesh.morphTargetInfluences[smileIndex] = 1;
 
 ```javascript
 // Procedural
-function animate() {
-  const t = clock.getElapsedTime();
+function animate {
+  const t = clock.getElapsedTime;
   mesh.morphTargetInfluences[0] = (Math.sin(t) + 1) / 2;
 }
 
@@ -354,7 +354,7 @@ const track = new THREE.NumberKeyframeTrack(
   [0, 1, 0],
 );
 const clip = new THREE.AnimationClip("smile", 1, [track]);
-mixer.clipAction(clip).play();
+mixer.clipAction(clip).play;
 ```
 
 ## Animation Blending
@@ -368,9 +368,9 @@ const walkAction = mixer.clipAction(walkClip);
 const runAction = mixer.clipAction(runClip);
 
 // Play all with different weights
-idleAction.play();
-walkAction.play();
-runAction.play();
+idleAction.play;
+walkAction.play;
+runAction.play;
 
 // Set initial weights
 idleAction.setEffectiveWeight(1);
@@ -402,12 +402,12 @@ function updateAnimations(speed) {
 ```javascript
 // Base pose
 const baseAction = mixer.clipAction(baseClip);
-baseAction.play();
+baseAction.play;
 
 // Additive layer (e.g., breathing)
 const additiveAction = mixer.clipAction(additiveClip);
 additiveAction.blendMode = THREE.AdditiveAnimationBlendMode;
-additiveAction.play();
+additiveAction.play;
 
 // Convert clip to additive
 THREE.AnimationUtils.makeClipAdditive(additiveClip);
@@ -429,16 +429,16 @@ THREE.AnimationUtils.makeClipAdditive(clip);
 THREE.AnimationUtils.makeClipAdditive(clip, 0, referenceClip);
 
 // Clone clip
-const clone = clip.clone();
+const clone = clip.clone;
 
 // Get clip duration
 clip.duration;
 
 // Optimize clip (remove redundant keyframes)
-clip.optimize();
+clip.optimize;
 
 // Reset clip to first frame
-clip.resetDuration();
+clip.resetDuration;
 ```
 
 ## Procedural Animation Patterns
@@ -447,24 +447,24 @@ clip.resetDuration();
 
 ```javascript
 // Smooth follow/lerp
-const target = new THREE.Vector3();
-const current = new THREE.Vector3();
-const velocity = new THREE.Vector3();
+const target = new THREE.Vector3;
+const current = new THREE.Vector3;
+const velocity = new THREE.Vector3;
 
 function smoothDamp(current, target, velocity, smoothTime, deltaTime) {
   const omega = 2 / smoothTime;
   const x = omega * deltaTime;
   const exp = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x);
-  const change = current.clone().sub(target);
+  const change = current.clone.sub(target);
   const temp = velocity
-    .clone()
-    .add(change.clone().multiplyScalar(omega))
+    .clone
+    .add(change.clone.multiplyScalar(omega))
     .multiplyScalar(deltaTime);
-  velocity.sub(temp.clone().multiplyScalar(omega)).multiplyScalar(exp);
-  return target.clone().add(change.add(temp).multiplyScalar(exp));
+  velocity.sub(temp.clone.multiplyScalar(omega)).multiplyScalar(exp);
+  return target.clone.add(change.add(temp).multiplyScalar(exp));
 }
 
-function animate() {
+function animate {
   current.copy(smoothDamp(current, target, velocity, 0.3, delta));
   mesh.position.copy(current);
 }
@@ -494,7 +494,7 @@ class Spring {
 const spring = new Spring(100, 10);
 spring.target = 1;
 
-function animate() {
+function animate {
   mesh.position.y = spring.update(delta);
 }
 ```
@@ -502,8 +502,8 @@ function animate() {
 ### Oscillation
 
 ```javascript
-function animate() {
-  const t = clock.getElapsedTime();
+function animate {
+  const t = clock.getElapsedTime;
 
   // Sine wave
   mesh.position.y = Math.sin(t * 2) * 0.5;
@@ -524,18 +524,18 @@ function animate() {
 ## Performance Tips
 
 1. **Share clips**: Same AnimationClip can be used on multiple mixers
-2. **Optimize clips**: Call `clip.optimize()` to remove redundant keyframes
+2. **Optimize clips**: Call `clip.optimize` to remove redundant keyframes
 3. **Disable when off-screen**: Stop mixer updates for invisible objects
 4. **Use LOD for animations**: Simpler rigs for distant characters
-5. **Limit active mixers**: Each mixer.update() has a cost
+5. **Limit active mixers**: Each mixer.update has a cost
 
 ```javascript
 // Pause animation when not visible
-mesh.onBeforeRender = () => {
+mesh.onBeforeRender =  => {
   action.paused = false;
 };
 
-mesh.onAfterRender = () => {
+mesh.onAfterRender =  => {
   // Check if will be visible next frame
   if (!isInFrustum(mesh)) {
     action.paused = true;
@@ -543,7 +543,7 @@ mesh.onAfterRender = () => {
 };
 
 // Cache clips
-const clipCache = new Map();
+const clipCache = new Map;
 function getClip(name) {
   if (!clipCache.has(name)) {
     clipCache.set(name, loadClip(name));

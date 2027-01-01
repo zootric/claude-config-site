@@ -268,7 +268,7 @@ route is used instead (build before buy). Free add-ons may be installed when a j
 buy, sign in or accept terms for him. Check the Blender version support before installing. This Mac has no NVIDIA
 GPU, so CUDA-only solvers will not run here at all, paid or not.
 
-| Add-on | What it does for us | Free or paid | Where | Route we use |
+| Add-on | what it does | Free or paid | Where | Route |
 |---|---|---|---|---|
 | **Grain Operator** by @kamran.waziir (reel DgyZunRtliN, 2026-12-13) | "Houdini inside Blender": PBD grains (wet sand, soil, gravel, snow; glue, plasticity, pin and stitch constraints for slime, goo, flesh), MPM materials (snow, soil, mud, concrete, metal, jello, rubber, water, honey, sand), fluids, soft and rigid bodies with denting, presets and one-click setups, points to mesh and VDB, UV maps carried through the sim. | Unknown: link only by commenting "Grain" (DM funnel); no public store page, licence or version found. Treat as paid until proven free. | DM from the creator only | Not installed. Built-in route below. Revisit only if a public free GPL release appears. |
 | **Carnage Grains** (Max Miles) | GPU grain solver. | Paid, USD 49.99, GPL, Blender 5.1+, NVIDIA only. | Superhive | Skip (cannot run on this Mac). |

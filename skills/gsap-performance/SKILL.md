@@ -47,7 +47,7 @@ GSAP batches updates internally. When mixing GSAP with direct DOM reads/writes o
 
 ## Frequently updated properties (e.g. mouse followers)
 
-Prefer **gsap.quickTo()** for properties that are updated often (e.g. mouse-follower x/y). It reuses a single tween instead of creating new tweens on each update. 
+Prefer **gsap.quickTo** for properties that are updated often (e.g. mouse-follower x/y). It reuses a single tween instead of creating new tweens on each update. 
 
 ```javascript
 let xTo = gsap.quickTo("#id", "x", { duration: 0.4, ease: "power3" }),
@@ -63,7 +63,7 @@ document.querySelector("#container").addEventListener("mousemove", (e) => {
 
 - **pin: true** promotes the pinned element; pin only what’s needed.
 - **scrub** with a small value (e.g. `scrub: 1`) can reduce work during scroll; test on low-end devices.
-- Call **ScrollTrigger.refresh()** only when layout actually changes (e.g. after content load), not on every resize; debounce when possible.
+- Call **ScrollTrigger.refresh** only when layout actually changes (e.g. after content load), not on every resize; debounce when possible.
 
 ## Reduce Simultaneous Work
 
@@ -74,8 +74,8 @@ document.querySelector("#container").addEventListener("mousemove", (e) => {
 
 - ✅ Animate **transform** and **opacity**; use **will-change** in CSS only on elements that animate.
 - ✅ Use **stagger** instead of many separate tweens with manual delays when the animation is the same.
-- ✅ Use **gsap.quickTo()** for frequently updated properties (e.g. mouse followers).
-- ✅ Clean up or kill off-screen animations; call **ScrollTrigger.refresh()** when layout changes, debounced when possible.
+- ✅ Use **gsap.quickTo** for frequently updated properties (e.g. mouse followers).
+- ✅ Clean up or kill off-screen animations; call **ScrollTrigger.refresh** when layout changes, debounced when possible.
 
 ## Do Not
 

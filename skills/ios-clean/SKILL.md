@@ -62,7 +62,7 @@ echo "=== #if DEBUG blocks ==="
 grep -rn "#if DEBUG" --include="*.swift" . 2>/dev/null
 
 echo ""
-echo "=== print() statements ==="
+echo "=== print statements ==="
 grep -rn "^\s*print(" --include="*.swift" . 2>/dev/null | grep -v "//.*print" | head -20
 
 echo ""
@@ -94,7 +94,7 @@ Only remove AFTER the owner confirms the inventory.
 grep -rn "^\s*print(" --include="*.swift" . 2>/dev/null | grep -v "Logger\|log\."
 ```
 
-For each `print()` statement:
+For each `print` statement:
 - If it's debug output → remove it
 - If it's intentional user-visible output → keep it
 - If unclear → flag it for the owner
@@ -134,7 +134,7 @@ xcodebuild test \
 iOS CLEAN COMPLETE
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Removed:
-  print() statements:  [N]
+  print statements:  [N]
   #if DEBUG blocks:    [N]
   TODO comments:       [N]
   Debug files:         [N]

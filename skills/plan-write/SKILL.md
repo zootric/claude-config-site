@@ -111,7 +111,7 @@ that owns the code.]
 - [ ] **Step 1: Write the failing test**
 
 ```python
-def test_specific_behavior():
+def test_specific_behavior:
     result = function(input)
     assert result == expected
 ```
@@ -186,7 +186,7 @@ After writing the complete plan, look at the spec with fresh eyes and check the 
 
 **2. Placeholder scan:** Search your plan for red flags — any of the patterns from the "No Placeholders" section above. Fix them.
 
-**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers()` in Task 3 but `clearFullLayers()` in Task 7 is a bug.
+**3. Type consistency:** Do the types, method signatures, and property names you used in later tasks match what you defined in earlier tasks? A function called `clearLayers` in Task 3 but `clearFullLayers` in Task 7 is a bug.
 
 **4. Step scan:** Every step lets the implementer write exactly one reasonable thing, and no more: a line that decides nothing is a gap, a function body the signature and tests already determine is a transcript. Fix both.
 

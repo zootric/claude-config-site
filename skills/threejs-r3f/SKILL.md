@@ -57,7 +57,7 @@ import { Suspense } from 'react'
 | Hook | Purpose | Gotcha |
 |---|---|---|
 | `useFrame((state, delta) => {})` | Per-frame logic (animation, physics) | Never setState inside |
-| `useThree()` | Access gl, scene, camera, size, viewport, pointer | Destructure only what you need |
+| `useThree` | Access gl, scene, camera, size, viewport, pointer | Destructure only what you need |
 | `useLoader(TextureLoader, url)` | Load any Three.js resource | Wrap parent in Suspense |
 | `useGraph(scene)` | Extract nodes/materials from loaded scene | Useful after useGLTF |
 
@@ -129,7 +129,7 @@ import { BlendFunction } from 'postprocessing'
 | `useGLTF` + Draco | Compress .glb models (70-90% size reduction) |
 | `useTexture` + KTX2 | Compressed GPU textures (1/4 VRAM) |
 | `frameloop="demand"` on Canvas | Only render when something changes (static scenes) |
-| `invalidate()` from useThree | Trigger a render in demand mode |
+| `invalidate` from useThree | Trigger a render in demand mode |
 | Offscreen canvas (`<Canvas eventSource={...}>`) | Run rendering off main thread |
 
 **Target metrics:** < 100 draw calls, < 1M triangles, 60fps on mid-range GPU.
@@ -144,7 +144,7 @@ the settled pile as a still under reduced motion. More effects: the design-resou
 by distance: desktop loads the full GLB, `matchMedia('(max-width: 767px)')` loads the phone LOD (about a quarter of the
 triangles, 2K textures) and its own layout, and no WebGL 2 (`!canvas.getContext('webgl2')`), `prefers-reduced-motion`
 or a load error render no Canvas at all, only the hero still and plain HTML cards (an error boundary around the Canvas
-falls back the same way). The governor is drei's `<PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() =>
+falls back the same way). The governor is drei's `<PerformanceMonitor onDecline={ => setDpr(1)} onIncline={ =>
 setDpr(Math.min(2, window.devicePixelRatio))}>` feeding `<Canvas dpr={dpr}>` (or `<AdaptiveDpr pixelated />`). Make the
 LODs with glTF Transform (`gltf-transform simplify` then `meshopt`, MIT). Pattern: the design-resources skill, "One hero
 object site".
@@ -159,7 +159,7 @@ Causes full React re-render 60x/second. Mutate refs directly.
 
 ```tsx
 // BAD
-useFrame(() => {
+useFrame( => {
   setRotation(prev => prev + 0.01) // React re-render every frame
 })
 
@@ -171,7 +171,7 @@ useFrame((_, delta) => {
 
 ### 2. Never allocate in the render loop
 
-`new Vector3()` per frame = GC spikes = stutter.
+`new Vector3` per frame = GC spikes = stutter.
 
 ```tsx
 // BAD
@@ -181,7 +181,7 @@ useFrame((state) => {
 })
 
 // GOOD
-const _target = useMemo(() => new THREE.Vector3(), [])
+const _target = useMemo( => new THREE.Vector3, [])
 useFrame((state) => {
   _target.set(0, Math.sin(state.clock.elapsedTime), 0)
   meshRef.current.position.copy(_target)
@@ -198,11 +198,11 @@ const texture = useLoader(TextureLoader, '/big-texture.jpg')
 
 // GOOD -- R3F auto-disposes when using JSX primitives
 // For manual resources, dispose in cleanup:
-useEffect(() => {
-  return () => {
-    texture.dispose()
-    geometry.dispose()
-    material.dispose()
+useEffect( => {
+  return  => {
+    texture.dispose
+    geometry.dispose
+    material.dispose
   }
 }, [])
 ```
@@ -213,18 +213,18 @@ State changes in the parent force the entire Canvas to remount = flash, lost sta
 
 ```tsx
 // BAD
-function App() {
+function App {
   const [uiState, setUiState] = useState(false) // re-renders remount Canvas
   return (
     <>
-      <button onClick={() => setUiState(!uiState)}>Toggle</button>
+      <button onClick={ => setUiState(!uiState)}>Toggle</button>
       <Canvas><Scene config={uiState} /></Canvas>
     </>
   )
 }
 
 // GOOD -- isolate Canvas in its own component
-function App() {
+function App {
   return (
     <>
       <UI />
@@ -257,7 +257,7 @@ Loaders (useGLTF, useTexture, useLoader) throw promises. Without Suspense, you g
 Some 3D component packages bundle their own Three.js (ThreeUI's `@designcodeio/threeui` aliases three@0.128 and
 three@0.165). Beside our own `three` that means extra weight and the "Multiple instances of Three.js" warning. Check
 `npm ls three` after adding any 3D package; if it pulls its own copy, rebuild the idea as a component in our R3F scene
-instead (learned 2026-12-13).
+instead .
 
 ---
 

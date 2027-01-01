@@ -192,7 +192,7 @@ import { RectAreaLightHelper } from "three/examples/jsm/helpers/RectAreaLightHel
 import { RectAreaLightUniformsLib } from "three/examples/jsm/lights/RectAreaLightUniformsLib.js";
 
 // Must initialize uniforms first
-RectAreaLightUniformsLib.init();
+RectAreaLightUniformsLib.init;
 
 // RectAreaLight(color, intensity, width, height)
 const rectLight = new THREE.RectAreaLight(0xffffff, 5, 4, 2);
@@ -299,8 +299,8 @@ const rectHelper = new RectAreaLightHelper(rectLight);
 rectLight.add(rectHelper);
 
 // Update helpers when light changes
-dirHelper.update();
-spotHelper.update();
+dirHelper.update;
+spotHelper.update;
 ```
 
 ## Environment Lighting (IBL)
@@ -310,7 +310,7 @@ Image-Based Lighting using HDR environment maps.
 ```javascript
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 
-const rgbeLoader = new RGBELoader();
+const rgbeLoader = new RGBELoader;
 rgbeLoader.load("environment.hdr", (texture) => {
   texture.mapping = THREE.EquirectangularReflectionMapping;
 
@@ -325,20 +325,20 @@ rgbeLoader.load("environment.hdr", (texture) => {
 
 // PMREMGenerator for better reflections
 const pmremGenerator = new THREE.PMREMGenerator(renderer);
-pmremGenerator.compileEquirectangularShader();
+pmremGenerator.compileEquirectangularShader;
 
 rgbeLoader.load("environment.hdr", (texture) => {
   const envMap = pmremGenerator.fromEquirectangular(texture).texture;
   scene.environment = envMap;
-  texture.dispose();
-  pmremGenerator.dispose();
+  texture.dispose;
+  pmremGenerator.dispose;
 });
 ```
 
 ### Cube Texture Environment
 
 ```javascript
-const cubeLoader = new THREE.CubeTextureLoader();
+const cubeLoader = new THREE.CubeTextureLoader;
 const envMap = cubeLoader.load([
   "px.jpg",
   "nx.jpg",
@@ -360,7 +360,7 @@ Capture lighting from a point in space for ambient lighting.
 import { LightProbeGenerator } from "three/examples/jsm/lights/LightProbeGenerator.js";
 
 // Generate from cube texture
-const lightProbe = new THREE.LightProbe();
+const lightProbe = new THREE.LightProbe;
 scene.add(lightProbe);
 
 lightProbe.copy(LightProbeGenerator.fromCubeTexture(cubeTexture));
@@ -420,7 +420,7 @@ scene.add(hemi);
 
 ```javascript
 // Multiple area lights
-RectAreaLightUniformsLib.init();
+RectAreaLightUniformsLib.init;
 
 const light1 = new THREE.RectAreaLight(0xffffff, 5, 2, 2);
 light1.position.set(3, 3, 3);
@@ -440,10 +440,10 @@ scene.add(ambient);
 ## Light Animation
 
 ```javascript
-const clock = new THREE.Clock();
+const clock = new THREE.Clock;
 
-function animate() {
-  const time = clock.getElapsedTime();
+function animate {
+  const time = clock.getElapsedTime;
 
   // Orbit light around scene
   light.position.x = Math.cos(time) * 5;
@@ -456,7 +456,7 @@ function animate() {
   light.color.setHSL((time * 0.1) % 1, 1, 0.5);
 
   // Update helpers if using
-  lightHelper.update();
+  lightHelper.update;
 }
 ```
 

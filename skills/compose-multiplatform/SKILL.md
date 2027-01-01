@@ -84,23 +84,23 @@ Composables follow the same rules. Useful when a feature needs a platform-specif
 ```kotlin
 // commonMain
 @Composable
-expect fun PlatformBlur(modifier: Modifier = Modifier, content: @Composable () -> Unit)
+expect fun PlatformBlur(modifier: Modifier = Modifier, content: @Composable  -> Unit)
 
 // androidMain (uses RuntimeShader on Android 13+)
 @Composable
-actual fun PlatformBlur(modifier: Modifier, content: @Composable () -> Unit) {
-    Box(modifier.graphicsLayer { renderEffect = blurEffect }) { content() }
+actual fun PlatformBlur(modifier: Modifier, content: @Composable  -> Unit) {
+    Box(modifier.graphicsLayer { renderEffect = blurEffect }) { content }
 }
 
 // iosMain (uses UIVisualEffectView via UIKitView)
 @Composable
-actual fun PlatformBlur(modifier: Modifier, content: @Composable () -> Unit) {
+actual fun PlatformBlur(modifier: Modifier, content: @Composable  -> Unit) {
     Box(modifier) {
         UIKitView(
-            factory = { UIVisualEffectView(effect = UIBlurEffect.systemMaterial()) },
-            modifier = Modifier.matchParentSize()
+            factory = { UIVisualEffectView(effect = UIBlurEffect.systemMaterial) },
+            modifier = Modifier.matchParentSize
         )
-        content()
+        content
     }
 }
 ```
@@ -117,7 +117,7 @@ Don't hardcode `Dp` to pixel ratios; trust `Dp` and `LocalDensity` to handle con
 
 ```kotlin
 val density = LocalDensity.current
-val pxValue = with(density) { 16.dp.toPx() }
+val pxValue = with(density) { 16.dp.toPx }
 ```
 
 Avoid reading `density` inside hot loops; cache the conversion.
@@ -174,12 +174,12 @@ Same pattern for `Res.drawable.logo` (image), `Res.string.app_name` (localized s
 
 ## iOS interop with SwiftUI
 
-CMP produces a `UIViewController` you can drop into a SwiftUI app. KMP generates a top-level Kotlin function (commonly named `MainViewController()` or `ComposeUIViewController { ... }`) that returns a `UIViewController`. Wrap it with `UIViewControllerRepresentable`.
+CMP produces a `UIViewController` you can drop into a SwiftUI app. KMP generates a top-level Kotlin function (commonly named `MainViewController` or `ComposeUIViewController { ... }`) that returns a `UIViewController`. Wrap it with `UIViewControllerRepresentable`.
 
 ```kotlin
 // iosMain/kotlin/main.ios.kt
-fun MainViewController(): UIViewController = ComposeUIViewController {
-    AppContent()  // commonMain composable
+fun MainViewController: UIViewController = ComposeUIViewController {
+    AppContent  // commonMain composable
 }
 ```
 
@@ -190,17 +190,17 @@ import ComposeApp  // KMP-generated framework
 
 struct ComposeContent: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIViewController {
-        Main_iosKt.MainViewController()
+        Main_iosKt.MainViewController
     }
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {}
 }
 
 struct ContentView: View {
-    var body: some View { ComposeContent().ignoresSafeArea() }
+    var body: some View { ComposeContent.ignoresSafeArea }
 }
 ```
 
-The Kotlin function name gets mangled to `Main_iosKt.MainViewController()` because the file is `main.ios.kt`. Check the generated framework headers if the symbol name surprises you.
+The Kotlin function name gets mangled to `Main_iosKt.MainViewController` because the file is `main.ios.kt`. Check the generated framework headers if the symbol name surprises you.
 
 ---
 
@@ -210,11 +210,11 @@ No interop ceremony on Android. The Activity hosts the common composable directl
 
 ```kotlin
 // androidApp/src/main/kotlin/MainActivity.kt
-class MainActivity : ComponentActivity() {
+class MainActivity : ComponentActivity {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            AppContent()  // commonMain composable
+            AppContent  // commonMain composable
         }
     }
 }
@@ -232,7 +232,7 @@ Use `UIKitView` for a `UIView` factory or `UIKitViewController` for a `UIViewCon
 // iosMain
 UIKitView(
     factory = {
-        UISwitch().apply {
+        UISwitch.apply {
             addTarget(target, action = NSSelectorFromString("onToggle:"), forControlEvents = UIControlEventValueChanged)
         }
     },
@@ -258,7 +258,7 @@ The animation primer lives in `../compose-motion/SKILL.md`. Cross-platform delta
 
 - **Drawer state on iOS**: native `ModalNavigationDrawer` swipe-to-open from the leading edge conflicts with iOS's back-swipe gesture. Use a button trigger or move the swipe area inward 30dp+.
 - **`LayoutDirection.Rtl` quirks**: Android handles RTL natively, iOS Compose had bugs in 1.6 (text alignment, padding inversions). Improved in 1.7+ but verify with real Arabic/Hebrew strings.
-- **Soft keyboard handling**: `imePadding()` works on Android out of the box. On iOS Compose 1.6+, it requires `IOSKeyboardEventListener` setup or a `WindowInsets` observer wired through the platform layer.
+- **Soft keyboard handling**: `imePadding` works on Android out of the box. On iOS Compose 1.6+, it requires `IOSKeyboardEventListener` setup or a `WindowInsets` observer wired through the platform layer.
 - **`Color.parseHex(...)`** does not exist in Compose. Use `Color(0xFFRRGGBB)` or write a tiny extension.
 - **System fonts on iOS via Compose**: do not fallback to `FontFamily.SansSerif` and expect SF Pro. Compose on iOS ships its own font fallback chain. Either bundle SF Pro via Compose Resources (license-permitting) or use `UIKitView` to drop a native `UILabel` for system-font text.
 - **Animations on Web (Wasm)**: heavier startup, occasional first-frame stutter; profile with browser devtools and lazy-load heavy animation graphs.
@@ -291,7 +291,7 @@ The animation primer lives in `../compose-motion/SKILL.md`. Cross-platform delta
 | Reflection trick or `System.getProperty("os.name")` to detect platform inside `commonMain` | `expect`/`actual` with a typed `Platform` object | Reflection breaks on Wasm/Native; `expect`/`actual` is the contract the compiler enforces |
 | Assuming Android `Context` is reachable in `commonMain` | Inject a typed dependency via `expect class PlatformContext` or a DI scope | `Context` does not exist on iOS/Desktop/Wasm; the code will not compile for those targets |
 | Hardcoding Material colors that look great on Android but jarring on iOS | Define a `commonMain` design system, then optionally adjust 2-3 tokens via `actual` | Cross-platform consistency is good, but iOS users notice when a Material blue feels alien on iPhone |
-| `LaunchedEffect(Unit) { while(true) { delay(16); ... } }` in `commonMain` | `rememberInfiniteTransition()` or scope to lifecycle events | Tight coroutine loops drain battery on iOS; infinite transitions pause when offscreen |
+| `LaunchedEffect(Unit) { while(true) { delay(16); ... } }` in `commonMain` | `rememberInfiniteTransition` or scope to lifecycle events | Tight coroutine loops drain battery on iOS; infinite transitions pause when offscreen |
 
 ---
 

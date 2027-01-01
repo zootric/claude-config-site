@@ -140,7 +140,7 @@ function calculateTotal(items: CartItem[]): number {
 // TODO: add error handling  ← Just add it
 
 // Don't leave commented-out code
-// const oldImplementation = () => { ... }  ← Delete it, git has history
+// const oldImplementation =  => { ... }  ← Delete it, git has history
 ```
 
 ### Document Known Gotchas

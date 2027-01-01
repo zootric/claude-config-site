@@ -23,21 +23,21 @@ const material = new THREE.ShaderMaterial({
     color: { value: new THREE.Color(0xff0000) },
   },
   vertexShader: `
-    void main() {
+    void main {
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
   `,
   fragmentShader: `
     uniform vec3 color;
 
-    void main() {
+    void main {
       gl_FragColor = vec4(color, 1.0);
     }
   `,
 });
 
 // Update in animation loop
-material.uniforms.time.value = clock.getElapsedTime();
+material.uniforms.time.value = clock.getElapsedTime;
 ```
 
 ## ShaderMaterial vs RawShaderMaterial
@@ -62,12 +62,12 @@ const material = new THREE.ShaderMaterial({
     // attribute vec3 normal;
     // attribute vec2 uv;
 
-    void main() {
+    void main {
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
   `,
   fragmentShader: `
-    void main() {
+    void main {
       gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
     }
   `,
@@ -82,7 +82,7 @@ Full control - you define everything.
 const material = new THREE.RawShaderMaterial({
   uniforms: {
     projectionMatrix: { value: camera.projectionMatrix },
-    modelViewMatrix: { value: new THREE.Matrix4() },
+    modelViewMatrix: { value: new THREE.Matrix4 },
   },
   vertexShader: `
     precision highp float;
@@ -91,14 +91,14 @@ const material = new THREE.RawShaderMaterial({
     uniform mat4 projectionMatrix;
     uniform mat4 modelViewMatrix;
 
-    void main() {
+    void main {
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
   `,
   fragmentShader: `
     precision highp float;
 
-    void main() {
+    void main {
       gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
     }
   `,
@@ -125,8 +125,8 @@ const material = new THREE.ShaderMaterial({
     colorValue: { value: new THREE.Color(0xff0000) },
 
     // Matrices
-    mat3Value: { value: new THREE.Matrix3() },
-    mat4Value: { value: new THREE.Matrix4() },
+    mat3Value: { value: new THREE.Matrix3 },
+    mat4Value: { value: new THREE.Matrix4 },
 
     // Textures
     textureValue: { value: texture },
@@ -163,7 +163,7 @@ uniform vec3 vec3Array[2];
 
 ```javascript
 // Direct assignment
-material.uniforms.time.value = clock.getElapsedTime();
+material.uniforms.time.value = clock.getElapsedTime;
 
 // Vector/Color updates
 material.uniforms.position.value.set(x, y, z);
@@ -184,7 +184,7 @@ const material = new THREE.ShaderMaterial({
     varying vec3 vNormal;
     varying vec3 vPosition;
 
-    void main() {
+    void main {
       vUv = uv;
       vNormal = normalize(normalMatrix * normal);
       vPosition = (modelViewMatrix * vec4(position, 1.0)).xyz;
@@ -197,7 +197,7 @@ const material = new THREE.ShaderMaterial({
     varying vec3 vNormal;
     varying vec3 vPosition;
 
-    void main() {
+    void main {
       // Use interpolated values
       gl_FragColor = vec4(vNormal * 0.5 + 0.5, 1.0);
     }
@@ -217,7 +217,7 @@ const material = new THREE.ShaderMaterial({
   vertexShader: `
     varying vec2 vUv;
 
-    void main() {
+    void main {
       vUv = uv;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
@@ -226,7 +226,7 @@ const material = new THREE.ShaderMaterial({
     uniform sampler2D map;
     varying vec2 vUv;
 
-    void main() {
+    void main {
       vec4 texColor = texture2D(map, vUv);
       gl_FragColor = texColor;
     }
@@ -246,7 +246,7 @@ const material = new THREE.ShaderMaterial({
     uniform float time;
     uniform float amplitude;
 
-    void main() {
+    void main {
       vec3 pos = position;
 
       // Wave displacement
@@ -257,7 +257,7 @@ const material = new THREE.ShaderMaterial({
     }
   `,
   fragmentShader: `
-    void main() {
+    void main {
       gl_FragColor = vec4(0.5, 0.8, 1.0, 1.0);
     }
   `,
@@ -272,7 +272,7 @@ const material = new THREE.ShaderMaterial({
     varying vec3 vNormal;
     varying vec3 vWorldPosition;
 
-    void main() {
+    void main {
       vNormal = normalize(normalMatrix * normal);
       vWorldPosition = (modelMatrix * vec4(position, 1.0)).xyz;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
@@ -282,7 +282,7 @@ const material = new THREE.ShaderMaterial({
     varying vec3 vNormal;
     varying vec3 vWorldPosition;
 
-    void main() {
+    void main {
       // cameraPosition is auto-provided by ShaderMaterial
       vec3 viewDirection = normalize(cameraPosition - vWorldPosition);
       float fresnel = pow(1.0 - dot(viewDirection, vNormal), 3.0);
@@ -346,7 +346,7 @@ const material = new THREE.ShaderMaterial({
     varying vec3 vNormal;
     varying vec3 vViewPosition;
 
-    void main() {
+    void main {
       vNormal = normalize(normalMatrix * normal);
       vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
       vViewPosition = mvPosition.xyz;
@@ -357,7 +357,7 @@ const material = new THREE.ShaderMaterial({
     varying vec3 vNormal;
     varying vec3 vViewPosition;
 
-    void main() {
+    void main {
       vec3 viewDir = normalize(-vViewPosition);
       float rim = 1.0 - max(0.0, dot(viewDir, vNormal));
       rim = pow(rim, 4.0);
@@ -393,7 +393,7 @@ real time:
 uniform float progress;
 uniform sampler2D noiseMap;
 
-void main() {
+void main {
   float noise = texture2D(noiseMap, vUv).r;
 
   if (noise < progress) {
@@ -440,7 +440,7 @@ material.onBeforeCompile = (shader) => {
 
 // Update in animation loop
 if (material.userData.shader) {
-  material.userData.shader.uniforms.time.value = clock.getElapsedTime();
+  material.userData.shader.uniforms.time.value = clock.getElapsedTime;
 }
 ```
 
@@ -505,7 +505,7 @@ texture2D(sampler, coord)
 texture2D(sampler, coord, bias)
 textureCube(sampler, coord)
 
-// GLSL 3.0 (glslVersion: THREE.GLSL3) - use texture()
+// GLSL 3.0 (glslVersion: THREE.GLSL3) - use texture
 // texture(sampler, coord) replaces texture2D/textureCube
 // Also use: out vec4 fragColor instead of gl_FragColor
 
@@ -565,7 +565,7 @@ const fragmentShader = `
   uniform sampler2D depthTexture;
   varying vec2 vUv;
 
-  void main() {
+  void main {
     float depth = texture2D(depthTexture, vUv).r;
     float linearDepth = perspectiveDepthToViewZ(depth, 0.1, 1000.0);
     gl_FragColor = vec4(vec3(-linearDepth / 100.0), 1.0);
@@ -598,13 +598,13 @@ const material = new THREE.ShaderMaterial({
   vertexShader: `
     attribute vec3 offset;
 
-    void main() {
+    void main {
       vec3 pos = position + offset;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
     }
   `,
   fragmentShader: `
-    void main() {
+    void main {
       gl_FragColor = vec4(1.0, 0.0, 0.0, 1.0);
     }
   `,
@@ -622,7 +622,7 @@ material.onBeforeCompile = (shader) => {
 
 // Visual debugging
 fragmentShader: `
-  void main() {
+  void main {
     // Debug UV
     gl_FragColor = vec4(vUv, 0.0, 1.0);
 
@@ -669,8 +669,8 @@ import { MeshSurfaceSampler } from "three/examples/jsm/math/MeshSurfaceSampler.j
 
 const COUNT = isPhone ? 6000 : 20000;
 function sample(mesh) {
-  const s = new MeshSurfaceSampler(mesh).build();
-  const out = new Float32Array(COUNT * 3), p = new THREE.Vector3();
+  const s = new MeshSurfaceSampler(mesh).build;
+  const out = new Float32Array(COUNT * 3), p = new THREE.Vector3;
   for (let i = 0; i < COUNT; i++) { s.sample(p); p.toArray(out, i * 3); }
   return out;
 }
@@ -685,7 +685,7 @@ geo.setAttribute("aTarget", new THREE.BufferAttribute(sample(meshB), 3));
 ```glsl
 uniform sampler2D uImage; uniform vec2 uMouse; uniform float uStrength;
 varying vec2 vUv;
-void main() {
+void main {
   vec2 d = vUv - uMouse;
   float f = smoothstep(0.25, 0.0, length(d));
   vec2 uv = vUv - d * f * uStrength;

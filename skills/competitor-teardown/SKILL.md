@@ -17,7 +17,7 @@ modified: identity and platform names removed; see the source link
 > **STORIFY is a must here (2026-12-23).** Read `~/.claude/skills/storify/SKILL.md` and fill the story line first: Someone, Tension, Obstacle, Risk, Intervention, Future You. In this skill: write the competitor's story line too, and find the letter they leave out.
 
 Adapted from the MIT licensed reverse-engineer-marketing skill (github.com/coreyhaines31/marketingskills, Corey
-Haines), shown in a reel by Jens Heitmann (shared 2026-12-13). your team SOP with the rules:
+Haines), shown in a reel by Jens Heitmann . your team SOP with the rules:
 `docs/` in your team repo. Read it first when working on your-team.
 
 A teardown is a history, not a profile: when the company grew, what it did around those months, how the user

@@ -58,7 +58,7 @@ Animate as an element enters/exits the scrollport.
 ```css
 .reveal {
   animation: fade-in linear both;
-  animation-timeline: view();
+  animation-timeline: view;
   animation-range: entry 0% entry 100%;
 }
 
@@ -88,9 +88,9 @@ Use the [Scroll-driven Animations tool](https://scroll-driven-animations.style/t
 ### Same-Document (SPA)
 
 ```js
-document.startViewTransition(() => {
+document.startViewTransition( => {
   // Update the DOM synchronously
-  updateContent();
+  updateContent;
 });
 ```
 
@@ -260,15 +260,15 @@ Container-relative units in keyframes:
 }
 ```
 
-Shape morphing: transition between `circle()`, `ellipse()`, `polygon()`, `inset()` — as long as the function type and point count match.
+Shape morphing: transition between `circle`, `ellipse`, `polygon`, `inset` — as long as the function type and point count match.
 
 Shrinking hero (2026-12-13): a full bleed hero that insets into a rounded card as it scrolls away, so the next section rises out from under it. Animate clip-path and radius, never width (no reflow):
 
 ```css
-@supports (animation-timeline: view()) {
+@supports (animation-timeline: view) {
   .hero-media {
     animation: hero-shrink linear both;
-    animation-timeline: view();
+    animation-timeline: view;
     animation-range: exit 0% exit 60%;
   }
 }
@@ -332,7 +332,7 @@ Circular reveal from a focal point on load: `clip-path: circle(0% at 70% 50%)` t
 |---|---|---|
 | `transition: all 300ms` | `transition: opacity 300ms, transform 300ms` | `all` triggers transitions on every property change, causes unexpected animations, and prevents browser optimization |
 | Animate `width`, `height`, `top`, `left` | Animate `transform`, `opacity`, `clip-path`, `filter` | Layout-triggering properties force reflow on every frame — composite-only properties run on GPU |
-| Scroll-driven animations without fallback | `@supports (animation-timeline: scroll()) { ... }` | Firefox only added support in v128+, older Safari versions lack support |
+| Scroll-driven animations without fallback | `@supports (animation-timeline: scroll) { ... }` | Firefox only added support in v128+, older Safari versions lack support |
 | `@starting-style` without `transition-behavior` | Always pair with `allow-discrete` for display/overlay | Without it, `display: none` transitions are skipped entirely |
 | Anchor positioning without `position-try-fallbacks` | Always define fallback positions | Element clips out of viewport if primary position has no space |
 | `animation-fill-mode: forwards` on scroll-driven | Use `both` for scroll-driven animations | `forwards` can lock the element in its final state even when scrolling back |

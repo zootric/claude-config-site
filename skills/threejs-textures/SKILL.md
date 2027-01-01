@@ -18,7 +18,7 @@ vendored: 2026-07-20
 import * as THREE from "three";
 
 // Load texture
-const loader = new THREE.TextureLoader();
+const loader = new THREE.TextureLoader;
 const texture = loader.load("texture.jpg");
 
 // Apply to material
@@ -32,7 +32,7 @@ const material = new THREE.MeshStandardMaterial({
 ### Basic Loading
 
 ```javascript
-const loader = new THREE.TextureLoader();
+const loader = new THREE.TextureLoader;
 
 // Async with callbacks
 loader.load(
@@ -52,7 +52,7 @@ material.map = texture;
 ```javascript
 function loadTexture(url) {
   return new Promise((resolve, reject) => {
-    new THREE.TextureLoader().load(url, resolve, undefined, reject);
+    new THREE.TextureLoader.load(url, resolve, undefined, reject);
   });
 }
 
@@ -119,7 +119,7 @@ texture.magFilter = THREE.LinearFilter; // Smooth (default)
 texture.magFilter = THREE.NearestFilter; // Pixelated (retro games)
 
 // Anisotropic filtering (sharper at angles)
-texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+texture.anisotropy = renderer.capabilities.getMaxAnisotropy;
 ```
 
 ### Generate Mipmaps
@@ -193,7 +193,7 @@ const video = document.createElement("video");
 video.src = "video.mp4";
 video.loop = true;
 video.muted = true;
-video.play();
+video.play;
 
 const texture = new THREE.VideoTexture(video);
 texture.colorSpace = THREE.SRGBColorSpace;
@@ -206,7 +206,7 @@ texture.colorSpace = THREE.SRGBColorSpace;
 ```javascript
 import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader.js";
 
-const ktx2Loader = new KTX2Loader();
+const ktx2Loader = new KTX2Loader;
 ktx2Loader.setTranscoderPath("path/to/basis/");
 ktx2Loader.detectSupport(renderer);
 
@@ -222,7 +222,7 @@ For environment maps and skyboxes.
 ### CubeTextureLoader
 
 ```javascript
-const loader = new THREE.CubeTextureLoader();
+const loader = new THREE.CubeTextureLoader;
 const cubeTexture = loader.load([
   "px.jpg",
   "nx.jpg", // +X, -X
@@ -246,15 +246,15 @@ material.envMap = cubeTexture;
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 
 const pmremGenerator = new THREE.PMREMGenerator(renderer);
-pmremGenerator.compileEquirectangularShader();
+pmremGenerator.compileEquirectangularShader;
 
-new RGBELoader().load("environment.hdr", (texture) => {
+new RGBELoader.load("environment.hdr", (texture) => {
   const envMap = pmremGenerator.fromEquirectangular(texture).texture;
   scene.environment = envMap;
   scene.background = envMap;
 
-  texture.dispose();
-  pmremGenerator.dispose();
+  texture.dispose;
+  pmremGenerator.dispose;
 });
 ```
 
@@ -265,7 +265,7 @@ new RGBELoader().load("environment.hdr", (texture) => {
 ```javascript
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
 
-const loader = new RGBELoader();
+const loader = new RGBELoader;
 loader.load("environment.hdr", (texture) => {
   texture.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = texture;
@@ -278,7 +278,7 @@ loader.load("environment.hdr", (texture) => {
 ```javascript
 import { EXRLoader } from "three/examples/jsm/loaders/EXRLoader.js";
 
-const loader = new EXRLoader();
+const loader = new EXRLoader;
 loader.load("environment.exr", (texture) => {
   texture.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = texture;
@@ -354,7 +354,7 @@ scene.add(cubeCamera);
 reflectiveMaterial.envMap = cubeRenderTarget.texture;
 
 // Update in animation loop (expensive!)
-function animate() {
+function animate {
   // Hide reflective object, update env map, show again
   reflectiveObject.visible = false;
   cubeCamera.position.copy(reflectiveObject.position);
@@ -405,7 +405,7 @@ const material = new THREE.ShaderMaterial({
     uniform vec2 uvOffset;
     uniform vec2 uvScale;
 
-    void main() {
+    void main {
       vUv = uv * uvScale + uvOffset;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
@@ -414,7 +414,7 @@ const material = new THREE.ShaderMaterial({
     varying vec2 vUv;
     uniform sampler2D map;
 
-    void main() {
+    void main {
       gl_FragColor = texture2D(map, vUv);
     }
   `,
@@ -504,7 +504,7 @@ function generateNoiseTexture(size = 256) {
   const data = new Uint8Array(size * size * 4);
 
   for (let i = 0; i < size * size; i++) {
-    const value = Math.random() * 255;
+    const value = Math.random * 255;
     data[i * 4] = value;
     data[i * 4 + 1] = value;
     data[i * 4 + 2] = value;
@@ -543,7 +543,7 @@ function generateGradientTexture(color1, color2, size = 256) {
 
 ```javascript
 // Single texture
-texture.dispose();
+texture.dispose;
 
 // Material textures
 function disposeMaterial(material) {
@@ -564,11 +564,11 @@ function disposeMaterial(material) {
 
   maps.forEach((mapName) => {
     if (material[mapName]) {
-      material[mapName].dispose();
+      material[mapName].dispose;
     }
   });
 
-  material.dispose();
+  material.dispose;
 }
 ```
 
@@ -576,9 +576,9 @@ function disposeMaterial(material) {
 
 ```javascript
 class TexturePool {
-  constructor() {
-    this.textures = new Map();
-    this.loader = new THREE.TextureLoader();
+  constructor {
+    this.textures = new Map;
+    this.loader = new THREE.TextureLoader;
   }
 
   async get(url) {
@@ -597,14 +597,14 @@ class TexturePool {
   dispose(url) {
     const texture = this.textures.get(url);
     if (texture) {
-      texture.dispose();
+      texture.dispose;
       this.textures.delete(url);
     }
   }
 
-  disposeAll() {
-    this.textures.forEach((t) => t.dispose());
-    this.textures.clear();
+  disposeAll {
+    this.textures.forEach((t) => t.dispose);
+    this.textures.clear;
   }
 }
 ```

@@ -47,6 +47,10 @@ allowed-tools:
   - AskUserQuestion
 ---
 
+> **Placeholders:** `YOUR_PROVIDER` stands for a product name that was
+> removed. Fill it in before running any command below. A search or a check
+> left unfilled will run, find nothing, and look like a pass.
+
 # /seo-audit — Complete SEO Audit
 
 Systematic SEO audit from technical foundation to content strategy.
@@ -193,7 +197,7 @@ Sitemap: https://[domain.com]/sitemap.xml
       (`GPTBot`, `ClaudeBot`, `Google-Extended`, `CCBot`) by the client's licensing choice.
       A named group replaces the `*` group for that bot. Rules and template:
       `references/technical-and-crawl.md`
-- [ ] Firewall / bot protection (Vercel, Cloudflare) not blocking search bots
+- [ ] Firewall / bot protection (your host or your CDN) not blocking search bots
 - [ ] Primary content, canonical, meta robots and JSON-LD present in the raw server HTML, not
       only after JavaScript (`curl -s URL` vs rendered DOM)
 
@@ -728,3 +732,21 @@ For every new page or content piece before publishing:
 ```
 
 *(Adapted in part from coreyhaines31/marketingskills and AgriciDaniel/claude-seo, MIT.)*
+
+
+---
+
+## Stack note
+
+Where this copy says "the payment provider", "the database platform", "the auth
+provider" and so on, a product name was removed, and it means whichever one the
+project in front of you already uses. Where it names a tool outright, that name
+is part of the method and was left alone.
+
+Work that out before you act on this skill: read the dependency manifest, the
+environment example file and the existing configuration. If it is still ambiguous,
+ask. Then apply the method to that provider, on its own terms.
+
+Commands and code in this file may contain `YOUR_PROVIDER` where a real name was
+removed. Fill those in before running anything. A search or check left unfilled will
+run, find nothing, and look like a pass.

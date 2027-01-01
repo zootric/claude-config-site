@@ -14,7 +14,7 @@ vendored: 2026-12-18
 
 Source: `landing-page-design` from [github.com/elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills)
 by Elaya (product designer), MIT licence, commit `456d9e0`, installed 2026-12-18. Licence text in `LICENSE` beside this
-file; upstream credits kept at the end. Found through a reel by @sully.omarr shared by the owner on 2026-12-18. The
+file; upstream credits kept at the end. Found through a reel by @sully.omarr. The
 upstream text below is kept as written apart from dashes and emoji removed. Read this adaptation first: where it
 conflicts with the upstream text, this section wins.
 
@@ -439,7 +439,7 @@ Every interactive element ships with its full state set:
 - **Focus**: a visible focus ring. Accessibility requirement, not optional.
 - **Loading**: skeleton loaders shaped like the real layout, not circular spinners
 - **Empty**: a composed "getting started" view, never a blank panel
-- **Error**: inline and specific. Never `window.alert()`.
+- **Error**: inline and specific. Never `window.alert`.
 
 No dead links. A button pointing at `#` is either linked or visually disabled. The current page must be indicated in the navigation.
 

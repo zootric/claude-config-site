@@ -67,7 +67,7 @@ If no live URL yet: `npm run build` and note bundle sizes from the build output.
 
 ### F-1: Compress images
 ```bash
-find public/ app/ -type f \( -name "*.png" -o -name "*.jpg" -o -name "*.jpeg" \) \
+find public/ app/ -type f \(-name "*.png" -o -name "*.jpg" -o -name "*.jpeg" \) \
   -size +150k -exec du -h {} \; | sort -rh | head -20
 ```
 - [ ] Hero images < 200KB, card/thumb images < 100KB
@@ -147,7 +147,7 @@ npx knip 2>/dev/null || npx depcheck
 ## Phase 2 — Delivery layer
 
 ### D-1: CDN
-- [ ] On Vercel/Netlify: static assets + `next/image` already edge-cached — confirm,
+- [ ] On a managed host: static assets + `next/image` already edge-cached — confirm,
       don't rebuild. Self-hosted: put CloudFront/Cloudflare in front of static + media
 - [ ] Large media (video, big galleries) on object storage + CDN, not in the app bundle
 
@@ -155,7 +155,7 @@ npx knip 2>/dev/null || npx depcheck
 ```bash
 curl -s -H "Accept-Encoding: gzip, br" -o /dev/null -w "%{size_download} bytes\n" [API_URL]
 ```
-- [ ] Responses gzip/brotli-compressed (Vercel: automatic; self-hosted Node/.NET:
+- [ ] Responses gzip/brotli-compressed (the hosting platform: automatic; self-hosted Node/.NET:
       enable compression middleware)
 - [ ] Responses return only fields the client uses — no `SELECT *` dumps over the wire
 - [ ] Anything > 100KB JSON: paginate it, trim it, or cache it
@@ -185,7 +185,7 @@ curl -s -H "Accept-Encoding: gzip, br" -o /dev/null -w "%{size_download} bytes\n
 - [ ] Pure hot-path functions memoised; repeated identical work eliminated
 
 ### S-4: Load balancer
-- [ ] Vercel/serverless: scaling and balancing are platform-managed — nothing to add;
+- [ ] a managed host: scaling and balancing are platform-managed — nothing to add;
       say so in the report rather than inventing work
 - [ ] Self-hosted (VPS/.NET API): run ≥2 instances behind nginx/Caddy or the cloud LB,
       with health-check endpoint; sessions must be stateless (JWT/Redis) first
@@ -209,7 +209,7 @@ ORDER BY mean_exec_time DESC LIMIT 10;
 ```bash
 grep -rn "await.*\.(from\|findUnique\|findFirst\|query)" --include="*.ts" app/ lib/ | grep -B2 -A2 "for\s*(\|\.map(" | head -20
 ```
-- [ ] No query inside a loop/`.map()` — batch with `IN`, a join, or a nested select
+- [ ] No query inside a loop/`.map` — batch with `IN`, a join, or a nested select
       (the database platform: `select("*, author(*)")` — one query, not one per row)
 - [ ] Confirm by counting queries per page-load in dev logs: one list = O(1) queries, not O(n)
 
@@ -258,7 +258,7 @@ FIXED ([N]):
   P-1: [Fix] — [files] — [measured effect]
 
 DELIBERATELY SKIPPED ([N]):
-  [Item] — [reason, e.g. "load balancer: Vercel-managed, nothing to add"]
+  [Item] — [reason, e.g. "load balancer: YOUR_PROVIDER-managed, nothing to add"]
 
 REMAINING ([N] — need access/decisions):
   [Item] — [what's needed]

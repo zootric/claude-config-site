@@ -77,9 +77,9 @@ Write one minimal test showing what should happen.
 
 <Good>
 ```typescript
-test('retries failed operations 3 times', async () => {
+test('retries failed operations 3 times', async  => {
   let attempts = 0;
-  const operation = () => {
+  const operation =  => {
     attempts++;
     if (attempts < 3) throw new Error('fail');
     return 'success';
@@ -96,10 +96,10 @@ Clear name, tests real behavior, one thing
 
 <Bad>
 ```typescript
-test('retry works', async () => {
-  const mock = jest.fn()
-    .mockRejectedValueOnce(new Error())
-    .mockRejectedValueOnce(new Error())
+test('retry works', async  => {
+  const mock = jest.fn
+    .mockRejectedValueOnce(new Error)
+    .mockRejectedValueOnce(new Error)
     .mockResolvedValueOnce('success');
   await retryOperation(mock);
   expect(mock).toHaveBeenCalledTimes(3);
@@ -136,10 +136,10 @@ Write simplest code to pass the test.
 
 <Good>
 ```typescript
-async function retryOperation<T>(fn: () => Promise<T>): Promise<T> {
+async function retryOperation<T>(fn:  => Promise<T>): Promise<T> {
   for (let i = 0; i < 3; i++) {
     try {
-      return await fn();
+      return await fn;
     } catch (e) {
       if (i === 2) throw e;
     }
@@ -153,7 +153,7 @@ Just enough to pass
 <Bad>
 ```typescript
 async function retryOperation<T>(
-  fn: () => Promise<T>,
+  fn:  => Promise<T>,
   options?: {
     maxRetries?: number;
     backoff?: 'linear' | 'exponential';
@@ -261,7 +261,7 @@ When writing or changing any test, read [writing-good-tests.md](writing-good-tes
 
 **RED**
 ```typescript
-test('rejects empty email', async () => {
+test('rejects empty email', async  => {
   const result = await submitForm({ email: '' });
   expect(result.error).toBe('Email required');
 });
@@ -276,7 +276,7 @@ FAIL: expected 'Email required', got undefined
 **GREEN**
 ```typescript
 function submitForm(data: FormData) {
-  if (!data.email?.trim()) {
+  if (!data.email?.trim) {
     return { error: 'Email required' };
   }
   // ...

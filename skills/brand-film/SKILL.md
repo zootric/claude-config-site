@@ -14,7 +14,7 @@ description: |
 source: https://github.com/nexu-io/openmotion
 license: Apache-2.0
 modified: identity and platform names removed; see the source link
-reference: Built 2026-11-29 for your team brand film ("Built to grow") from reels @xzecreative DgSKNz-o33Z (visual) and
+reference: Built from reels @xzecreative DgSKNz-o33Z (visual) and
   @nick_saraev DgSm2zDPdWz (OpenMotion). Method adapted from OpenMotion skills (openmotion-recreate,
   openmotion-director, openmotion-production/reference-video.md), Copyright nexu-io, Apache License 2.0, see
   LICENSE-openmotion.txt. Write-up and engine are house-authored.
@@ -180,7 +180,7 @@ v1 read as hard and basic. The v2 engine is the default now:
   with people and steps moving over time (tracked, in view), never instant AI results.
 - **Render one job at a time** and keep every process under about 8 GB (PNG frames piped, never zoompan on long
   clips). A wait loop that greps for `render.mjs` matches itself; wait on the PID or the log's "done" line instead.
-- **References 2026-11-29:** @xzecreative reels DgSKNz-o33Z and DesrDGAoX_Q (Apple Intelligence style; the second
+- **References:** @xzecreative reels DgSKNz-o33Z and DesrDGAoX_Q (Apple Intelligence style; the second
   shows it built in After Effects), @dnyx DgUFVW3hER_ (Taskade concept, music "Optimus" by Nail), and @nick_saraev
   (OpenMotion).
 
@@ -199,7 +199,7 @@ v1 read as hard and basic. The v2 engine is the default now:
 ## 9. The "made in Claude" screen ad: a structure for product and tool ads (added 2026-12-20)
 
 From reel DgrZ9AIhHHY (@adll.ui, an ad for a paid "Reel Studio" skill file, 50 s). The skill file itself is sold
-behind a comment keyword; we do not buy it (build before buy: our brand film engine and Remotion already do this).
+behind a comment keyword; we do not buy it (build before buy: an in-house engine and Remotion already do this).
 What is worth keeping is the ad's structure and its visual system, filmed as a real laptop on a cafe table playing the
 animation, so the screen reads as proof.
 

@@ -27,7 +27,7 @@ vendored: 2026-07-20
 | Crossfade between states | `Crossfade(target) { state -> ... }` |
 | Multi-state coordinated | `updateTransition(target).animateFloat { ... }` |
 | Manual control / interruption | `Animatable(initialValue)` + `animateTo(...)` |
-| Looping / infinite | `rememberInfiniteTransition().animateFloat(...)` |
+| Looping / infinite | `rememberInfiniteTransition.animateFloat(...)` |
 | Shared elements | `SharedTransitionLayout` + `Modifier.sharedElement(...)` (Compose 1.7+) |
 | Layout swap with anim | `AnimatedContent(target) { ... }` |
 | Drag / swipe | `Modifier.draggable` + `Animatable.snapTo`/`animateTo`, or `Modifier.anchoredDraggable` for snap-points |
@@ -70,10 +70,10 @@ The `label` shows up in Layout Inspector / Animation Preview - always set it, fu
 ```kotlin
 AnimatedVisibility(
     visible = expanded,
-    enter = slideInVertically(initialOffsetY = { -it }) + fadeIn(),
+    enter = slideInVertically(initialOffsetY = { -it }) + fadeIn,
     exit = slideOutVertically(targetOffsetY = { -it }) + fadeOut(animationSpec = tween(150)),
 ) {
-    Panel()
+    Panel
 }
 ```
 
@@ -87,8 +87,8 @@ Combine multiple enter/exit transitions with `+`. Respect motion-principles: exi
 AnimatedContent(
     targetState = currentTab,
     transitionSpec = {
-        (slideInHorizontally { it } + fadeIn()) togetherWith
-            (slideOutHorizontally { -it } + fadeOut())
+        (slideInHorizontally { it } + fadeIn) togetherWith
+            (slideOutHorizontally { -it } + fadeOut)
     },
     label = "tabs",
 ) { tab ->
@@ -104,7 +104,7 @@ AnimatedContent(
 
 ```kotlin
 Crossfade(targetState = isLoading, label = "loadState") { loading ->
-    if (loading) Spinner() else Content()
+    if (loading) Spinner else Content
 }
 ```
 
@@ -136,13 +136,13 @@ Use when several properties animate together based on the same state. All childr
 ```kotlin
 val offsetX = remember { Animatable(0f) }
 LaunchedEffect(triggerEvent) {
-    offsetX.animateTo(100f, spring())
+    offsetX.animateTo(100f, spring)
     offsetX.animateTo(0f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
 }
-Box(Modifier.offset { IntOffset(offsetX.value.roundToInt(), 0) })
+Box(Modifier.offset { IntOffset(offsetX.value.roundToInt, 0) })
 ```
 
-Reach for `Animatable` when you need to interrupt (`stop()`), chain (`animateTo` returns when finished), read live velocity, or kick off decay (`animateDecay`). It is the imperative escape hatch for drag-then-fling, snap-back, and any flow `animate*AsState` cannot express.
+Reach for `Animatable` when you need to interrupt (`stop`), chain (`animateTo` returns when finished), read live velocity, or kick off decay (`animateDecay`). It is the imperative escape hatch for drag-then-fling, snap-back, and any flow `animate*AsState` cannot express.
 
 ---
 
@@ -242,7 +242,7 @@ Box(
 )
 ```
 
-If the actual layout size MUST change (parent depends on it), use `Modifier.animateContentSize()` so neighbors animate too, or wrap the swap in `AnimatedContent`.
+If the actual layout size MUST change (parent depends on it), use `Modifier.animateContentSize` so neighbors animate too, or wrap the swap in `AnimatedContent`.
 
 ### 2. `LaunchedEffect(true)` / `LaunchedEffect(Unit)` with hidden inputs
 
@@ -279,14 +279,14 @@ LazyColumn {
 // GOOD - stable key by id, plus Modifier.animateItem for reorder anim
 LazyColumn {
     items(list, key = { it.id }) { item ->
-        Row(modifier = Modifier.animateItem()) {
+        Row(modifier = Modifier.animateItem) {
             AnimatedVisibility(visible = item.expanded) { ItemRow(item) }
         }
     }
 }
 ```
 
-`Modifier.animateItem()` (Compose 1.7+, replaces `animateItemPlacement`) handles insert/remove/move automatically when `key` is stable.
+`Modifier.animateItem` (Compose 1.7+, replaces `animateItemPlacement`) handles insert/remove/move automatically when `key` is stable.
 
 ### 4. Nesting `AnimatedContent` inside scrolling list items
 
@@ -319,7 +319,7 @@ See `../motion-principles/SKILL.md` for the cross-platform doctrine.
 
 ```kotlin
 @Composable
-fun rememberReduceMotion(): Boolean {
+fun rememberReduceMotion: Boolean {
     val context = LocalContext.current
     return remember {
         Settings.Global.getFloat(
@@ -330,15 +330,15 @@ fun rememberReduceMotion(): Boolean {
     }
 }
 
-val reduce = rememberReduceMotion()
+val reduce = rememberReduceMotion
 val alpha by animateFloatAsState(
     targetValue = if (visible) 1f else 0f,
-    animationSpec = if (reduce) snap() else spring(),
+    animationSpec = if (reduce) snap else spring,
     label = "alpha",
 )
 ```
 
-`ANIMATOR_DURATION_SCALE` covers the developer-options "Animations off" toggle. For the user-facing accessibility setting on Android 14+ ("Remove animations" in Settings -> Accessibility), use `AccessibilityManager.areTransitionsEnabled()` (API 34+). Deep-dive in `../mobile-principles/references/accessibility-mobile.md`.
+`ANIMATOR_DURATION_SCALE` covers the developer-options "Animations off" toggle. For the user-facing accessibility setting on Android 14+ ("Remove animations" in Settings -> Accessibility), use `AccessibilityManager.areTransitionsEnabled` (API 34+). Deep-dive in `../mobile-principles/references/accessibility-mobile.md`.
 
 ---
 

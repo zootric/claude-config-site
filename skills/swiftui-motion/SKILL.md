@@ -43,7 +43,7 @@ SwiftUI ships 4 named springs (iOS 17+). Use them. Tune `response` / `dampingFra
 | `.snappy` | `.spring(response: 0.3, dampingFraction: 0.85)` | UI snappy |
 | `.bouncy` | `.spring(response: 0.5, dampingFraction: 0.7)` | playful |
 | `.smooth` | `.spring(response: 0.5, dampingFraction: 1.0)` | calm, no bounce |
-| `.interactiveSpring()` | `.spring(response: 0.15, dampingFraction: 0.86)` | gesture follow |
+| `.interactiveSpring` | `.spring(response: 0.15, dampingFraction: 0.86)` | gesture follow |
 
 `response` is the time the spring takes to settle (lower = snappier, higher = softer). `dampingFraction` is the overshoot intensity in `0...1` (1 = no overshoot, 0 = perpetual oscillation - never use 0). For UI work, stay in `response: 0.2...0.5` and `dampingFraction: 0.7...1.0`. Deep-dive: `references/springs-cheatsheet.md`.
 
@@ -59,7 +59,7 @@ iOS 17+ also exposes `.spring(duration:bounce:)` where `bounce` is `0...1` (0 = 
 
 ```swift
 // Implicit - via .animation modifier (binds to a value)
-Circle()
+Circle
     .scaleEffect(scale)
     .animation(.spring(.snappy), value: scale)
 ```
@@ -81,7 +81,7 @@ Transitions drive insertion / removal of views inside an `if`, `switch`, or `For
 
 ```swift
 if visible {
-    Card().transition(.asymmetric(
+    Card.transition(.asymmetric(
         insertion: .move(edge: .bottom).combined(with: .opacity),
         removal: .opacity.animation(.easeIn(duration: 0.15))
     ))
@@ -90,12 +90,12 @@ if visible {
 
 **BAD - vanish into a black hole:**
 ```swift
-Card().transition(.scale)  // scales to 0, the universal "broken" feel
+Card.transition(.scale)  // scales to 0, the universal "broken" feel
 ```
 
 **GOOD - never scale to 0:**
 ```swift
-Card().transition(
+Card.transition(
     .scale(scale: 0.95).combined(with: .opacity)
 )
 ```
@@ -116,11 +116,11 @@ struct Gallery: View {
     var body: some View {
         ZStack {
             if expanded {
-                LargeCard()
+                LargeCard
                     .matchedGeometryEffect(id: "card", in: ns)
                     .onTapGesture { withAnimation(.spring(.smooth)) { expanded = false } }
             } else {
-                SmallCard()
+                SmallCard
                     .matchedGeometryEffect(id: "card", in: ns)
                     .onTapGesture { withAnimation(.spring(.smooth)) { expanded = true } }
             }
@@ -160,7 +160,7 @@ struct SuccessCheck: View {
                 case .settle: .smooth(duration: 0.2)
                 }
             }
-            .onTapGesture { trigger.toggle() }
+            .onTapGesture { trigger.toggle }
     }
 }
 ```
@@ -187,7 +187,7 @@ struct HeartTap: View {
         Image(systemName: "heart.fill")
             .font(.system(size: 64))
             .foregroundStyle(.pink)
-            .keyframeAnimator(initialValue: AnimationValues(), trigger: counter) { content, values in
+            .keyframeAnimator(initialValue: AnimationValues, trigger: counter) { content, values in
                 content
                     .scaleEffect(values.scale)
                     .rotationEffect(values.rotation)
@@ -226,7 +226,7 @@ struct ProgressRing: Shape {
     }
 
     func path(in rect: CGRect) -> Path {
-        var p = Path()
+        var p = Path
         p.addArc(
             center: CGPoint(x: rect.midX, y: rect.midY),
             radius: rect.width / 2,
@@ -259,8 +259,8 @@ For multi-property shapes use `AnimatablePair<A, B>` (or nested pairs) as `anima
 | `SpatialTapGesture` | discrete | tap with location info |
 
 ```swift
-let tap = TapGesture().onEnded { print("tap") }
-let drag = DragGesture().onChanged { value in offset = value.translation }
+let tap = TapGesture.onEnded { print("tap") }
+let drag = DragGesture.onChanged { value in offset = value.translation }
 ZStack { ... }
     .gesture(tap.simultaneously(with: drag))
 ```
@@ -275,12 +275,12 @@ Three composition operators: `.simultaneously(with:)` (parallel recognition), `.
 
 ```swift
 // BAD - implicit-anim-everywhere, deprecated in iOS 15+
-Circle().scaleEffect(scale).animation(.easeInOut)
+Circle.scaleEffect(scale).animation(.easeInOut)
 ```
 
 ```swift
 // GOOD - bind to a specific value
-Circle().scaleEffect(scale).animation(.easeInOut, value: scale)
+Circle.scaleEffect(scale).animation(.easeInOut, value: scale)
 // OR
 withAnimation(.easeInOut) { scale = 1.5 }
 ```
@@ -288,17 +288,17 @@ withAnimation(.easeInOut) { scale = 1.5 }
 ### 2. Animating frame size directly
 
 ```swift
-// BAD - .frame() drives layout pass every frame, drops fps under load
-Card().frame(height: expanded ? 400 : 100)
-    .animation(.spring(), value: expanded)
+// BAD - .frame drives layout pass every frame, drops fps under load
+Card.frame(height: expanded ? 400 : 100)
+    .animation(.spring, value: expanded)
 ```
 
 ```swift
 // GOOD - animate transform-equivalents (scale, offset) that the compositor handles
-Card()
+Card
     .frame(height: 400)
     .scaleEffect(expanded ? 1 : 0.4, anchor: .top)
-    .animation(.spring(), value: expanded)
+    .animation(.spring, value: expanded)
 // OR for actual layout transitions, use matchedGeometryEffect
 ```
 
@@ -306,12 +306,12 @@ Card()
 
 ```swift
 // BAD - element vanishes into a black hole, feels broken
-Card().transition(.scale)
+Card.transition(.scale)
 ```
 
 ```swift
 // GOOD - minimum scale 0.9-0.95 + opacity
-Card().transition(.scale(scale: 0.95).combined(with: .opacity))
+Card.transition(.scale(scale: 0.95).combined(with: .opacity))
 ```
 
 ### 4. `withAnimation` inside `body`
@@ -319,18 +319,18 @@ Card().transition(.scale(scale: 0.95).combined(with: .opacity))
 ```swift
 // BAD - body runs on every render, animation re-fires arbitrarily
 var body: some View {
-    let _ = withAnimation(.spring()) { scale = 1.2 }  // never do this
-    Circle().scaleEffect(scale)
+    let _ = withAnimation(.spring) { scale = 1.2 }  // never do this
+    Circle.scaleEffect(scale)
 }
 ```
 
 ```swift
 // GOOD - trigger from user actions or .onChange
 var body: some View {
-    Circle()
+    Circle
         .scaleEffect(scale)
         .onTapGesture {
-            withAnimation(.spring()) { scale = scale == 1 ? 1.2 : 1 }
+            withAnimation(.spring) { scale = scale == 1 ? 1.2 : 1 }
         }
 }
 ```

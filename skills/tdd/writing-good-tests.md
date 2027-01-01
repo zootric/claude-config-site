@@ -87,10 +87,10 @@ are checking, unmock it or delete the assertion.
 
 ```typescript
 // ✅ Real behavior
-expect(screen.getByRole('navigation')).toBeInTheDocument();
+expect(screen.getByRole('navigation')).toBeInTheDocument;
 
 // ❌ Mock existence
-expect(screen.getByTestId('sidebar-mock')).toBeInTheDocument();
+expect(screen.getByTestId('sidebar-mock')).toBeInTheDocument;
 ```
 
 **your human partner's correction:** "Are we testing the behavior of a
@@ -103,8 +103,8 @@ implementation first and observe what actually needs to happen.
 
 ```typescript
 // ❌ The mock swallows the config write that duplicate detection reads
-vi.mock('ToolCatalog', () => ({
-  discoverAndCacheTools: vi.fn().mockResolvedValue(undefined)
+vi.mock('ToolCatalog',  => ({
+  discoverAndCacheTools: vi.fn.mockResolvedValue(undefined)
 }));
 
 // ✅ Mock only the slow server startup; the config write stays real
@@ -122,7 +122,7 @@ Partial mocks fail silently when downstream code reads an omitted field:
 the test passes while integration breaks.
 
 **Production classes carry production methods only.** Cleanup that only
-tests need lives in test utilities, never as a `destroy()` on the
+tests need lives in test utilities, never as a `destroy` on the
 production class. Ask: is this method called only from tests? Does this
 class own this resource's lifecycle? Wrong answers → test utility.
 

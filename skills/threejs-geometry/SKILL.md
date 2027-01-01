@@ -103,7 +103,7 @@ const points = [
 new THREE.LatheGeometry(points, 32);
 
 // Extrude - shape, options
-const shape = new THREE.Shape();
+const shape = new THREE.Shape;
 shape.moveTo(0, 0);
 shape.lineTo(1, 0);
 shape.lineTo(1, 1);
@@ -135,7 +135,7 @@ new THREE.TubeGeometry(curve, 64, 0.2, 8, false);
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 
-const loader = new FontLoader();
+const loader = new FontLoader;
 loader.load("fonts/helvetiker_regular.typeface.json", (font) => {
   const geometry = new TextGeometry("Hello", {
     font: font,
@@ -149,8 +149,8 @@ loader.load("fonts/helvetiker_regular.typeface.json", (font) => {
   });
 
   // Center text
-  geometry.computeBoundingBox();
-  geometry.center();
+  geometry.computeBoundingBox;
+  geometry.center;
 
   const mesh = new THREE.Mesh(geometry, material);
   scene.add(mesh);
@@ -164,7 +164,7 @@ The base class for all geometries. Stores data as typed arrays for GPU efficienc
 ### Custom BufferGeometry
 
 ```javascript
-const geometry = new THREE.BufferGeometry();
+const geometry = new THREE.BufferGeometry;
 
 // Vertices (3 floats per vertex: x, y, z)
 const vertices = new Float32Array([
@@ -258,11 +258,11 @@ const z = positions.getZ(index);
 positions.needsUpdate = true;
 
 // Recompute normals after position changes
-geometry.computeVertexNormals();
+geometry.computeVertexNormals;
 
 // Recompute bounding box/sphere after changes
-geometry.computeBoundingBox();
-geometry.computeBoundingSphere();
+geometry.computeBoundingBox;
+geometry.computeBoundingSphere;
 ```
 
 ### Interleaved Buffers (Advanced)
@@ -309,13 +309,13 @@ const wireMesh = new THREE.LineSegments(
 
 ```javascript
 // Create point cloud
-const geometry = new THREE.BufferGeometry();
+const geometry = new THREE.BufferGeometry;
 const positions = new Float32Array(1000 * 3);
 
 for (let i = 0; i < 1000; i++) {
-  positions[i * 3] = (Math.random() - 0.5) * 10;
-  positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
-  positions[i * 3 + 2] = (Math.random() - 0.5) * 10;
+  positions[i * 3] = (Math.random - 0.5) * 10;
+  positions[i * 3 + 1] = (Math.random - 0.5) * 10;
+  positions[i * 3 + 2] = (Math.random - 0.5) * 10;
 }
 
 geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
@@ -339,7 +339,7 @@ const points = [
   new THREE.Vector3(0, 1, 0),
   new THREE.Vector3(1, 0, 0),
 ];
-const geometry = new THREE.BufferGeometry().setFromPoints(points);
+const geometry = new THREE.BufferGeometry.setFromPoints(points);
 const line = new THREE.Line(
   geometry,
   new THREE.LineBasicMaterial({ color: 0xff0000 }),
@@ -349,7 +349,7 @@ const line = new THREE.Line(
 const loop = new THREE.LineLoop(geometry, material);
 
 // LineSegments (pairs of points)
-const segmentsGeometry = new THREE.BufferGeometry();
+const segmentsGeometry = new THREE.BufferGeometry;
 segmentsGeometry.setAttribute(
   "position",
   new THREE.BufferAttribute(
@@ -385,18 +385,18 @@ const count = 1000;
 const instancedMesh = new THREE.InstancedMesh(geometry, material, count);
 
 // Set transforms for each instance
-const dummy = new THREE.Object3D();
-const matrix = new THREE.Matrix4();
+const dummy = new THREE.Object3D;
+const matrix = new THREE.Matrix4;
 
 for (let i = 0; i < count; i++) {
   dummy.position.set(
-    (Math.random() - 0.5) * 20,
-    (Math.random() - 0.5) * 20,
-    (Math.random() - 0.5) * 20,
+    (Math.random - 0.5) * 20,
+    (Math.random - 0.5) * 20,
+    (Math.random - 0.5) * 20,
   );
-  dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
-  dummy.scale.setScalar(0.5 + Math.random());
-  dummy.updateMatrix();
+  dummy.rotation.set(Math.random * Math.PI, Math.random * Math.PI, 0);
+  dummy.scale.setScalar(0.5 + Math.random);
+  dummy.updateMatrix;
 
   instancedMesh.setMatrixAt(i, dummy.matrix);
 }
@@ -412,7 +412,7 @@ instancedMesh.instanceColor = new THREE.InstancedBufferAttribute(
 for (let i = 0; i < count; i++) {
   instancedMesh.setColorAt(
     i,
-    new THREE.Color(Math.random(), Math.random(), Math.random()),
+    new THREE.Color(Math.random, Math.random, Math.random),
   );
 }
 instancedMesh.instanceColor.needsUpdate = true;
@@ -424,7 +424,7 @@ scene.add(instancedMesh);
 
 ```javascript
 // Update single instance
-const matrix = new THREE.Matrix4();
+const matrix = new THREE.Matrix4;
 instancedMesh.getMatrixAt(index, matrix);
 // Modify matrix...
 instancedMesh.setMatrixAt(index, matrix);
@@ -442,15 +442,15 @@ if (intersects.length > 0) {
 For custom per-instance attributes beyond transform/color.
 
 ```javascript
-const geometry = new THREE.InstancedBufferGeometry();
+const geometry = new THREE.InstancedBufferGeometry;
 geometry.copy(new THREE.BoxGeometry(1, 1, 1));
 
 // Add per-instance attribute
 const offsets = new Float32Array(count * 3);
 for (let i = 0; i < count; i++) {
-  offsets[i * 3] = Math.random() * 10;
-  offsets[i * 3 + 1] = Math.random() * 10;
-  offsets[i * 3 + 2] = Math.random() * 10;
+  offsets[i * 3] = Math.random * 10;
+  offsets[i * 3 + 1] = Math.random * 10;
+  offsets[i * 3 + 2] = Math.random * 10;
 }
 geometry.setAttribute("offset", new THREE.InstancedBufferAttribute(offsets, 3));
 
@@ -486,15 +486,15 @@ const interleaved = BufferGeometryUtils.interleaveAttributes([
 ### Center Geometry
 
 ```javascript
-geometry.computeBoundingBox();
-geometry.center(); // Move vertices so center is at origin
+geometry.computeBoundingBox;
+geometry.center; // Move vertices so center is at origin
 ```
 
 ### Scale to Fit
 
 ```javascript
-geometry.computeBoundingBox();
-const size = new THREE.Vector3();
+geometry.computeBoundingBox;
+const size = new THREE.Vector3;
 geometry.boundingBox.getSize(size);
 const maxDim = Math.max(size.x, size.y, size.z);
 geometry.scale(1 / maxDim, 1 / maxDim, 1 / maxDim);
@@ -503,7 +503,7 @@ geometry.scale(1 / maxDim, 1 / maxDim, 1 / maxDim);
 ### Clone and Transform
 
 ```javascript
-const clone = geometry.clone();
+const clone = geometry.clone;
 clone.rotateX(Math.PI / 2);
 clone.translate(0, 1, 0);
 clone.scale(2, 2, 2);
@@ -516,7 +516,7 @@ clone.scale(2, 2, 2);
 const geometry = new THREE.BoxGeometry(1, 1, 1, 4, 4, 4);
 
 // Create morph target
-const morphPositions = geometry.attributes.position.array.slice();
+const morphPositions = geometry.attributes.position.array.slice;
 for (let i = 0; i < morphPositions.length; i += 3) {
   morphPositions[i] *= 2; // Scale X
   morphPositions[i + 1] *= 0.5; // Squash Y
@@ -536,7 +536,7 @@ mesh.morphTargetInfluences[0] = 0.5; // 50% blend
 2. **Merge static meshes**: Reduce draw calls with `mergeGeometries`
 3. **Use InstancedMesh**: For many identical objects
 4. **Choose appropriate segment counts**: More segments = smoother but slower
-5. **Dispose unused geometry**: `geometry.dispose()`
+5. **Dispose unused geometry**: `geometry.dispose`
 
 ```javascript
 // Good segment counts for common uses
@@ -545,7 +545,7 @@ new THREE.SphereGeometry(1, 64, 64); // High quality
 new THREE.SphereGeometry(1, 16, 16); // Performance mode
 
 // Dispose when done
-geometry.dispose();
+geometry.dispose;
 ```
 
 ## See Also

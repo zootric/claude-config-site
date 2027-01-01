@@ -37,9 +37,9 @@ const bloomPass = new UnrealBloomPass(
 composer.addPass(bloomPass);
 
 // Animation loop - use composer instead of renderer
-function animate() {
+function animate {
   requestAnimationFrame(animate);
-  composer.render(); // NOT renderer.render()
+  composer.render; // NOT renderer.render
 }
 ```
 
@@ -62,12 +62,12 @@ composer.addPass(effectPass);
 effectPass.renderToScreen = true; // Default for last pass
 
 // Handle resize
-function onResize() {
+function onResize {
   const width = window.innerWidth;
   const height = window.innerHeight;
 
   camera.aspect = width / height;
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix;
 
   renderer.setSize(width, height);
   composer.setSize(width, height);
@@ -106,7 +106,7 @@ import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 
 // Layer setup
 const BLOOM_LAYER = 1;
-const bloomLayer = new THREE.Layers();
+const bloomLayer = new THREE.Layers;
 bloomLayer.set(BLOOM_LAYER);
 
 // Mark objects to bloom
@@ -131,10 +131,10 @@ function restoreMaterial(obj) {
 }
 
 // Custom render loop
-function render() {
+function render {
   // Render bloom pass
   scene.traverse(darkenNonBloomed);
-  composer.render();
+  composer.render;
   scene.traverse(restoreMaterial);
 
   // Render final scene over bloom
@@ -157,7 +157,7 @@ fxaaPass.material.uniforms["resolution"].value.set(
 composer.addPass(fxaaPass);
 
 // Update on resize
-function onResize() {
+function onResize {
   fxaaPass.material.uniforms["resolution"].value.set(
     1 / window.innerWidth,
     1 / window.innerHeight,
@@ -171,8 +171,8 @@ function onResize() {
 import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
 
 const smaaPass = new SMAAPass(
-  window.innerWidth * renderer.getPixelRatio(),
-  window.innerHeight * renderer.getPixelRatio(),
+  window.innerWidth * renderer.getPixelRatio,
+  window.innerHeight * renderer.getPixelRatio,
 );
 
 composer.addPass(smaaPass);
@@ -286,7 +286,7 @@ composer.addPass(pixelPass);
 ```javascript
 import { GlitchPass } from "three/addons/postprocessing/GlitchPass.js";
 
-const glitchPass = new GlitchPass();
+const glitchPass = new GlitchPass;
 glitchPass.goWild = false; // Continuous glitching
 
 composer.addPass(glitchPass);
@@ -352,7 +352,7 @@ const CustomShader = {
   vertexShader: `
     varying vec2 vUv;
 
-    void main() {
+    void main {
       vUv = uv;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
@@ -363,7 +363,7 @@ const CustomShader = {
     uniform float intensity;
     varying vec2 vUv;
 
-    void main() {
+    void main {
       vec2 uv = vUv;
 
       // Wave distortion
@@ -379,7 +379,7 @@ const customPass = new ShaderPass(CustomShader);
 composer.addPass(customPass);
 
 // Update in animation loop
-customPass.uniforms.time.value = clock.getElapsedTime();
+customPass.uniforms.time.value = clock.getElapsedTime;
 ```
 
 ### Invert Colors Shader
@@ -391,7 +391,7 @@ const InvertShader = {
   },
   vertexShader: `
     varying vec2 vUv;
-    void main() {
+    void main {
       vUv = uv;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
@@ -400,7 +400,7 @@ const InvertShader = {
     uniform sampler2D tDiffuse;
     varying vec2 vUv;
 
-    void main() {
+    void main {
       vec4 color = texture2D(tDiffuse, vUv);
       gl_FragColor = vec4(1.0 - color.rgb, color.a);
     }
@@ -418,7 +418,7 @@ const ChromaticAberrationShader = {
   },
   vertexShader: `
     varying vec2 vUv;
-    void main() {
+    void main {
       vUv = uv;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
@@ -428,7 +428,7 @@ const ChromaticAberrationShader = {
     uniform float amount;
     varying vec2 vUv;
 
-    void main() {
+    void main {
       vec2 dir = vUv - 0.5;
       float dist = length(dir);
 
@@ -513,16 +513,16 @@ fgComposer.addPass(new RenderPass(fgScene, camera));
 fgComposer.addPass(bloomPass);
 
 // Combine in render loop
-function animate() {
+function animate {
   // Render background without clearing
   renderer.autoClear = false;
-  renderer.clear();
+  renderer.clear;
 
-  bgComposer.render();
+  bgComposer.render;
 
   // Render foreground over it
-  renderer.clearDepth();
-  fgComposer.render();
+  renderer.clearDepth;
+  fgComposer.render;
 }
 ```
 
@@ -540,8 +540,8 @@ const postProcessing = new THREE.PostProcessing(renderer);
 postProcessing.outputNode = bloomNode;
 
 // Render
-function animate() {
-  postProcessing.render();
+function animate {
+  postProcessing.render;
 }
 ```
 
@@ -575,13 +575,13 @@ if (!isMobile) {
 ## Handle Resize
 
 ```javascript
-function onWindowResize() {
+function onWindowResize {
   const width = window.innerWidth;
   const height = window.innerHeight;
-  const pixelRatio = renderer.getPixelRatio();
+  const pixelRatio = renderer.getPixelRatio;
 
   camera.aspect = width / height;
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix;
 
   renderer.setSize(width, height);
   composer.setSize(width, height);

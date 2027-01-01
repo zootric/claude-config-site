@@ -18,7 +18,7 @@ vendored: 2026-07-20
 import * as THREE from "three";
 
 // Create scene, camera, renderer
-const scene = new THREE.Scene();
+const scene = new THREE.Scene;
 const camera = new THREE.PerspectiveCamera(
   75,
   window.innerWidth / window.innerHeight,
@@ -46,18 +46,18 @@ scene.add(dirLight);
 camera.position.z = 5;
 
 // Animation loop
-function animate() {
+function animate {
   requestAnimationFrame(animate);
   cube.rotation.x += 0.01;
   cube.rotation.y += 0.01;
   renderer.render(scene, camera);
 }
-animate();
+animate;
 
 // Handle resize
-window.addEventListener("resize", () => {
+window.addEventListener("resize",  => {
   camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix;
   renderer.setSize(window.innerWidth, window.innerHeight);
 });
 ```
@@ -69,7 +69,7 @@ window.addEventListener("resize", () => {
 Container for all 3D objects, lights, and cameras.
 
 ```javascript
-const scene = new THREE.Scene();
+const scene = new THREE.Scene;
 scene.background = new THREE.Color(0x000000); // Solid color
 scene.background = texture; // Skybox texture
 scene.background = cubeTexture; // Cubemap
@@ -93,7 +93,7 @@ const camera = new THREE.PerspectiveCamera(
 
 camera.position.set(0, 5, 10);
 camera.lookAt(0, 0, 0);
-camera.updateProjectionMatrix(); // Call after changing fov, aspect, near, far
+camera.updateProjectionMatrix; // Call after changing fov, aspect, near, far
 ```
 
 **OrthographicCamera** - No perspective distortion, good for 2D/isometric.
@@ -181,7 +181,7 @@ renderer.render(scene, camera);
 Base class for all 3D objects. Mesh, Group, Light, Camera all extend Object3D.
 
 ```javascript
-const obj = new THREE.Object3D();
+const obj = new THREE.Object3D;
 
 // Transform
 obj.position.set(x, y, z);
@@ -215,7 +215,7 @@ obj.traverse((child) => {
 
 // Matrix updates
 obj.matrixAutoUpdate = true; // Default: auto-update matrices
-obj.updateMatrix(); // Manual matrix update
+obj.updateMatrix; // Manual matrix update
 obj.updateMatrixWorld(true); // Update world matrix recursively
 ```
 
@@ -224,7 +224,7 @@ obj.updateMatrixWorld(true); // Update world matrix recursively
 Empty container for organizing objects.
 
 ```javascript
-const group = new THREE.Group();
+const group = new THREE.Group;
 group.add(mesh1);
 group.add(mesh2);
 scene.add(group);
@@ -279,7 +279,7 @@ scene.add(axesHelper); // Red=X, Green=Y, Blue=Z
 const v = new THREE.Vector3(x, y, z);
 v.set(x, y, z);
 v.copy(otherVector);
-v.clone();
+v.clone;
 
 // Operations (modify in place)
 v.add(v2);
@@ -287,14 +287,14 @@ v.sub(v2);
 v.multiply(v2);
 v.multiplyScalar(2);
 v.divideScalar(2);
-v.normalize();
-v.negate();
+v.normalize;
+v.negate;
 v.clamp(min, max);
 v.lerp(target, alpha);
 
 // Calculations (return new value)
-v.length();
-v.lengthSq(); // Faster than length()
+v.length;
+v.lengthSq; // Faster than length
 v.distanceTo(v2);
 v.dot(v2);
 v.cross(v2); // Modifies v
@@ -310,10 +310,10 @@ v.unproject(camera); // NDC to world
 ### Matrix4
 
 ```javascript
-const m = new THREE.Matrix4();
-m.identity();
+const m = new THREE.Matrix4;
+m.identity;
 m.copy(other);
-m.clone();
+m.clone;
 
 // Build transforms
 m.makeTranslation(x, y, z);
@@ -330,8 +330,8 @@ m.decompose(position, quaternion, scale);
 // Operations
 m.multiply(m2); // m = m * m2
 m.premultiply(m2); // m = m2 * m
-m.invert();
-m.transpose();
+m.invert;
+m.transpose;
 
 // Camera matrices
 m.makePerspective(left, right, top, bottom, near, far);
@@ -342,15 +342,15 @@ m.lookAt(eye, target, up);
 ### Quaternion
 
 ```javascript
-const q = new THREE.Quaternion();
+const q = new THREE.Quaternion;
 q.setFromEuler(euler);
 q.setFromAxisAngle(axis, angle);
 q.setFromRotationMatrix(matrix);
 
 q.multiply(q2);
 q.slerp(target, t); // Spherical interpolation
-q.normalize();
-q.invert();
+q.normalize;
+q.invert;
 ```
 
 ### Euler
@@ -399,36 +399,36 @@ THREE.MathUtils.smootherstep(x, min, max);
 ### Proper Cleanup
 
 ```javascript
-function dispose() {
+function dispose {
   // Dispose geometries
-  mesh.geometry.dispose();
+  mesh.geometry.dispose;
 
   // Dispose materials
   if (Array.isArray(mesh.material)) {
-    mesh.material.forEach((m) => m.dispose());
+    mesh.material.forEach((m) => m.dispose);
   } else {
-    mesh.material.dispose();
+    mesh.material.dispose;
   }
 
   // Dispose textures
-  texture.dispose();
+  texture.dispose;
 
   // Remove from scene
   scene.remove(mesh);
 
   // Dispose renderer
-  renderer.dispose();
+  renderer.dispose;
 }
 ```
 
 ### Clock for Animation
 
 ```javascript
-const clock = new THREE.Clock();
+const clock = new THREE.Clock;
 
-function animate() {
-  const delta = clock.getDelta(); // Time since last frame (seconds)
-  const elapsed = clock.getElapsedTime(); // Total time (seconds)
+function animate {
+  const delta = clock.getDelta; // Time since last frame (seconds)
+  const elapsed = clock.getElapsedTime; // Total time (seconds)
 
   mesh.rotation.y += delta * 0.5; // Consistent speed regardless of framerate
 
@@ -440,12 +440,12 @@ function animate() {
 ### Responsive Canvas
 
 ```javascript
-function onWindowResize() {
+function onWindowResize {
   const width = window.innerWidth;
   const height = window.innerHeight;
 
   camera.aspect = width / height;
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix;
 
   renderer.setSize(width, height);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -456,10 +456,10 @@ window.addEventListener("resize", onWindowResize);
 ### Loading Manager
 
 ```javascript
-const manager = new THREE.LoadingManager();
+const manager = new THREE.LoadingManager;
 
 manager.onStart = (url, loaded, total) => console.log("Started loading");
-manager.onLoad = () => console.log("All loaded");
+manager.onLoad =  => console.log("All loaded");
 manager.onProgress = (url, loaded, total) => console.log(`${loaded}/${total}`);
 manager.onError = (url) => console.error(`Error loading ${url}`);
 
@@ -481,7 +481,7 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 const merged = mergeGeometries([geo1, geo2, geo3]);
 
 // LOD
-const lod = new THREE.LOD();
+const lod = new THREE.LOD;
 lod.addLevel(highDetailMesh, 0);
 lod.addLevel(medDetailMesh, 50);
 lod.addLevel(lowDetailMesh, 100);

@@ -1,18 +1,12 @@
 ---
 name: production-readiness
-description: Stack-aware engineering readiness map: 111 production concepts (rate limiting through postmortems) sorted into what every backend needs, what a project triggers (payments, webhooks, background jobs, multi-tenant, realtime, mobile apps, user-supplied URLs, real traffic, OAuth), what Vercel/the Postgres host/the database platform already handle, and what is not our stack. Use at project kickoff to record triggers, when building backend features, in code and plan review, and before launch.
+description: Engineering readiness map: 111 production concepts (rate limiting through postmortems) sorted into what every backend needs, what a project triggers (payments, webhooks, background jobs, multi-tenant, realtime, mobile apps, user-supplied URLs, real traffic, OAuth), what your own platform already handles, and what does not apply to your architecture. Use at project kickoff to record triggers, when building backend features, in code and plan review, and before launch.
 ---
 
-> **Placeholders:** `YOUR_PROVIDER` stands for a product name that was
-> removed. Fill it in before running any command below. A search or a check
-> left unfilled will run, find nothing, and look like a pass.
+# Production Readiness: the 111-point map
 
-# Production Readiness: the 111-point map, for our stack
-
-Our stack: Next.js on Vercel (serverless + edge), Postgres on the Postgres host or the database platform,
-the ORM, plus native and mobile apps (Swift, Expo, Capacitor). Every concept from
-the "who's gonna tell vibe coders" list of 111 is placed **exactly once** below,
-so coverage is auditable. `[n]` is its number on that list.
+Every concept from the list of 111 production concerns is placed **exactly once**
+below, so coverage is auditable. `[n]` is its number on that list.
 
 Most of these are not things to build. They split four ways:
 
@@ -21,24 +15,25 @@ Most of these are not things to build. They split four ways:
 | **A** | Every project with a backend | Apply always |
 | **B** | Triggered by what the project does | Apply when the trigger is true |
 | **C** | The platform already does it | Verify the setting; never rebuild it |
-| **D** | Not our stack | Don't add it: the reason is listed |
+| **D** | Does not apply to this architecture | Do not add it; write down why |
+
+**Tiers A and B are the same for everyone, and they are written out below. Tiers C
+and D are not, and cannot be.** Which concerns your platform already handles
+depends entirely on what you deploy to: a managed serverless host covers a dozen of
+them out of the box, a virtual machine covers none of them, and the same concept
+moves between C and D depending on your architecture. Sorting C and D for your own
+stack is the first thing to do, not something to copy from someone else.
 
 ## How to use
 
-1. **Kickoff** (orchestrator, `/new-project`, `/project-kickoff`): decide which B
-   triggers are true and record them in the project CLAUDE.md under
-   `## Production readiness` (template at the bottom). A static marketing site
-   with no backend is usually Tier C only.
-2. **Building a feature**: apply Tier A plus every recorded trigger the feature touches.
-3. **Review** (`/code-review`, `/plan-eng-review`): check the applicable items for the
-   code or plan in front of you. Security depth lives in `/security-audit`.
-4. **Launch** (`/launch-checklist`): Tier A complete, Tier C settings confirmed,
-   recorded triggers satisfied. Anything skipped is a waiver the owner approves.
-
-When a trigger becomes true later (the site starts taking payments, the app gains a
-worker), update the project CLAUDE.md and apply that section then.
-
----
+1. **Kickoff:** decide which B triggers are true and record them in the project's
+   own notes under `## Production readiness` (template at the bottom). A static
+   site with no backend skips Tier A entirely.
+2. **Sort C and D once per stack**, using the method below, and write the result
+   into the project notes. Redo it when the platform changes, not per feature.
+3. **While building:** apply Tier A always, and the Tier B items whose trigger is
+   true.
+4. **Before launch:** walk Tier A and the triggered B items and check each one.
 
 ## Tier A: every project with a backend
 
@@ -49,7 +44,7 @@ API routes, server actions or a database. Apply all of these.
 - **[11] Timeouts:** every outbound `fetch` gets `AbortSignal.timeout(ms)`; set `maxDuration` per route. A fetch with no timeout hangs until the function dies.
 - **[39] Race conditions:** check-then-act on shared data runs in one transaction or is enforced by a unique constraint; forms guard against double submit.
 - **[90] Serverless limits:** know them before designing: function `maxDuration`, the 4.5 MB request body (large uploads go straight to storage via signed URLs), memory. Functions are stateless.
-- **[91] Latency:** Vercel function region = database region. A function in one region querying a database in another adds roughly 100 to 250 ms to every query.
+- **[91] Latency:** the hosting platform function region = database region. A function in one region querying a database in another adds roughly 100 to 250 ms to every query.
 
 **Data**
 - **[2] Caching:** decide per route: static, ISR (`revalidate`), or dynamic. Never put per-user data in a shared cache.
@@ -65,8 +60,8 @@ API routes, server actions or a database. Apply all of these.
 
 **Security** (depth: `/security-audit`)
 - **[67] Secrets management:** server-only env vars, never `NEXT_PUBLIC_` for a secret; rotate on any leak.
-- **[68] IAM / least privilege:** the app's database role cannot run DDL; service-role keys stay server-side; Vercel, GitHub and database access limited to who needs it.
-- **[71] TLS:** HTTPS only, no mixed content. Vercel already sends `Strict-Transport-Security: max-age=63072000` on every deployment (verified on live sites 2026-10-29), so a missing HSTS header in the repo is **not** a gap. Set your own only to add `includeSubDomains`/`preload`, and only once every subdomain serves HTTPS.
+- **[68] IAM / least privilege:** the app's database role cannot run DDL; service-role keys stay server-side; the hosting platform, GitHub and database access limited to who needs it.
+- **[71] TLS:** HTTPS only, no mixed content. the hosting platform already sends `Strict-Transport-Security: max-age=63072000` on every deployment (verified on live sites 2026-10-29), so a missing HSTS header in the repo is **not** a gap. Set your own only to add `includeSubDomains`/`preload`, and only once every subdomain serves HTTPS.
 - **[73] Encryption in transit:** database connections use `sslmode=require`.
 - **[76] CORS:** no wildcard `*` on authenticated APIs; allow-list origins.
 - **[77] CSRF:** Server Actions check the origin for you; custom route handlers that authenticate by cookie must verify `Origin` or use a token.
@@ -76,15 +71,15 @@ API routes, server actions or a database. Apply all of these.
 **Shipping and operating**
 - **[6] CI/CD:** a PR gate (typecheck, lint, test, build) per the devops-agent pipelines; production deploys only from git.
 - **[108] Dependency hell:** lockfile committed, one package manager per repo, `npm audit` in CI, upgrades deliberate.
-- **[55] Rollbacks:** code rolls back with Vercel instant rollback, which only works if migrations stay backward-compatible with the previous deploy.
+- **[55] Rollbacks:** code rolls back with the hosting platform instant rollback, which only works if migrations stay backward-compatible with the previous deploy.
 - **[56] Health checks:** a `/api/health` route that checks database reachability, polled by the uptime monitor.
-- **[58] Monitoring:** an external uptime monitor on the production URL; Vercel observability on.
+- **[58] Monitoring:** an external uptime monitor on the production URL; the hosting platform observability on.
 - **[59] Logging:** structured JSON logs (level, route, request id, tenant/user id) on every server error. Never log secrets, tokens, full card numbers or unnecessary personal data.
 - **[62] Alerts:** a named person is notified when production is down or errors spike. An alert nobody receives does not exist.
 - **[66] Observability:** instrument with `/observability-and-instrumentation`.
 - **[109] Production incidents:** follow the devops-agent runbook: confirm, assess, roll back first if the cause is unknown, then fix.
-- **[88] Cost optimization:** Vercel spend management cap on; Neon autosuspend understood; every AI or paid-API call metered and capped per user.
-- **[97] DNS:** follow the Vercel Deployment Checklist; record the registrar and DNS records in the project CLAUDE.md.
+- **[88] Cost optimization:** find your platform's spend cap and switch it on; know what your database costs when idle and what it does when it wakes; meter and cap every AI or paid-API call per user.
+- **[97] DNS:** follow the the hosting platform Deployment Checklist; record the registrar and DNS records in the project CLAUDE.md.
 
 ---
 
@@ -106,12 +101,12 @@ the messaging provider, the payment provider, Anthropic, Meta: any external serv
 - **[12] Retries:** retry only transient failures (network errors, 429, 5xx), never 4xx.
 - **[13] Exponential backoff:** with jitter, a capped attempt count, and `Retry-After` honoured.
 - **[10] Circuit breakers:** after N consecutive failures to a dependency, stop calling it for a cool-off period and show a graceful fallback instead of stacking timeouts. A counter in Redis is enough.
-- **[96] Clock skew:** use database time (`now()`) for expiry and ordering; allow tolerance on webhook timestamps and token expiry.
+- **[96] Clock skew:** use database time (`now`) for expiry and ordering; allow tolerance on webhook timestamps and token expiry.
 
 ### B3: Background, scheduled or long-running work
-- **[15] Message queues:** anything slow, retryable or fan-out goes to a queue or durable workflow (Vercel Queues/Workflow, Upstash QStash, Inngest, Trigger.dev), never the request handler.
+- **[15] Message queues:** anything slow, retryable or fan-out goes to a queue or durable workflow (the hosting platform Queues/Workflow, Upstash QStash, Inngest, Trigger.dev), never the request handler.
 - **[20] Dead letter queues:** after max retries, park the job with its error and alert. Never drop work silently.
-- **[21] Cron jobs:** Vercel Cron protected by `CRON_SECRET`; idempotent, so it is safe to run twice or late.
+- **[21] Cron jobs:** the hosting platform Cron protected by `CRON_SECRET`; idempotent, so it is safe to run twice or late.
 - **[38] Distributed locks:** stop overlapping cron or worker runs with a Postgres advisory lock (`pg_try_advisory_lock`).
 - **[44] Backpressure:** bound worker and fan-out concurrency; in media or streaming pipelines, drop or buffer deliberately rather than letting memory grow.
 
@@ -141,16 +136,16 @@ Swift, Expo/React Native, Capacitor. You cannot roll back an app that is already
 
 ### B8: Real traffic: paying customers or more than ~1,000 users
 - **[63] SLOs:** a written target per product, e.g. "99.9% of requests succeed, p95 under 1 s, over 30 days".
-- **[64] SLIs:** the measurements behind it: success rate and p95/p99 latency from Vercel observability.
+- **[64] SLIs:** the measurements behind it: success rate and p95/p99 latency from the hosting platform observability.
 - **[65] Error budgets:** the 0.1% you are allowed to fail. If it's burned, pause features and fix reliability. Keep it informal at our size.
 - **[93] P99 latency:** watch p95/p99, never the average.
 - **[94] Tail latency:** slow outliers are usually one N+1 query, a missing index, or a cold database.
 - **[92] Throughput:** load test before launch and before any traffic spike (devops-agent: k6 at 100 VUs).
 - **[61] Metrics:** system (error rate, queue depth, database connections) and business (signups, orders) on one dashboard.
-- **[60] Distributed tracing:** once a request crosses function → queue → worker → third party, propagate a request id and use Vercel/OpenTelemetry tracing.
+- **[60] Distributed tracing:** once a request crosses function → queue → worker → third party, propagate a request id and use the hosting platform/OpenTelemetry tracing.
 - **[110] On-call:** name who receives alerts and when; for client sites, match what the support terms promise.
 - **[111] Postmortems:** after any incident: what happened, why monitoring missed it, the fix. Blameless, written within 48 hours.
-- **[45] Autoscaling:** set the Postgres host compute min/max deliberately; know that autosuspend means a cold database on the first request.
+- **[45] Autoscaling:** set your database's compute minimum and maximum deliberately. If it suspends while idle, the first request after a quiet period pays a cold start; decide whether that is acceptable on your plan.
 - **[89] Cold starts:** serverless and database cold starts hit the first user; keep critical paths lean and consider a non-zero minimum compute for paid products.
 - **[29] Read replicas:** only once reads saturate the primary; mind replica lag ([35]).
 - **[31] Partitioning:** only for very large append-only tables (call logs, messages, events), by time, as they approach tens of millions of rows.
@@ -161,51 +156,85 @@ Swift, Expo/React Native, Capacitor. You cannot roll back an app that is already
 
 ---
 
-## Tier C: the platform already does it
+---
 
-Verify the setting. Never rebuild these yourself.
+## Tier C: your platform already does it
 
-- **[3] Load balancing:** Vercel.
-- **[4] Reverse proxies:** Vercel's edge network. Our layer is `middleware`/`proxy.ts` and rewrites.
-- **[5] API gateways:** Vercel routing plus middleware. Rate limiting ([1]) is still ours.
-- **[46] Horizontal scaling:** automatic with serverless, provided functions hold no state in memory between requests.
-- **[47] Vertical scaling:** the Postgres host/the database platform compute size; the Vercel function memory setting.
-- **[48] CDN:** Vercel's global CDN; static assets and `next/image` are served from it automatically.
-- **[49] Edge caching:** on by our choice: `Cache-Control`/`s-maxage`, ISR. Dynamic routes are uncached by default.
-- **[52] Blue-green deployment:** Vercel deployments are immutable and promoted atomically.
-- **[53] Canary releases:** Vercel Rolling Releases (paid plans) for a gradual rollout.
-- **[54] Rolling deployments:** the same mechanism as [53].
-- **[32] Replication:** the Postgres host/the database platform replicate storage; high availability depends on the plan.
-- **[85] Failover:** handled by the database provider within the region; know what your plan includes.
-- **[72] Encryption at rest:** the Postgres host/the database platform encrypt storage. Additionally encrypt, at app level, any stored third-party tokens or customer API keys.
-- **[74] WAF:** Vercel Firewall custom rules and bot protection; switch on for paid products.
-- **[75] DDoS protection:** Vercel mitigates automatically; use Attack Challenge Mode during an active attack.
-- **[99] HTTP/2 and HTTP/3:** Vercel serves both automatically.
-- **[107] Build caching:** Vercel's build cache, and Turborepo remote cache in monorepos.
-- **[57] Liveness and readiness probes:** a Kubernetes concept; our equivalent is the health check ([56]).
+Verify the setting. Never rebuild these yourself, and never assume them either: an
+item is Tier C only once you have found where your platform says it does it.
+
+Work through these concepts against your own platform's documentation and settings,
+and write the verdict next to each one in the project notes:
+
+- **[3] Load balancing** and **[4] Reverse proxies:** does traffic reach more than
+  one instance without you configuring it?
+- **[5] API gateways:** is there routing and middleware in front of your code?
+  Rate limiting ([1]) is almost never included, so it stays yours.
+- **[46] Horizontal scaling:** does the platform add instances under load? If it
+  does, your code must hold no state in memory between requests.
+- **[47] Vertical scaling:** where is the instance or function size set, and what
+  is the ceiling on your plan?
+- **[48] CDN** and **[49] Edge caching:** are static assets served from an edge
+  automatically, and what is the default for dynamic routes? Caching headers are
+  usually still your decision.
+- **[52] Blue-green deployment** and **[53] Canary releases:** are deployments
+  immutable and promoted atomically, and is a gradual rollout available?
+- **[55] Rollbacks:** can you return to the previous release in one action? This
+  only works if database migrations stay backward-compatible with the release
+  before them, which is your job, not the platform's.
+- **[71] TLS:** does the platform terminate HTTPS and send HSTS for you?
+- **[74] WAF** and **[75] DDoS protection:** what is included on your plan, and
+  what needs switching on?
+- **[32] Replication** and **[85] Failover:** does your managed database replicate
+  storage, and what does failover cover on your plan? Both are usually the
+  provider's job and both usually depend on the tier you pay for, so read the plan
+  rather than assuming.
+- **[54] Rolling deployments:** the same mechanism as [53]; check it is available.
+- **[72] Encryption at rest:** managed storage is normally encrypted. On top of
+  that, encrypt at application level anything you hold on someone else's behalf,
+  such as third-party tokens or customer API keys.
+- **[95] Network partitions:** handled inside a managed provider. If you run your
+  own nodes, it is yours.
+- **[99] HTTP/2 and HTTP/3** and **[107] Build caching:** usually automatic; check.
+
+Anything on that list your platform does **not** do is not Tier C. It moves to
+Tier A or B and you build it.
 
 ---
 
-## Tier D: not our stack
+## Tier D: does not apply to this architecture
 
-Don't add these. If someone suggests one, the reason is here.
+An item is Tier D only with a reason written down. "We do not need it" is not a
+reason; "there is no cluster, because this runs as functions" is.
 
-- **[7] Docker:** not for production on Vercel. Fine for local databases and security tooling (Strix needs it).
-- **[8] Kubernetes:** there are no clusters to run.
-- **[9] Service discovery:** there are no services to discover; Vercel routes.
-- **[30] Sharding:** one Postgres scales far past our needs; read replicas ([29]) and partitioning ([31]) come first.
-- **[33] Leader election:** the real need is "only one cron run at a time", solved by the advisory lock ([38]).
-- **[34] CAP theorem:** a single-primary Postgres chooses consistency; it only becomes a live choice with multi-region writes.
-- **[86] Multi-region deployment:** one region, co-located with the database ([91]). Revisit only for a global latency target.
-- **[87] Chaos engineering:** the version that fits us: rehearse the restore and test a rollback.
-- **[95] Network partitions:** handled inside the managed providers.
-- **[98] TCP vs UDP:** not an application-level choice for us; the messaging provider and WebRTC handle real-time voice transport.
-- **[100] gRPC:** we use REST, route handlers and Server Actions.
-- **[104] Infrastructure as code:** the light version we do use: `vercel.json`, migrations and `.env.example` committed in the repo.
-- **[105] Terraform:** there is no infrastructure to provision outside the platforms.
-- **[106] Helm charts:** no Kubernetes.
+Decide each of these against your architecture, and record the reason:
 
----
+- **[7] Docker**, **[8] Kubernetes**, **[9] Service discovery**, **[105] Terraform**
+  and **[106] Helm charts:** these apply if you run your own infrastructure, and
+  do not if you deploy to a fully managed platform.
+- **[30] Sharding:** one database usually scales far past the need. Read replicas
+  ([29]) and partitioning ([31]) come first; reach for sharding only when those
+  are exhausted.
+- **[33] Leader election:** the real requirement is usually "only one scheduled run
+  at a time", which an advisory lock ([38]) solves without it.
+- **[34] CAP theorem:** with a single primary database this is not a live choice.
+  It becomes one with multi-region writes.
+- **[86] Multi-region deployment:** one region co-located with the database ([91])
+  is right until you have a measured global latency target.
+- **[87] Chaos engineering:** at small scale the version that pays for itself is
+  rehearsing the restore and testing a rollback.
+- **[100] gRPC:** applies if you run service-to-service traffic at volume.
+- **[57] Liveness and readiness probes:** an orchestrator concept. Without one,
+  the equivalent is your health check ([56]).
+- **[98] TCP vs UDP:** not an application-level choice on a managed platform;
+  real-time voice and video transport is handled by whichever service provides it.
+- **[104] Infrastructure as code:** full provisioning tools are Tier D on a managed
+  platform, but the light version is not: commit your platform config file, your
+  migrations and `.env.example` to the repository.
+
+Whatever you put in D, write the reason beside it. The list exists so that when
+someone proposes one of these later, the answer is already recorded.
+
 
 ## Recording it in a project
 
@@ -225,17 +254,10 @@ Function region: [..] = DB region: [..] · RPO / RTO: [..] · Alerts go to: [..]
 
 ---
 
-## Stack note
+## About this copy
 
-Where this copy says "the payment provider", "the database platform", "the auth
-provider" and so on, a product name was removed, and it means whichever one the
-project in front of you already uses. Where it names a tool outright, that name
-is part of the method and was left alone.
-
-Work that out before you act on this skill: read the dependency manifest, the
-environment example file and the existing configuration. If it is still ambiguous,
-ask. Then apply the method to that provider, on its own terms.
-
-Commands and code in this file may contain `YOUR_PROVIDER` where a real name was
-removed. Fill those in before running anything. A search or check left unfilled will
-run, find nothing, and look like a pass.
+This is a host-neutral rewrite. The author's own version of this skill is written
+around one platform, because that is the platform they deploy to, and a skill that
+assumes your host is worse than useless to you. The method here is the same one.
+What was taken out is a set of choices that were theirs to make and are yours to
+make differently: detect what your project actually runs on, then apply it.

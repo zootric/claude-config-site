@@ -19,13 +19,13 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 // Load GLTF model
-const loader = new GLTFLoader();
+const loader = new GLTFLoader;
 loader.load("model.glb", (gltf) => {
   scene.add(gltf.scene);
 });
 
 // Load texture
-const textureLoader = new THREE.TextureLoader();
+const textureLoader = new THREE.TextureLoader;
 const texture = textureLoader.load("texture.jpg");
 ```
 
@@ -34,16 +34,16 @@ const texture = textureLoader.load("texture.jpg");
 Coordinate multiple loaders and track progress.
 
 ```javascript
-const manager = new THREE.LoadingManager();
+const manager = new THREE.LoadingManager;
 
 // Callbacks
 manager.onStart = (url, loaded, total) => {
   console.log(`Started loading: ${url}`);
 };
 
-manager.onLoad = () => {
+manager.onLoad =  => {
   console.log("All assets loaded!");
-  startGame();
+  startGame;
 };
 
 manager.onProgress = (url, loaded, total) => {
@@ -72,7 +72,7 @@ gltfLoader.load("model.glb");
 ### TextureLoader
 
 ```javascript
-const loader = new THREE.TextureLoader();
+const loader = new THREE.TextureLoader;
 
 // Callback style
 loader.load(
@@ -121,7 +121,7 @@ const texture = loader.load("texture.jpg", (tex) => {
   // LinearMipmapLinearFilter - smooth with mipmaps
 
   // Anisotropic filtering (sharper at angles)
-  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy;
 
   // Flip Y (usually true for standard textures)
   tex.flipY = true;
@@ -135,7 +135,7 @@ const texture = loader.load("texture.jpg", (tex) => {
 For environment maps and skyboxes.
 
 ```javascript
-const loader = new THREE.CubeTextureLoader();
+const loader = new THREE.CubeTextureLoader;
 
 // Load 6 faces
 const cubeTexture = loader.load([
@@ -162,7 +162,7 @@ import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 import { EXRLoader } from "three/addons/loaders/EXRLoader.js";
 
 // HDR
-const rgbeLoader = new RGBELoader();
+const rgbeLoader = new RGBELoader;
 rgbeLoader.load("environment.hdr", (texture) => {
   texture.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = texture;
@@ -170,7 +170,7 @@ rgbeLoader.load("environment.hdr", (texture) => {
 });
 
 // EXR
-const exrLoader = new EXRLoader();
+const exrLoader = new EXRLoader;
 exrLoader.load("environment.exr", (texture) => {
   texture.mapping = THREE.EquirectangularReflectionMapping;
   scene.environment = texture;
@@ -185,16 +185,16 @@ Generate prefiltered environment maps for PBR.
 import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
 
 const pmremGenerator = new THREE.PMREMGenerator(renderer);
-pmremGenerator.compileEquirectangularShader();
+pmremGenerator.compileEquirectangularShader;
 
-new RGBELoader().load("environment.hdr", (texture) => {
+new RGBELoader.load("environment.hdr", (texture) => {
   const envMap = pmremGenerator.fromEquirectangular(texture).texture;
 
   scene.environment = envMap;
   scene.background = envMap;
 
-  texture.dispose();
-  pmremGenerator.dispose();
+  texture.dispose;
+  pmremGenerator.dispose;
 });
 ```
 
@@ -205,7 +205,7 @@ The most common 3D format for web.
 ```javascript
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
-const loader = new GLTFLoader();
+const loader = new GLTFLoader;
 
 loader.load("model.glb", (gltf) => {
   // The loaded scene
@@ -217,7 +217,7 @@ loader.load("model.glb", (gltf) => {
   if (animations.length > 0) {
     const mixer = new THREE.AnimationMixer(model);
     animations.forEach((clip) => {
-      mixer.clipAction(clip).play();
+      mixer.clipAction(clip).play;
     });
   }
 
@@ -238,13 +238,13 @@ loader.load("model.glb", (gltf) => {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 
-const dracoLoader = new DRACOLoader();
+const dracoLoader = new DRACOLoader;
 dracoLoader.setDecoderPath(
   "https://www.gstatic.com/draco/versioned/decoders/1.5.6/",
 );
-dracoLoader.preload();
+dracoLoader.preload;
 
-const gltfLoader = new GLTFLoader();
+const gltfLoader = new GLTFLoader;
 gltfLoader.setDRACOLoader(dracoLoader);
 
 gltfLoader.load("compressed-model.glb", (gltf) => {
@@ -258,13 +258,13 @@ gltfLoader.load("compressed-model.glb", (gltf) => {
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
 
-const ktx2Loader = new KTX2Loader();
+const ktx2Loader = new KTX2Loader;
 ktx2Loader.setTranscoderPath(
   "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/basis/",
 );
 ktx2Loader.detectSupport(renderer);
 
-const gltfLoader = new GLTFLoader();
+const gltfLoader = new GLTFLoader;
 gltfLoader.setKTX2Loader(ktx2Loader);
 
 gltfLoader.load("model-with-ktx2.glb", (gltf) => {
@@ -297,9 +297,9 @@ loader.load("model.glb", (gltf) => {
   });
 
   // Center and scale
-  const box = new THREE.Box3().setFromObject(model);
-  const center = box.getCenter(new THREE.Vector3());
-  const size = box.getSize(new THREE.Vector3());
+  const box = new THREE.Box3.setFromObject(model);
+  const center = box.getCenter(new THREE.Vector3);
+  const size = box.getSize(new THREE.Vector3);
 
   model.position.sub(center);
   const maxDim = Math.max(size.x, size.y, size.z);
@@ -317,11 +317,11 @@ loader.load("model.glb", (gltf) => {
 import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
 import { MTLLoader } from "three/addons/loaders/MTLLoader.js";
 
-const mtlLoader = new MTLLoader();
+const mtlLoader = new MTLLoader;
 mtlLoader.load("model.mtl", (materials) => {
-  materials.preload();
+  materials.preload;
 
-  const objLoader = new OBJLoader();
+  const objLoader = new OBJLoader;
   objLoader.setMaterials(materials);
   objLoader.load("model.obj", (object) => {
     scene.add(object);
@@ -334,7 +334,7 @@ mtlLoader.load("model.mtl", (materials) => {
 ```javascript
 import { FBXLoader } from "three/addons/loaders/FBXLoader.js";
 
-const loader = new FBXLoader();
+const loader = new FBXLoader;
 loader.load("model.fbx", (object) => {
   // FBX often has large scale
   object.scale.setScalar(0.01);
@@ -342,7 +342,7 @@ loader.load("model.fbx", (object) => {
   // Animations
   const mixer = new THREE.AnimationMixer(object);
   object.animations.forEach((clip) => {
-    mixer.clipAction(clip).play();
+    mixer.clipAction(clip).play;
   });
 
   scene.add(object);
@@ -354,7 +354,7 @@ loader.load("model.fbx", (object) => {
 ```javascript
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 
-const loader = new STLLoader();
+const loader = new STLLoader;
 loader.load("model.stl", (geometry) => {
   const material = new THREE.MeshStandardMaterial({ color: 0x888888 });
   const mesh = new THREE.Mesh(geometry, material);
@@ -367,9 +367,9 @@ loader.load("model.stl", (geometry) => {
 ```javascript
 import { PLYLoader } from "three/addons/loaders/PLYLoader.js";
 
-const loader = new PLYLoader();
+const loader = new PLYLoader;
 loader.load("model.ply", (geometry) => {
-  geometry.computeVertexNormals();
+  geometry.computeVertexNormals;
   const material = new THREE.MeshStandardMaterial({ vertexColors: true });
   const mesh = new THREE.Mesh(geometry, material);
   scene.add(mesh);
@@ -388,7 +388,7 @@ function loadModel(url) {
 }
 
 // Usage
-async function init() {
+async function init {
   try {
     const gltf = await loadModel("model.glb");
     scene.add(gltf.scene);
@@ -401,7 +401,7 @@ async function init() {
 ### Load Multiple Assets
 
 ```javascript
-async function loadAssets() {
+async function loadAssets {
   const [modelGltf, envTexture, colorTexture] = await Promise.all([
     loadGLTF("model.glb"),
     loadRGBE("environment.hdr"),
@@ -416,13 +416,13 @@ async function loadAssets() {
 // Helper functions
 function loadGLTF(url) {
   return new Promise((resolve, reject) => {
-    new GLTFLoader().load(url, resolve, undefined, reject);
+    new GLTFLoader.load(url, resolve, undefined, reject);
   });
 }
 
 function loadRGBE(url) {
   return new Promise((resolve, reject) => {
-    new RGBELoader().load(
+    new RGBELoader.load(
       url,
       (texture) => {
         texture.mapping = THREE.EquirectangularReflectionMapping;
@@ -436,7 +436,7 @@ function loadRGBE(url) {
 
 function loadTexture(url) {
   return new Promise((resolve, reject) => {
-    new THREE.TextureLoader().load(url, resolve, undefined, reject);
+    new THREE.TextureLoader.load(url, resolve, undefined, reject);
   });
 }
 ```
@@ -450,7 +450,7 @@ function loadTexture(url) {
 THREE.Cache.enabled = true;
 
 // Clear cache
-THREE.Cache.clear();
+THREE.Cache.clear;
 
 // Manual cache management
 THREE.Cache.add("key", data);
@@ -462,11 +462,11 @@ THREE.Cache.remove("key");
 
 ```javascript
 class AssetManager {
-  constructor() {
-    this.textures = new Map();
-    this.models = new Map();
-    this.gltfLoader = new GLTFLoader();
-    this.textureLoader = new THREE.TextureLoader();
+  constructor {
+    this.textures = new Map;
+    this.models = new Map;
+    this.gltfLoader = new GLTFLoader;
+    this.textureLoader = new THREE.TextureLoader;
   }
 
   async loadTexture(key, url) {
@@ -484,7 +484,7 @@ class AssetManager {
 
   async loadModel(key, url) {
     if (this.models.has(key)) {
-      return this.models.get(key).clone();
+      return this.models.get(key).clone;
     }
 
     const gltf = await new Promise((resolve, reject) => {
@@ -492,18 +492,18 @@ class AssetManager {
     });
 
     this.models.set(key, gltf.scene);
-    return gltf.scene.clone();
+    return gltf.scene.clone;
   }
 
-  dispose() {
-    this.textures.forEach((t) => t.dispose());
-    this.textures.clear();
-    this.models.clear();
+  dispose {
+    this.textures.forEach((t) => t.dispose);
+    this.textures.clear;
+    this.models.clear;
   }
 }
 
 // Usage
-const assets = new AssetManager();
+const assets = new AssetManager;
 const texture = await assets.loadTexture("brick", "brick.jpg");
 const model = await assets.loadModel("tree", "tree.glb");
 ```
@@ -513,7 +513,7 @@ const model = await assets.loadModel("tree", "tree.glb");
 ### Data URL / Base64
 
 ```javascript
-const loader = new THREE.TextureLoader();
+const loader = new THREE.TextureLoader;
 const texture = loader.load("data:image/png;base64,iVBORw0KGgo...");
 ```
 
@@ -533,10 +533,10 @@ async function loadFromBlob(blob) {
 ```javascript
 // From fetch
 const response = await fetch("model.glb");
-const buffer = await response.arrayBuffer();
+const buffer = await response.arrayBuffer;
 
 // Parse with loader
-const loader = new GLTFLoader();
+const loader = new GLTFLoader;
 loader.parse(buffer, "", (gltf) => {
   scene.add(gltf.scene);
 });
@@ -585,8 +585,8 @@ async function loadWithRetry(url, maxRetries = 3) {
 
 // Timeout
 async function loadWithTimeout(url, timeout = 30000) {
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), timeout);
+  const controller = new AbortController;
+  const timeoutId = setTimeout( => controller.abort, timeout);
 
   try {
     const response = await fetch(url, { signal: controller.signal });

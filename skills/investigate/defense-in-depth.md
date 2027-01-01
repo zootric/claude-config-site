@@ -24,13 +24,13 @@ Different layers catch different cases:
 
 ```typescript
 function createProject(name: string, workingDirectory: string) {
-  if (!workingDirectory || workingDirectory.trim() === '') {
+  if (!workingDirectory || workingDirectory.trim === '') {
     throw new Error('workingDirectory cannot be empty');
   }
   if (!existsSync(workingDirectory)) {
     throw new Error(`workingDirectory does not exist: ${workingDirectory}`);
   }
-  if (!statSync(workingDirectory).isDirectory()) {
+  if (!statSync(workingDirectory).isDirectory) {
     throw new Error(`workingDirectory is not a directory: ${workingDirectory}`);
   }
   // ... proceed
@@ -57,7 +57,7 @@ async function gitInit(directory: string) {
   // In tests, refuse git init outside temp directories
   if (process.env.NODE_ENV === 'test') {
     const normalized = normalize(resolve(directory));
-    const tmpDir = normalize(resolve(tmpdir()));
+    const tmpDir = normalize(resolve(tmpdir));
 
     if (!normalized.startsWith(tmpDir)) {
       throw new Error(
@@ -74,10 +74,10 @@ async function gitInit(directory: string) {
 
 ```typescript
 async function gitInit(directory: string) {
-  const stack = new Error().stack;
+  const stack = new Error.stack;
   logger.debug('About to git init', {
     directory,
-    cwd: process.cwd(),
+    cwd: process.cwd,
     stack,
   });
   // ... proceed
@@ -101,10 +101,10 @@ Bug: Empty `projectDir` caused `git init` in source code
 1. Test setup → empty string
 2. `Project.create(name, '')`
 3. `WorkspaceManager.createWorkspace('')`
-4. `git init` runs in `process.cwd()`
+4. `git init` runs in `process.cwd`
 
 **Four layers added:**
-- Layer 1: `Project.create()` validates not empty/exists/writable
+- Layer 1: `Project.create` validates not empty/exists/writable
 - Layer 2: `WorkspaceManager` validates projectDir not empty
 - Layer 3: `WorktreeManager` refuses git init outside tmpdir in tests
 - Layer 4: Stack trace logging before git init

@@ -128,7 +128,7 @@ Fix phrases that work:
   line. Without a licensed track, write one in code with the Web Audio API (OfflineAudioContext: kick per beat,
   riser into the last bar, hit per scene change) and mux it.
 - **Loops**: the last frame equals the first, cursor position and speed included.
-- **Renderer choice**: plain HTML + headless browser (simplest, most used, our default: the brand-film engines);
+- **Renderer choice**: plain HTML + headless browser (simplest, most used, the default: the brand-film engines);
   Remotion when the product is React and we can reuse real components (check its licence for commercial use);
   HyperFrames (HeyGen, Apache 2.0, HTML with data attributes, works with GSAP) when an agent friendly renderer
   without React helps; Three.js for real 3D (same capture, add a `?render` mode with seeded randomness, no clock);

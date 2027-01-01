@@ -195,7 +195,7 @@ Step 2 → Step 3 mapping:
   {{ $json.email }}         → YOUR_PROVIDER: contact_email (string, email format)
   {{ $json.name }}          → YOUR_PROVIDER: client_name (string, max 255 chars)
   {{ $json.message }}       → YOUR_PROVIDER: initial_message (text)
-  {{ $now.toISO() }}        → YOUR_PROVIDER: created_at (timestamp)
+  {{ $now.toISO }}        → YOUR_PROVIDER: created_at (timestamp)
 
 Step 3 → Step 4 mapping:
   {{ $node["YOUR_PROVIDER"].json.id }}  → Email: record_id

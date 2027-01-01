@@ -57,11 +57,11 @@ Write the test first. It must fail. A test that passes immediately proves nothin
 
 ```typescript
 // RED: This test fails because createTask doesn't exist yet
-describe('TaskService', () => {
-  it('creates a task with title and default status', async () => {
+describe('TaskService',  => {
+  it('creates a task with title and default status', async  => {
     const task = await taskService.createTask({ title: 'Buy groceries' });
 
-    expect(task.id).toBeDefined();
+    expect(task.id).toBeDefined;
     expect(task.title).toBe('Buy groceries');
     expect(task.status).toBe('pending');
     expect(task.createdAt).toBeInstanceOf(Date);
@@ -77,10 +77,10 @@ Write the minimum code to make the test pass. Don't over-engineer:
 // GREEN: Minimal implementation
 export async function createTask(input: { title: string }): Promise<Task> {
   const task = {
-    id: generateId(),
+    id: generateId,
     title: input.title,
     status: 'pending' as const,
-    createdAt: new Date(),
+    createdAt: new Date,
   };
   await db.tasks.insert(task);
   return task;
@@ -127,7 +127,7 @@ Bug report arrives
 // Bug: "Completing a task doesn't update the completedAt timestamp"
 
 // Step 1: Write the reproduction test (it should FAIL)
-it('sets completedAt when task is completed', async () => {
+it('sets completedAt when task is completed', async  => {
   const task = await taskService.createTask({ title: 'Test' });
   const completed = await taskService.completeTask(task.id);
 
@@ -139,7 +139,7 @@ it('sets completedAt when task is completed', async () => {
 export async function completeTask(id: string): Promise<Task> {
   return db.tasks.update(id, {
     status: 'completed',
-    completedAt: new Date(),  // This was missing
+    completedAt: new Date,  // This was missing
   });
 }
 
@@ -198,14 +198,14 @@ Assert on the *outcome* of an operation, not on which methods were called intern
 
 ```typescript
 // Good: Tests what the function does (state-based)
-it('returns tasks sorted by creation date, newest first', async () => {
+it('returns tasks sorted by creation date, newest first', async  => {
   const tasks = await listTasks({ sortBy: 'createdAt', sortOrder: 'desc' });
-  expect(tasks[0].createdAt.getTime())
-    .toBeGreaterThan(tasks[1].createdAt.getTime());
+  expect(tasks[0].createdAt.getTime)
+    .toBeGreaterThan(tasks[1].createdAt.getTime);
 });
 
 // Bad: Tests how the function works internally (interaction-based)
-it('calls db.query with ORDER BY created_at DESC', async () => {
+it('calls db.query with ORDER BY created_at DESC', async  => {
   await listTasks({ sortBy: 'createdAt', sortOrder: 'desc' });
   expect(db.query).toHaveBeenCalledWith(
     expect.stringContaining('ORDER BY created_at DESC')
@@ -219,12 +219,12 @@ In production code, DRY (Don't Repeat Yourself) is usually right. In tests, **DA
 
 ```typescript
 // DAMP: Each test is self-contained and readable
-it('rejects tasks with empty titles', () => {
+it('rejects tasks with empty titles',  => {
   const input = { title: '', assignee: 'user-1' };
-  expect(() => createTask(input)).toThrow('Title is required');
+  expect( => createTask(input)).toThrow('Title is required');
 });
 
-it('trims whitespace from titles', () => {
+it('trims whitespace from titles',  => {
   const input = { title: '  Buy groceries  ', assignee: 'user-1' };
   const task = createTask(input);
   expect(task.title).toBe('Buy groceries');
@@ -253,7 +253,7 @@ Preference order (most to least preferred):
 ### Use the Arrange-Act-Assert Pattern
 
 ```typescript
-it('marks overdue tasks when deadline has passed', () => {
+it('marks overdue tasks when deadline has passed',  => {
   // Arrange: Set up the test scenario
   const task = createTask({
     title: 'Test',
@@ -272,15 +272,15 @@ it('marks overdue tasks when deadline has passed', () => {
 
 ```typescript
 // Good: Each test verifies one behavior
-it('rejects empty titles', () => { ... });
-it('trims whitespace from titles', () => { ... });
-it('enforces maximum title length', () => { ... });
+it('rejects empty titles',  => { ... });
+it('trims whitespace from titles',  => { ... });
+it('enforces maximum title length',  => { ... });
 
 // Bad: Everything in one test
-it('validates titles correctly', () => {
-  expect(() => createTask({ title: '' })).toThrow();
+it('validates titles correctly',  => {
+  expect( => createTask({ title: '' })).toThrow;
   expect(createTask({ title: '  hello  ' }).title).toBe('hello');
-  expect(() => createTask({ title: 'a'.repeat(256) })).toThrow();
+  expect( => createTask({ title: 'a'.repeat(256) })).toThrow;
 });
 ```
 
@@ -288,7 +288,7 @@ it('validates titles correctly', () => {
 
 ```typescript
 // Good: Reads like a specification
-describe('TaskService.completeTask', () => {
+describe('TaskService.completeTask',  => {
   it('sets status to completed and records timestamp', ...);
   it('throws NotFoundError for non-existent task', ...);
   it('is idempotent — completing an already-completed task is a no-op', ...);
@@ -296,7 +296,7 @@ describe('TaskService.completeTask', () => {
 });
 
 // Bad: Vague names
-describe('TaskService', () => {
+describe('TaskService',  => {
   it('works', ...);
   it('handles errors', ...);
   it('test 3', ...);

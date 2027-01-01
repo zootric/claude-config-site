@@ -160,9 +160,9 @@ Use feature flags to switch consumers from old to new system one at a time:
 ```typescript
 function getTaskService(userId: string): TaskService {
   if (featureFlags.isEnabled('new-task-service', { userId })) {
-    return new NewTaskService();
+    return new NewTaskService;
   }
-  return new LegacyTaskService();
+  return new LegacyTaskService;
 }
 ```
 

@@ -173,7 +173,7 @@ For each top-level task, write down:
 - **Reasoning:** one or two lines.
 - **Expansion note:** a one-line brief for how to split it.
 
-Expand every task scoring **above 5** (our default threshold; lower it for
+Expand every task scoring **above 5** (the default threshold; lower it for
 risky or client-facing work) into its recommended number of subtasks. Each
 subtask gets the same fields, ids continue `N.1, N.2, ...`, and a subtask's
 dependencies may name sibling subtasks or other tasks. A task that still

@@ -103,7 +103,7 @@ app.post('/api/tasks', async (req, res) => {
       error: {
         code: 'VALIDATION_ERROR',
         message: 'Invalid task data',
-        details: result.error.flatten(),
+        details: result.error.flatten,
       },
     });
   }
@@ -165,9 +165,9 @@ Accepting an `Idempotency-Key` is the contract. Honouring it is the implementati
 **Derive the key from the intent, not the attempt.** The key must be stable across retries of one intent and different across distinct intents:
 
 ```typescript
-crypto.randomUUID()                    // ✗ new key per attempt — every retry is a new charge
+crypto.randomUUID                    // ✗ new key per attempt — every retry is a new charge
 `${userId}:${amount}`                  // ✗ two legitimate $50 charges collapse into one
-`${orderId}:${Date.now()}`             // ✗ a timestamp is randomUUID() wearing a hat
+`${orderId}:${Date.now}`             // ✗ a timestamp is randomUUID wearing a hat
 
 req.headers['idempotency-key']         // ✓ client generates once, reuses on retry
 `charge:v1:${orderId}`                 // ✓ derived from an immutable identifier

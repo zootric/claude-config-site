@@ -27,7 +27,7 @@ Every GSAP plugin is **free**, including for commercial use. Since [Webflow's ac
 
 ## Registering Plugins
 
-Register each plugin once so GSAP (and bundlers) know to include it. Use **gsap.registerPlugin()** with every plugin used in the project:
+Register each plugin once so GSAP (and bundlers) know to include it. Use **gsap.registerPlugin** with every plugin used in the project:
 
 ```javascript
 import gsap from "gsap";
@@ -82,7 +82,7 @@ Smooth scroll wrapper (smooths native scroll). Requires ScrollTrigger and a spec
 
 ### Flip
 
-Capture state with `Flip.getState()`, then apply changes (e.g. layout or class changes), then use `Flip.from()` to animate from the previous state to the new state (FLIP: First, Last, Invert, Play). Use when animating between two layout states (lists, grids, expanded/collapsed).
+Capture state with `Flip.getState`, then apply changes (e.g. layout or class changes), then use `Flip.from` to animate from the previous state to the new state (FLIP: First, Last, Invert, Play). Use when animating between two layout states (lists, grids, expanded/collapsed).
 
 ```javascript
 gsap.registerPlugin(Flip);
@@ -158,10 +158,10 @@ gsap.registerPlugin(Observer);
 
 Observer.create({
   target: "#area",
-  onUp: () => {},
-  onDown: () => {},
-  onLeft: () => {},
-  onRight: () => {},
+  onUp:  => {},
+  onDown:  => {},
+  onLeft:  => {},
+  onRight:  => {},
   tolerance: 10
 });
 ```
@@ -179,17 +179,17 @@ Observer.create({
 
 ### SplitText
 
-Splits an element’s text into characters, words, and/or lines (each in its own element) for staggered or per-unit animation. Use when animating text character-by-character, word-by-word, or line-by-line. Returns an instance with **chars**, **words**, **lines** (and **masks** when `mask` is set). Restore original markup with **revert()** or let **gsap.context()** revert. Integrates with **gsap.context()**, **matchMedia()**, and **useGSAP()**. API: **SplitText.create(target, vars)** (target = selector, element, or array).
+Splits an element’s text into characters, words, and/or lines (each in its own element) for staggered or per-unit animation. Use when animating text character-by-character, word-by-word, or line-by-line. Returns an instance with **chars**, **words**, **lines** (and **masks** when `mask` is set). Restore original markup with **revert** or let **gsap.context** revert. Integrates with **gsap.context**, **matchMedia**, and **useGSAP**. API: **SplitText.create(target, vars)** (target = selector, element, or array).
 
 ```javascript
 gsap.registerPlugin(SplitText);
 
 const split = SplitText.create(".heading", { type: "words, chars" });
 gsap.from(split.chars, { opacity: 0, y: 20, stagger: 0.03, duration: 0.4 });
-// later: split.revert() or let gsap.context() cleanup revert
+// later: split.revert or let gsap.context cleanup revert
 ```
 
-With **onSplit()** (v3.13.0+), animations run on each split and on re-split when **autoSplit** is used; returning a tween/timeline from **onSplit()** lets SplitText clean up and sync progress on re-split:
+With **onSplit** (v3.13.0+), animations run on each split and on re-split when **autoSplit** is used; returning a tween/timeline from **onSplit** lets SplitText clean up and sync progress on re-split:
 
 ```javascript
 SplitText.create(".split", {
@@ -208,7 +208,7 @@ SplitText.create(".split", {
 | **type** | Comma-separated: `"chars"`, `"words"`, `"lines"`. Default `"chars,words,lines"`. Only split what is needed (e.g. `"words, chars"` if not using lines) for performance. Avoid chars-only without words/lines or use **smartWrap: true** to prevent odd line breaks. |
 | **charsClass**, **wordsClass**, **linesClass** | CSS class on each split element. Append `"++"` to add an incremented class (e.g. `linesClass: "line++"` → `line1`, `line2`, …). |
 | **aria** | `"auto"` (default), `"hidden"`, or `"none"`. Accessibility: `"auto"` adds `aria-label` on the split element and `aria-hidden` on line/word/char elements so screen readers read the label; `"hidden"` hides all from readers; `"none"` leaves aria unchanged. Use `"none"` plus a screen-reader-only duplicate if nested links/semantics must be exposed. |
-| **autoSplit** | When `true`, reverts and re-splits when fonts finish loading or when the element width changes (and lines are split), avoiding wrong line breaks. **Animations must be created inside onSplit()** so they target the newly split elements; **return** the animation from **onSplit()** for automatic cleanup and time-sync on re-split. |
+| **autoSplit** | When `true`, reverts and re-splits when fonts finish loading or when the element width changes (and lines are split), avoiding wrong line breaks. **Animations must be created inside onSplit** so they target the newly split elements; **return** the animation from **onSplit** for automatic cleanup and time-sync on re-split. |
 | **onSplit(self)** | Callback when split completes (and on each re-split if **autoSplit** is `true`). Receives the SplitText instance. Returning a GSAP tween or timeline enables automatic revert/sync of that animation when re-splitting. |
 | **mask** | `"lines"`, `"words"`, or `"chars"`. Wraps each unit in an extra element with `overflow: clip` for mask/reveal effects. Only one type; access wrappers on the instance’s **masks** array (or use class `-mask` if a class is set). |
 | **tag** | Wrapper element tag; default `"div"`. Use `"span"` for inline (note: transforms like rotation/scale may not render on inline elements in some browsers). |
@@ -221,7 +221,7 @@ SplitText.create(".split", {
 | **reduceWhiteSpace** | Collapse consecutive spaces; default `true`. From v3.13.0 also honors line breaks and can insert `<br>` for `<pre>`. |
 | **onRevert** | Callback when the instance is reverted. |
 
-**Tips:** Split only what is animated (e.g. skip chars if only animating words). For custom fonts, split after they load (e.g. `document.fonts.ready.then(...)`) or use **autoSplit: true** with **onSplit()**. To avoid kerning shift when splitting chars, use CSS `font-kerning: none; text-rendering: optimizeSpeed;`. Avoid `text-wrap: balance`; it can interfere with splitting. SplitText does not support SVG `<text>`.
+**Tips:** Split only what is animated (e.g. skip chars if only animating words). For custom fonts, split after they load (e.g. `document.fonts.ready.then(...)`) or use **autoSplit: true** with **onSplit**. To avoid kerning shift when splitting chars, use CSS `font-kerning: none; text-rendering: optimizeSpeed;`. Avoid `text-wrap: balance`; it can interfere with splitting. SplitText does not support SVG `<text>`.
 
 **Learn more:** [SplitText](https://gsap.com/docs/v3/Plugins/SplitText/)
 
@@ -302,7 +302,7 @@ gsap.to("#diamond", {
 
 **Utilities:** **MorphSVGPlugin.convertToPath(selector | element)** converts circle/rect/ellipse/line/polygon/polyline to `<path>` in the DOM. **MorphSVGPlugin.rawPathToString(rawPath)** and **stringToRawPath(d)** convert between path strings and raw arrays. The plugin stores the original `d` on the target (e.g. for tweening back: `morphSVG: "#originalId"` or the same element).
 
-**Tips:** For twisted or inverted morphs, set **shapeIndex** (use `"log"` or findShapeIndex()). For multi-segment paths, **shapeIndex** is an array (one value per segment). Precompile only when the first frame is slow; it does not fix jank during the tween (simplify the SVG or reduce size if needed).
+**Tips:** For twisted or inverted morphs, set **shapeIndex** (use `"log"` or findShapeIndex). For multi-segment paths, **shapeIndex** is an array (one value per segment). Precompile only when the first frame is slow; it does not fix jank during the tween (simplify the SVG or reduce size if needed).
 
 **Learn more:** [MorphSVG](https://gsap.com/docs/v3/Plugins/MorphSVGPlugin)
 
@@ -337,7 +337,7 @@ Visual editor for MotionPath (alignment, offset). Use during development to tune
 gsap.registerPlugin(MotionPathPlugin, MotionPathHelperPlugin);
 
 const helper = MotionPathHelper.create(".dot", "#path", { end: 0.5 });
-// adjust in UI, then use helper.path or helper.getProgress() in your animation
+// adjust in UI, then use helper.path or helper.getProgress in your animation
 ```
 
 ## Easing
@@ -425,13 +425,13 @@ gsap.to(sprite, { pixi: { x: 200, y: 100, scale: 1.5 }, duration: 1 });
 
 ## Best practices
 
-- ✅ Register every plugin used with **gsap.registerPlugin()** before first use.
-- ✅ Use **Flip.getState()** → DOM change → **Flip.from()** for layout transitions; use **Draggable** + **InertiaPlugin** for drag with momentum.
-- ✅ Revert plugin instances (e.g. `SplitTextInstance.revert()`) when components unmount or elements are removed.
+- ✅ Register every plugin used with **gsap.registerPlugin** before first use.
+- ✅ Use **Flip.getState** → DOM change → **Flip.from** for layout transitions; use **Draggable** + **InertiaPlugin** for drag with momentum.
+- ✅ Revert plugin instances (e.g. `SplitTextInstance.revert`) when components unmount or elements are removed.
 
 ## Do Not
 
-- ❌ Use a plugin in a tween or API without registering it first (**gsap.registerPlugin()**).
+- ❌ Use a plugin in a tween or API without registering it first (**gsap.registerPlugin**).
 - ❌ Ship GSDevTools or development-only plugins to production.
 
 ### Learn More

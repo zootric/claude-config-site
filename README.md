@@ -42,7 +42,9 @@ Skills are independent of each other. Copy one folder from `skills/` into `~/.cl
 
 These are real working files with the identity removed. Client names, project names, email addresses, personal handles, machine paths and the company's own name are rewritten before publishing.
 
-Where a skill only assumed a vendor, the name is replaced with the role it played. It says "the payment provider" or "the database platform" instead, and tells the agent to work out what your project actually uses and apply the method to that. Where a skill is about a named tool, it still names it, because there the name is the method: a skill about animating React components cannot stop saying React and still mean anything. 18 files carry a note saying which kind they are.
+Where a skill only assumed a vendor, the name is replaced with the role it played. It says "the payment provider" or "the database platform" instead, and tells the agent to work out what your project actually uses and apply the method to that. Where a skill is about a named tool, it still names it, because there the name is the method: a skill about animating React components cannot stop saying React and still mean anything.
+
+Two skills were not fixable by swapping words, because their whole shape assumed one host: `deploy` and `production-readiness`. Both are rewritten here. `deploy` now starts by detecting what the project actually deploys to, keeps the universal rule that a green build does not mean the site serves, and carries the known silent failures of several hosts as a reference table instead of assuming one. `production-readiness` keeps all 111 concepts and the four-tier sorting, but the two tiers that depend on your platform are now a method for working them out rather than somebody else's answers. Each rewrite says so at the bottom.
 
 Inside code the placeholder is `YOUR_PROVIDER`, in capitals on purpose. **Fill those in before you run anything.** A search or a check left unfilled will still run, find nothing, and look like a pass. That matters most in the security skills.
 

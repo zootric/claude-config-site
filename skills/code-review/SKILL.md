@@ -125,8 +125,8 @@ Review checklist:
 
 ### TS-1: No `any` type
 ```
-BAD:  const data: any = response.json()
-GOOD: const data: UserResponse = await response.json()
+BAD:  const data: any = response.json
+GOOD: const data: UserResponse = await response.json
 ```
 Every `any` must be replaced with a specific type or `unknown` + type guard.
 
@@ -138,7 +138,7 @@ function Card({ title, onClick }) { ... }
 // GOOD
 interface CardProps {
   title: string
-  onClick: () => void
+  onClick:  => void
   className?: string
 }
 function Card({ title, onClick, className }: CardProps) { ... }
@@ -182,12 +182,12 @@ const [isOpen, setIsOpen] = useState(false)
 ### R-2: useEffect dependencies correct
 ```tsx
 // BAD (missing dep)
-useEffect(() => {
+useEffect( => {
   fetchData(userId)
 }, [])  // ← userId missing
 
 // GOOD
-useEffect(() => {
+useEffect( => {
   fetchData(userId)
 }, [userId])
 ```
@@ -196,9 +196,9 @@ useEffect(() => {
 
 ```tsx
 // GOOD — cleanup prevents memory leaks
-useEffect(() => {
+useEffect( => {
   const subscription = subscribe(handler)
-  return () => subscription.unsubscribe()
+  return  => subscription.unsubscribe
 }, [handler])
 ```
 
@@ -223,7 +223,7 @@ import Image from 'next/image'
 import Chart from 'chart.js'
 
 // GOOD
-const Chart = dynamic(() => import('chart.js'), { ssr: false })
+const Chart = dynamic( => import('chart.js'), { ssr: false })
 ```
 
 ### R-6: Error boundaries on async components
@@ -268,7 +268,7 @@ Look for:
 <Component style={{ color: 'red' }} />
 
 // GOOD — stable reference
-const style = useMemo(() => ({ color: 'red' }), [])
+const style = useMemo( => ({ color: 'red' }), [])
 <Component style={style} />
 ```
 
@@ -336,7 +336,7 @@ if (!apiUrl) throw new Error('NEXT_PUBLIC_API_URL is not set')
 ```tsx
 // Every API route must validate input before processing
 export async function POST(req: Request) {
-  const body = await req.json()
+  const body = await req.json
 
   // Validate — use zod or manual checks
   if (!body.email || typeof body.email !== 'string') {
@@ -419,8 +419,8 @@ Flag any function doing more than one thing.
 ### Q-3: No commented-out code blocks
 ```tsx
 // BAD
-// const oldMethod = () => {...}
-// const legacyData = await fetchLegacy()
+// const oldMethod =  => {...}
+// const legacyData = await fetchLegacy
 
 // Action: delete it — git has history
 ```
@@ -594,7 +594,7 @@ BASE_SHA=$(git log --oneline | grep "Task 1" | head -1 | awk '{print $1}')
 HEAD_SHA=$(git rev-parse HEAD)
 
 [Dispatch code reviewer subagent]
-  DESCRIPTION: Added verifyIndex() and repairIndex() with 4 issue types
+  DESCRIPTION: Added verifyIndex and repairIndex with 4 issue types
   PLAN_OR_REQUIREMENTS: Task 2 from docs/superpowers/plans/deployment-plan.md
   BASE_SHA: a7981ec
   HEAD_SHA: 3df7661

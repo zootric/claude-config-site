@@ -22,7 +22,7 @@ vendored: 2026-07-20
 
 | Need | API |
 |---|---|
-| Spring physics with bounce / overshoot | `MotionScheme.expressive()` (M3 Expressive) |
+| Spring physics with bounce / overshoot | `MotionScheme.expressive` (M3 Expressive) |
 | Pixel-level shader | `RuntimeShader` + `Modifier.graphicsLayer { renderEffect = ... }` (Android 13+) |
 | Generative drawing (paths, particles, fractals) | `Canvas { drawScope -> ... }` |
 | GPU effects (blur, shadows, color filters) | `Modifier.graphicsLayer { renderEffect = ... }` or `Modifier.blur(...)` |
@@ -41,13 +41,13 @@ The 2025 Material 3 evolution introduces spring-based motion physics replacing f
 
 | Scheme | Personality | Use For |
 |---|---|---|
-| `MotionScheme.standard()` | Calmer, less overshoot | Default for chrome, lists, navigation |
-| `MotionScheme.expressive()` | More overshoot, longer settle | Hero reveals, FABs, primary CTAs |
+| `MotionScheme.standard` | Calmer, less overshoot | Default for chrome, lists, navigation |
+| `MotionScheme.expressive` | More overshoot, longer settle | Hero reveals, FABs, primary CTAs |
 
 Apply on the theme:
 
 ```kotlin
-MaterialTheme(motionScheme = MotionScheme.expressive()) {
+MaterialTheme(motionScheme = MotionScheme.expressive) {
     // children read tokens via MaterialTheme.motionScheme.*
 }
 ```
@@ -56,12 +56,12 @@ Tokens exposed:
 
 | Token | Domain | Speed |
 |---|---|---|
-| `fastSpatialSpec()` | Position / size | < 200ms |
-| `defaultSpatialSpec()` | Position / size | ~ 350ms |
-| `slowSpatialSpec()` | Position / size | ~ 600ms |
-| `fastEffectsSpec()` | Opacity / color | < 150ms |
-| `defaultEffectsSpec()` | Opacity / color | ~ 250ms |
-| `slowEffectsSpec()` | Opacity / color | ~ 400ms |
+| `fastSpatialSpec` | Position / size | < 200ms |
+| `defaultSpatialSpec` | Position / size | ~ 350ms |
+| `slowSpatialSpec` | Position / size | ~ 600ms |
+| `fastEffectsSpec` | Opacity / color | < 150ms |
+| `defaultEffectsSpec` | Opacity / color | ~ 250ms |
+| `slowEffectsSpec` | Opacity / color | ~ 400ms |
 
 > **Spatial vs Effects:** spatial = anything physical (height, offset, scale). Effects = visual properties without inertia (alpha, color, elevation). Springs feel natural for spatial; tweens feel right for effects. The tokens encode this for you.
 
@@ -69,22 +69,22 @@ Tokens exposed:
 
 ```kotlin
 @Composable
-fun ExpressiveHero() {
+fun ExpressiveHero {
     var expanded by remember { mutableStateOf(false) }
-    MaterialTheme(motionScheme = MotionScheme.expressive()) {
+    MaterialTheme(motionScheme = MotionScheme.expressive) {
         val transition = updateTransition(targetState = expanded, label = "expand")
         val height by transition.animateDp(
-            transitionSpec = { MaterialTheme.motionScheme.slowSpatialSpec() },
+            transitionSpec = { MaterialTheme.motionScheme.slowSpatialSpec },
             label = "height"
         ) { if (it) 400.dp else 100.dp }
         val alpha by transition.animateFloat(
-            transitionSpec = { MaterialTheme.motionScheme.defaultEffectsSpec() },
+            transitionSpec = { MaterialTheme.motionScheme.defaultEffectsSpec },
             label = "alpha"
         ) { if (it) 1f else 0f }
 
         Card(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxWidth
                 .height(height)
                 .clickable { expanded = !expanded }
         ) {
@@ -102,7 +102,7 @@ fun ExpressiveHero() {
 |---|---|
 | Hero reveal | `spring(stiffness = Spring.StiffnessLow, dampingRatio = Spring.DampingRatioMediumBouncy)` |
 | Snappy expressive | `spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = 0.7f)` |
-| Calm spatial | `MaterialTheme.motionScheme.defaultSpatialSpec()` (use the token) |
+| Calm spatial | `MaterialTheme.motionScheme.defaultSpatialSpec` (use the token) |
 | Critical (no overshoot) | `spring(stiffness = Spring.StiffnessHigh, dampingRatio = 1f)` |
 
 ### Shape Morphing (M3 Expressive 1.3+)
@@ -113,7 +113,7 @@ fun ExpressiveHero() {
 val morph = remember { Morph(MaterialShapes.Circle, MaterialShapes.Cookie4Sided) }
 val progress by animateFloatAsState(
     targetValue = if (active) 1f else 0f,
-    animationSpec = MaterialTheme.motionScheme.slowSpatialSpec(),
+    animationSpec = MaterialTheme.motionScheme.slowSpatialSpec,
     label = "morph"
 )
 Box(
@@ -121,7 +121,7 @@ Box(
         .size(96.dp)
         .clip(GenericShape { size, _ ->
             addPath(
-                morph.toPath(progress).asAndroidPath().asComposePath()
+                morph.toPath(progress).asAndroidPath.asComposePath
             )
         })
         .background(MaterialTheme.colorScheme.primary)
@@ -145,10 +145,10 @@ AGSL is Android's shader language. Similar to GLSL with simplifications (`half4`
 
 ```kotlin
 @Composable
-fun ShaderEffect(content: @Composable () -> Unit) {
+fun ShaderEffect(content: @Composable  -> Unit) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
         // Android 12 and below: skip the shader, render content as-is.
-        content()
+        content
         return
     }
     val shader = remember { RuntimeShader(AGSL_SOURCE) }
@@ -162,19 +162,19 @@ fun ShaderEffect(content: @Composable () -> Unit) {
     Box(
         modifier = Modifier
             .onSizeChanged {
-                shader.setFloatUniform("resolution", it.width.toFloat(), it.height.toFloat())
+                shader.setFloatUniform("resolution", it.width.toFloat, it.height.toFloat)
             }
             .graphicsLayer {
                 shader.setFloatUniform("time", time)
                 renderEffect = RenderEffect
                     .createRuntimeShaderEffect(shader, "image")
-                    .asComposeRenderEffect()
+                    .asComposeRenderEffect
             }
-    ) { content() }
+    ) { content }
 }
 ```
 
-> **Always gate on `Build.VERSION.SDK_INT >= 33`.** Pre-Android 13 fallback: render the content unmodified, or use `Modifier.blur()` / a static gradient overlay.
+> **Always gate on `Build.VERSION.SDK_INT >= 33`.** Pre-Android 13 fallback: render the content unmodified, or use `Modifier.blur` / a static gradient overlay.
 
 ### Recipe: Touch Ripple
 
@@ -202,8 +202,8 @@ Compose binding (state-driven `time`, animated via `LaunchedEffect`):
 
 ```kotlin
 @Composable
-fun RippleSurface(content: @Composable BoxScope.() -> Unit) {
-    if (Build.VERSION.SDK_INT < 33) { Box { content() }; return }
+fun RippleSurface(content: @Composable BoxScope. -> Unit) {
+    if (Build.VERSION.SDK_INT < 33) { Box { content }; return }
     val shader = remember { RuntimeShader(RIPPLE_AGSL) }
     var origin by remember { mutableStateOf(Offset.Zero) }
     var startMs by remember { mutableStateOf<Long?>(null) }
@@ -219,12 +219,12 @@ fun RippleSurface(content: @Composable BoxScope.() -> Unit) {
     Box(
         modifier = Modifier
             .onSizeChanged {
-                shader.setFloatUniform("resolution", it.width.toFloat(), it.height.toFloat())
+                shader.setFloatUniform("resolution", it.width.toFloat, it.height.toFloat)
             }
             .pointerInput(Unit) {
                 detectTapGestures { tap ->
                     origin = tap
-                    startMs = System.currentTimeMillis()
+                    startMs = System.currentTimeMillis
                 }
             }
             .graphicsLayer {
@@ -232,7 +232,7 @@ fun RippleSurface(content: @Composable BoxScope.() -> Unit) {
                 shader.setFloatUniform("time", time)
                 renderEffect = RenderEffect
                     .createRuntimeShaderEffect(shader, "image")
-                    .asComposeRenderEffect()
+                    .asComposeRenderEffect
             },
         content = content
     )
@@ -302,7 +302,7 @@ Pair with `Modifier.blur(20.dp, BlurredEdgeTreatment.Unbounded)` upstream for th
 Canvas(modifier = Modifier.size(200.dp)) {
     // 'this' is DrawScope - size, drawCircle, drawPath, drawRect...
     drawCircle(Color.Blue, radius = size.minDimension / 2)
-    drawPath(myPath, color = Color.White, style = Stroke(width = 4.dp.toPx()))
+    drawPath(myPath, color = Color.White, style = Stroke(width = 4.dp.toPx))
 }
 ```
 
@@ -320,25 +320,25 @@ Canvas(modifier = Modifier.size(200.dp)) {
 
 ```kotlin
 @Composable
-fun AnimatedWave() {
+fun AnimatedWave {
     val infinite = rememberInfiniteTransition(label = "wave")
     val phase by infinite.animateFloat(
         initialValue = 0f,
-        targetValue = 2 * PI.toFloat(),
+        targetValue = 2 * PI.toFloat,
         animationSpec = infiniteRepeatable(
             animation = tween(3000, easing = LinearEasing)
         ),
         label = "phase"
     )
-    Canvas(modifier = Modifier.fillMaxWidth().height(80.dp)) {
-        val path = Path()
+    Canvas(modifier = Modifier.fillMaxWidth.height(80.dp)) {
+        val path = Path
         var x = 0
-        while (x <= size.width.toInt()) {
+        while (x <= size.width.toInt) {
             val y = size.height / 2 + sin(x * 0.05f + phase) * 20f
-            if (x == 0) path.moveTo(x.toFloat(), y) else path.lineTo(x.toFloat(), y)
+            if (x == 0) path.moveTo(x.toFloat, y) else path.lineTo(x.toFloat, y)
             x += 2
         }
-        drawPath(path, color = Color.Blue, style = Stroke(width = 2.dp.toPx()))
+        drawPath(path, color = Color.Blue, style = Stroke(width = 2.dp.toPx))
     }
 }
 ```
@@ -349,15 +349,15 @@ fun AnimatedWave() {
 data class Particle(var x: Float, var y: Float, var vx: Float, var vy: Float, var life: Float)
 
 @Composable
-fun ParticleField() {
+fun ParticleField {
     val particles = remember {
-        mutableStateListOf<Particle>().apply {
+        mutableStateListOf<Particle>.apply {
             repeat(50) {
                 add(Particle(
-                    x = Random.nextFloat() * 1000f,
-                    y = Random.nextFloat() * 1000f,
-                    vx = (Random.nextFloat() - 0.5f) * 4f,
-                    vy = (Random.nextFloat() - 0.5f) * 4f,
+                    x = Random.nextFloat * 1000f,
+                    y = Random.nextFloat * 1000f,
+                    vx = (Random.nextFloat - 0.5f) * 4f,
+                    vy = (Random.nextFloat - 0.5f) * 4f,
                     life = 1f
                 ))
             }
@@ -371,18 +371,18 @@ fun ParticleField() {
                 p.y += p.vy
                 p.life -= 0.01f
                 if (p.life <= 0f) {
-                    p.x = Random.nextFloat() * 1000f
-                    p.y = Random.nextFloat() * 1000f
+                    p.x = Random.nextFloat * 1000f
+                    p.y = Random.nextFloat * 1000f
                     p.life = 1f
                 }
             }
         }
     }
-    Canvas(modifier = Modifier.fillMaxSize()) {
+    Canvas(modifier = Modifier.fillMaxSize) {
         particles.forEach { p ->
             drawCircle(
                 color = Color.White.copy(alpha = p.life),
-                radius = 2.dp.toPx(),
+                radius = 2.dp.toPx,
                 center = Offset(p.x, p.y)
             )
         }
@@ -409,16 +409,16 @@ Quick mention: noise-driven particle motion. See `references/canvas-generative.m
 
 ```kotlin
 // BAD - every interaction overshoots, UI feels like a bouncy castle
-MaterialTheme(motionScheme = MotionScheme.expressive()) {
-    AppRoot()
+MaterialTheme(motionScheme = MotionScheme.expressive) {
+    AppRoot
 }
 
 // GOOD - Standard for chrome, scope Expressive to hero moments
-MaterialTheme(motionScheme = MotionScheme.standard()) {
+MaterialTheme(motionScheme = MotionScheme.standard) {
     NavigationScaffold {
         // Hero detail screen overrides locally
-        MaterialTheme(motionScheme = MotionScheme.expressive()) {
-            HeroDetail()
+        MaterialTheme(motionScheme = MotionScheme.expressive) {
+            HeroDetail
         }
     }
 }
@@ -432,9 +432,9 @@ val shader = remember { RuntimeShader(AGSL_SOURCE) }
 
 // GOOD - gate on SDK level, provide fallback
 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-    ShaderEffect { content() }
+    ShaderEffect { content }
 } else {
-    Box(modifier = Modifier.background(fallbackGradient)) { content() }
+    Box(modifier = Modifier.background(fallbackGradient)) { content }
 }
 ```
 
@@ -442,13 +442,13 @@ if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 
 ```kotlin
 // BAD - any state change in the parent triggers a recompose of the Canvas
-Canvas(modifier = Modifier.fillMaxSize()) {
+Canvas(modifier = Modifier.fillMaxSize) {
     drawCircle(color = if (viewModel.isActive) Color.Red else Color.Blue, radius = 50f)
 }
 
 // GOOD - hoist the reads, derive a stable value
 val color by remember { derivedStateOf { if (viewModel.isActive) Color.Red else Color.Blue } }
-Canvas(modifier = Modifier.fillMaxSize()) {
+Canvas(modifier = Modifier.fillMaxSize) {
     drawCircle(color = color, radius = 50f)
 }
 ```
@@ -470,16 +470,16 @@ Canvas(modifier = Modifier.fillMaxSize()) {
 
 ```kotlin
 // BAD - new Path every frame, GC stutter
-Canvas(modifier = Modifier.fillMaxSize()) {
-    val path = Path()
+Canvas(modifier = Modifier.fillMaxSize) {
+    val path = Path
     points.forEach { path.lineTo(it.x, it.y) }
     drawPath(path, color = Color.Black)
 }
 
 // GOOD - reuse a remembered Path, rewind each frame
-val path = remember { Path() }
-Canvas(modifier = Modifier.fillMaxSize()) {
-    path.rewind()
+val path = remember { Path }
+Canvas(modifier = Modifier.fillMaxSize) {
+    path.rewind
     points.forEach { path.lineTo(it.x, it.y) }
     drawPath(path, color = Color.Black)
 }

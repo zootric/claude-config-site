@@ -146,7 +146,7 @@ Write a test that catches this specific failure:
 
 ```typescript
 // The bug: task titles with special characters broke the search
-it('finds tasks with special characters in title', async () => {
+it('finds tasks with special characters in title', async  => {
   await createTask({ title: 'Fix "quotes" & <brackets>' });
   const results = await searchTasks('quotes');
   expect(results).toHaveLength(1);

@@ -145,7 +145,7 @@ grep -rn "catch\s*(" --include="*.ts" --exclude-dir=node_modules . 2>/dev/null |
 
 ## Phase 3B — Extended Vulnerability Sweep
 
-Infrastructure-level items (least-privilege database roles, HSTS, `sslmode=require`, Vercel Firewall/WAF, DDoS) are mapped in `/production-readiness` (Tier A security, Tier C).
+Infrastructure-level items (least-privilege database roles, HSTS, `sslmode=require`, your host's WAF, DDoS) are mapped in `/production-readiness` (Tier A security, Tier C).
 
 Run every check. Skip only with a stated reason (e.g. "no file uploads in this app").
 
@@ -216,10 +216,10 @@ grep -rn "Access-Control-Allow-Origin\|cors" --include="*.ts" --exclude-dir=node
 ### Rate Limits
 - [ ] Login, signup, password reset, OTP endpoints rate-limited (per IP + per account)
 - [ ] Expensive endpoints (AI calls, email sends, exports) rate-limited
-- [ ] Recommend Upstash Ratelimit / Vercel WAF where nothing exists
+- [ ] Recommend Upstash Ratelimit / your host's WAF where nothing exists
 
 ### Exposed Test & Staging Environments
-- [ ] Staging/preview URLs behind auth (Vercel Deployment Protection) or noindexed at minimum
+- [ ] Staging/preview URLs behind auth (your host's deployment protection) or noindexed at minimum
 - [ ] No debug/test endpoints (`/api/test`, `/api/debug`, `/api/seed`) reachable in production
 - [ ] Feature-flagged unreleased pages actually blocked server-side, not just hidden
 
