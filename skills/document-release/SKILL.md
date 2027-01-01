@@ -303,7 +303,7 @@ Reply to this email or contact you@example.com.
 
 ```
 
-Send via google-workspace-agent from `you@example.com`.
+Send via google-workspace-agent from `user2@example.com`.
 
 ---
 

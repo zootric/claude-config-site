@@ -122,7 +122,7 @@ Success: [✅ Yes / ❌ No — what went wrong]
 
 ## Edge Cases
 
-**Page changes unexpectedly mid-automation:** Stop. Read the current page state. Report to the owner. Ask how to proceed.
+**Page changes unexpectedly mid-automation:** Stop. Read the current page state. Report to the-owner. Ask how to proceed.
 
 **CAPTCHA encountered:** Stop. Ask the owner to complete the CAPTCHA manually. Resume when they confirm.
 

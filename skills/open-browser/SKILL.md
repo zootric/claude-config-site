@@ -4,7 +4,7 @@ version: 1.0.0
 description: |
   Open and control a browser session using Claude in Chrome MCP. Provides
   navigation, screenshots, DOM inspection, form interaction, and console log
-  reading. The browser entrypoint for all web automation in your team.
+  reading. The browser entrypoint for all web automation in your-team.
   Use when asked to "open browser", "browse to", "take a screenshot", "check the site visually".
   Also documents all available browser MCP tools for reference.
 triggers:

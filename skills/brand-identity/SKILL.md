@@ -125,7 +125,7 @@ Loud       ○ ○ ○ ● ○    Subtle
 
 ## The living brand file: base, volume, question, library (always)
 
-Every brand built or audited here ends as one short file an AI and a person can both use (after Ramp and Paul Jun; full study: docs/growth/2026-12-30-ramp-breakdown.md in the your team repo):
+Every brand built or audited here ends as one short file an AI and a person can both use (after Ramp and Paul Jun; full study: docs/ in your team repo):
 1. **Base, never changes:** one typeface, one colour, one layout habit (plus the mark and the voice). Find it by laying the last ten pieces side by side; if nothing repeats, choose.
 2. **Volume, 1 to 5:** list everything the brand makes, give each a loudness, and write what may change at that level (pictures, scale, crop, motion, humour). The base holds at every level. Sub-products may have their own character, signed by the parent.
 3. **Question:** the one plain question the customer asks right before they need the brand, taken from real customer words, with the answer beside it. Without customer words, mark it as a working choice.
@@ -246,7 +246,7 @@ Propose 3 directions. For each:
 **Direction 3 — [Name]:**
 > More experimental / distinctive option
 
-Present all 3 to the owner. Ask which direction to develop.
+Present all 3 to the-owner. Ask which direction to develop.
 
 ### 3d — Visual Language Rules
 

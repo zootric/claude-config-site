@@ -33,7 +33,7 @@ allowed-tools:
 # /launch-checklist — Pre-Launch Gate
 
 Every public launch runs this list. Each item: **PASS / FAIL / WAIVED (reason)**.
-FAIL blocks launch. Waivers need the owner explicit sign-off, recorded in the report.
+FAIL blocks launch. Waivers need the owner's explicit sign-off, recorded in the report.
 
 Deep audits are delegated — this skill is the gate, not a duplicate:
 - SEO depth → `/seo-audit` · Security depth → `/security-audit`
@@ -206,7 +206,7 @@ Module 8. A FAIL here never blocks the launch, it delays the announcement.
 ## Quality Gates
 - [ ] Every item marked PASS, FAIL, or WAIVED — no blanks
 - [ ] No FAIL remaining at launch
-- [ ] Waivers have the owner explicit approval recorded
+- [ ] Waivers have the owner's explicit approval recorded
 - [ ] Deep audits run (or scheduled) where quick checks flagged problems
 
 *(Adapted in part from coreyhaines31/marketingskills, MIT.)*

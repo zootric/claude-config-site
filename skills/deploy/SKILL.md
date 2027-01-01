@@ -5,7 +5,7 @@ description: |
   Complete Vercel deployment workflow. Runs pre-deploy checks, executes the
   deploy, walks through the mandatory post-deploy checklist (framework preset,
   root directory, deployment protection, domain aliases), and surfaces the
-  right URL to the owner. Prevents the #1 silent Vercel failure: framework preset null.
+  right URL to the-owner. Prevents the #1 silent Vercel failure: framework preset null.
   Triggers: "deploy", "push to production", "deploy to Vercel", "go live",
   "ship it", "release", "vercel deploy"
 triggers:
@@ -70,7 +70,7 @@ npx tsc --noEmit
 echo "TypeScript exit code: $?"
 ```
 
-⛔ If TypeScript errors → STOP. No `any` workarounds without the owner explicit approval.
+⛔ If TypeScript errors → STOP. No `any` workarounds without the owner's explicit approval.
 
 ### 1c — Environment variable audit
 
@@ -188,15 +188,15 @@ Bare <project>.vercel.app NEVER works, even if dashboard shows
 "Valid Configuration".
 
 WORKING URL FORMATS:
-  ✅ <project>-your team.vercel.app          (production alias)
-  ✅ <project>-git-main-your team.vercel.app (branch alias)
+  ✅ <project>-your-team.vercel.app          (production alias)
+  ✅ <project>-git-main-your-team.vercel.app (branch alias)
   ✅ <subdomain>.<custom-domain>.com        (custom domain)
 
 BROKEN:
   ❌ <project>.vercel.app                  (bare team alias)
 
 Recommendation: Add a custom domain if a clean URL is required.
-For internal previews: use the -your team.vercel.app alias.
+For internal previews: use the -your-team.vercel.app alias.
 ```
 
 ### ✅ Task 5 — Production Redeploy After Settings Change
@@ -229,7 +229,7 @@ When "URL returns 404" after deploy — ALWAYS check in this order:
    ↓ If correct, continue
 
 3. Using correct URL format?
-   → If bare *.vercel.app → Use -your team.vercel.app alias
+   → If bare *.vercel.app → Use -your-team.vercel.app alias
    ↓ If correct format, continue
 
 4. Deployment protection disabled (for public URLs)?
@@ -313,7 +313,7 @@ POST-DEPLOY STATUS
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ⚠️ MANUAL TASKS FOR the owner
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-[List any items from checklist that need the owner action in dashboard]
+[List any items from checklist that need the owner's action in dashboard]
 OR "None — all verified ✅"
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -328,7 +328,7 @@ OR "None — all verified ✅"
 - [ ] All env vars present in Vercel project settings
 - [ ] No API keys in `NEXT_PUBLIC_` vars
 - [ ] Post-deploy checklist surfaced to the owner (all 5 items)
-- [ ] URL shared uses correct format (not bare *.vercel.app on your team team)
+- [ ] URL shared uses correct format (not bare *.vercel.app on your team)
 - [ ] Framework preset confirmed NOT null before sharing any URL
 
 ---

@@ -94,7 +94,7 @@ Status:    [In Progress / Blocked / Review Ready / Complete]
 - [File: what's been changed]
 
 ## Blockers
-[Any blockers or things that need the owner input]
+[Any blockers or things that need the owner's input]
 - [Blocker] → [What's needed to unblock]
 
 ## Next Steps (when resuming)

@@ -80,7 +80,7 @@ find . -name "*Debug*" -o -name "*Mock*" -o -name "*Stub*" 2>/dev/null | \
   grep -v "Tests\|Test\|Pods\|node_modules" | head -10
 ```
 
-Show the inventory to the owner. Ask: "Shall I proceed with removing these items?"
+Show the inventory to the-owner. Ask: "Shall I proceed with removing these items?"
 
 ---
 

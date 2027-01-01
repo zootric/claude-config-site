@@ -93,7 +93,7 @@ Document this BEFORE reviewing details. First impressions are data.
 
 Imagine removing each of these eight in turn: tags on the photo, motion, scale, cut-out, side panel, type, palette,
 space. Where nothing would be lost, that decision has not been made yet: report it as a finding with the fix. Table with
-each one's job: your team repo `docs/sops/creative/avoid-generic-ai-design.md`, "The take-away test".
+each one's job: your team repo `docs/`, "The take-away test".
 
 ## Phase 2 — Brand Alignment
 

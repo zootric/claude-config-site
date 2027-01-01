@@ -14,8 +14,8 @@ description: |
 # Dashboards and AI product UI
 
 Learned 2026-12-13 from @griffinwooldridge1's BoardUI reel (shared by the owner), with BoardUI studied directly. The full
-your team SOP, including upgrade ideas for our own admin and portals, is in the your team repo:
-`docs/sops/creative/dashboards-and-ai-product-ui.md`. Read it when the project is your team own.
+your team SOP, including upgrade ideas for our own admin and portals, is in your team repo:
+`docs/`. Read it when the project is your team's own.
 
 Load alongside: the `dataviz` skill before any chart, `/design-resources` for the library pick, `desktop-principles`
 for dense desktop screens, `mobile-principles` for phones, `/design-system` for the tokens. The global UX laws, the 10
@@ -27,8 +27,8 @@ UI states and the never by default list apply to every screen.
 2. First row answers it: 3 to 6 stat tiles. Below: main trend chart, then breakdown, then the records table.
 3. Facts about one record go on its own page as a card, not a new list screen.
 4. your team admin and portals: full width, no subtitle or helper line under titles (keep warnings only), no arrow cue on
-   links (`.zt-action`), layout classes from apps/website/CLAUDE.md Layout Contract (`.zt-kpis`, `.zt-strip`,
-   `.zt-stack`, `PageHeader`).
+   links (`.app-action`), layout classes from your-app Layout Contract (`.app-kpis`, `.app-strip`,
+   `.app-stack`, `PageHeader`).
 
 ## 2. Stat tiles
 
@@ -54,7 +54,7 @@ final value under reduced motion. No description line.
 Every chart: in place readout on hover and drag, same values by touch and keyboard, a one sentence screen reader
 summary, other series dim on hover, legend beside it, chart shaped skeleton, its own empty state with the action that
 fills it. One period control per screen drives every tile and chart. Palette through the dataviz validator; in your team
-surfaces Perfect Blue is data and Chilli Red only the one point that needs attention.
+surfaces the secondary colour is data and the primary colour only the one point that needs attention.
 
 ## 4. Tables
 
@@ -98,10 +98,10 @@ generative UI Weather and Places cards; 3,000+ icons): USD 179 / 249 lifetime / 
 
 - Client dashboard or AI product on Next.js plus Tailwind v4 without a design system: the free tier is a fair base;
   restyle every token to the client brand first.
-- your team admin and portals: do not add it (second system); build the patterns in portal-soft.css, `zt-*` and
+- your team admin and portals: do not add it (second system); build the patterns in portal.css, `zt-*` and
   `components/dashboard`.
-- MCP and skill: never global; only inside a client project that uses it, after reading its code, with the owner OK.
-  Pro is the owner decision.
+- MCP and skill: never global; only inside a client project that uses it, after reading its code, with the owner's OK.
+  Pro is the owner's decision.
 - Drop its defaults: lime, purple and pink chart palette; iridescent glow composer loader; rounded-3xl and pills on
   square brands; subtitles under titles; arrow links.
 

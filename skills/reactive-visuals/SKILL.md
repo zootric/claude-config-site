@@ -108,7 +108,7 @@ effects"); this is heavy, so it is the whole idea of a page, not a garnish. Not 
 
 Same scene, deterministic: compute band envelopes and onsets per video frame from the track first (OfflineAudioContext
 or ffmpeg plus a small script), store them as JSON, then render frame by frame with a fixed time step and a fixed
-seed, captured with puppeteer and encoded H.264 (the logo3d capture route in design-resources). the owner records any
+seed, captured with puppeteer and encoded H.264 (the logo3d capture route in design-resources). The owner records any
 voice; the sound and the mix stay with sound-agent and the /sound-design skill. Logos stay exact: the particle look is
 an effect over the official file, never a redraw.
 

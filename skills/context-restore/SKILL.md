@@ -134,6 +134,6 @@ If something significant changed since the checkpoint (new commits, branch switc
 
 **Checkpoint references files that have moved:** Note which files have changed. Don't fail — just flag.
 
-**Very old checkpoint (>7 days):** Warn the owner. Much may have changed. Recommend running `/context-save` again after reviewing the current state.
+**Very old checkpoint (>7 days):** Warn the-owner. Much may have changed. Recommend running `/context-save` again after reviewing the current state.
 
 *(Adapted in part from thedotmack/claude-mem, Apache 2.0.)*

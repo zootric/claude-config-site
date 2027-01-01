@@ -138,7 +138,7 @@ day, because of that, because of that, until finally, and ever since then. "Unti
 
 ## Telling a problem without a face (from reel Dd_t1ZhNAoR, @eadesignofficial, 2026-12-28)
 
-the owner reference for how a faceless video tells a problem and its answer. Learn the way, never copy the scenes.
+the owner's reference for how a faceless video tells a problem and its answer. Learn the way, never copy the scenes.
 
 1. **Act the problem out.** After one line of setup the narration stops for a few seconds and the picture plays the problem as it happens (there, 11 seconds of a client chat going cold). Then the voice comes back.
 2. **Give the obstacle a body.** A dull thing (a contract) turns into a creature. People remember what they saw.
@@ -158,6 +158,6 @@ state it as a fact. What research supports: people carried into a story argue wi
 
 The story line comes first. Then the craft: `/content-strategy`, `/brand-film`, `/motion-design-videos`,
 `/landing-page-design`, `/brand-identity`, `/proposal-writer`, `/slides`, `/cold-email`, `/offers-and-psychology`.
-Pictures still pass the frame check (brand-film/PROMPT-MOTION.md section 4). In the your team repo the same method is
-`docs/sops/creative/storytelling.md` (every selling agent reads it) and `apps/website/lib/ai/story.ts` (inside the
+Pictures still pass the frame check (brand-film/PROMPT-MOTION.md section 4). In your team repo the same method is
+`docs/` (every selling agent reads it) and `your-app` (inside the
 admin's AI writers). Change the method in all three together.

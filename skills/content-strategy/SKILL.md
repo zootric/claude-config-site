@@ -145,7 +145,7 @@ other 90% isn't delivering value first.
 
 ### B2B: post like a platform, not a portfolio
 
-For B2B brands (your team and clients) the feed shows the whole business, not only finished work (after Ramp, 2026-12-20): Teach (answers to buyer questions), Proof (real projects), How it works (the product or service shown working), Signals (a newsroom built on the brand's own real data: reports, one big number with one meaning; never invented figures, never the brand's own reach), People (team, talent, founder view, hiring), Moments (launches with their own character, offers). Sales runs as one clear action at the end of every post. your team version: docs/growth/2026-12-platform-content-plan.md in the your team repo. your team itself never shares its own business data (no lead, request, client or revenue counts, no data reports; the owner 2026-12-20): its Signals use named public sources or questions only. For a client, own data only when the client explicitly agrees.
+For B2B brands (your team and clients) the feed shows the whole business, not only finished work (after Ramp, 2026-12-20): Teach (answers to buyer questions), Proof (real projects), How it works (the product or service shown working), Signals (a newsroom built on the brand's own real data: reports, one big number with one meaning; never invented figures, never the brand's own reach), People (team, talent, founder view, hiring), Moments (launches with their own character, offers). Sales runs as one clear action at the end of every post. your team's version: docs/ in your team repo. your team itself never shares its own business data (no lead, request, client or revenue counts, no data reports; the owner 2026-12-20): its Signals use named public sources or questions only. For a client, own data only when the client explicitly agrees.
 
 ---
 
@@ -156,7 +156,7 @@ For B2B brands (your team and clients) the feed shows the whole business, not on
 3. Plan a week, not a post: teaser, live moment, clips, replies within days, recap.
 4. Lead with the question the customer is already asking, not the service name.
 5. Write down what success means first. Views are not sales.
-No budget is needed for the idea; never promise Ramp's reach. Full study: docs/growth/2026-12-30-ramp-breakdown.md in the your team repo.
+No budget is needed for the idea; never promise Ramp's reach. Full study: docs/ in your team repo.
 
 ## Phase 3B: Searchable, shareable, scored
 
@@ -282,7 +282,7 @@ The hot take:          "[Popular belief]. Unpopular opinion: it's wrong."
 Hook families to rotate (fill each with a specific fact, number or story):
 curiosity ("I was wrong about [belief]"), story ("Last week, [unexpected
 thing] happened"), value ("How to [outcome] without [pain]"), contrarian
-("[Common advice] cost us [result]"; only with a real result, never your team
+("[Common advice] cost us [result]"; only with a real result, never your team's
 own business metrics).
 
 **No AI tells** (readers scroll past generated-sounding posts): no "it's not
@@ -341,7 +341,7 @@ AI produces draft → the owner reviews → the owner approves → Schedule
 
 If the owner doesn't have time for daily review:
 Batch review weekly. AI drafts 7 days of content in one session.
-the owner reviews in 20 minutes. Schedules in advance.
+The owner reviews in 20 minutes. Schedules in advance.
 
 ### 6d — Repurposing matrix
 

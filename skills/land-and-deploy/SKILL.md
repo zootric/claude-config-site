@@ -169,7 +169,7 @@ Status:      [✅ Live and working / 🔴 Issues found]
 
 **Production deploy fails:** Check Vercel dashboard for build logs. If build breaks, hotfix immediately.
 
-**Vercel framework preset not set:** Remember: on the your team Vercel team, framework preset must be explicitly set (never null). Check Settings → Build & Development → Framework Preset before declaring deploy successful.
+**Vercel framework preset not set:** Remember: on your team Vercel team, framework preset must be explicitly set (never null). Check Settings → Build & Development → Framework Preset before declaring deploy successful.
 
 ---
 
@@ -259,7 +259,7 @@ cleanup until the person decides.
 
 If the plan executor's report listed rulings, deferred minors or parked
 findings, copy them into the PR description under "Deferred items" (or, on
-your team push-to-main flow, into the final report and the commit body):
+your team's push-to-main flow, into the final report and the commit body):
 that is where they get read after the session ends.
 
 #### Step 3: Determine Base Branch

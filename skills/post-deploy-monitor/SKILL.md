@@ -132,7 +132,7 @@ Verdict: [Production stable / Issues require action]
 
 ## Edge Cases
 
-**Issue found immediately (deploy broken):** Stop monitoring. Report to the owner. Recommend rollback: git revert HEAD then git push.
+**Issue found immediately (deploy broken):** Stop monitoring. Report to the-owner. Recommend rollback: git revert HEAD then git push.
 
 **Flaky issue (appears then disappears):** Note as intermittent. Continue monitoring. Report frequency.
 

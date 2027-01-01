@@ -4,7 +4,7 @@ version: 1.1.0
 description: |
   Create or update a project design system. Produces a DESIGN.md file documenting
   colours, typography, spacing, component patterns, and design principles.
-  Uses brand.json if present, or interviews the owner. Has a taste profile — opinionated
+  Uses brand.json if present, or interviews the-owner. Has a taste profile — opinionated
   about what good design looks like. Can generate visual mockups via Canva MCP.
   Triggers: "design system", "create design system", "document the design", "design tokens"
 triggers:
@@ -171,7 +171,7 @@ Write tokens in three layers so a theme or dark mode is a swap, not a rewrite:
 
 ```css
 /* Primitive: raw values, change rarely */
---red-500: #FF3300;
+--red-500: #CC3322;
 /* Semantic: meaning, swapped per theme */
 --color-primary: var(--red-500);
 --color-on-primary: #FFFFFF;

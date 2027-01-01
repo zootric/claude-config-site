@@ -54,15 +54,15 @@ UI sounds. Whenever a task has sound in it, load this skill and give the sound t
 - Never UI pops, dings or notification sounds on a real-product film. Pitched tonal notes in the music's key are
   fine (1b, rule 9); a phone-style ding is not.
 
-## 1b. Rules for 3D motion films (learned from the owner references, 2026-12-06)
+## 1b. Rules for 3D motion films (learned from the owner's references, 2026-12-06)
 
 the owner is not an editor, so instead of finished edits he shared 9 reference reels of proper 3D motion films (not
 motion graphics): a keyboard ball with hand-recorded foley, a plug and lamp, a wooden radio, BOUNC (ball and stones),
 Loewe apple to soap, AirPods Max, a Work Louder keyboard with a 4-stem sound breakdown, a Game Boy, a wooden chair.
 Measured with ffmpeg ebur128, librosa and `earshot timeline` / `earshot profile`; nothing here was listened to.
 The full numbers (median, p10 to p90, per film) are in
-`profiles/the owner-3d-refs-2026-12-06.json`: run `earshot critique film.mp4 --profile <that file>` on every 3D
-mix. Section 0 still holds: on your team product reels and 3D films the owner does the final sound himself unless he
+`profiles/the-owner-3d-refs-2026-12-06.json`: run `earshot critique film.mp4 --profile <that file>` on every 3D
+mix. Section 0 still holds: on your team's product reels and 3D films the owner does the final sound himself unless he
 asks for SFX; these rules guide any version we do make (music-only, an SFX stem on request, client films).
 
 **Sync (picture to sound)**
@@ -155,7 +155,7 @@ BigSoundBank. Mix with ffmpeg (start, volume, trim, fades, SFX ducked under voic
   sound on graph lines, risers into the reveal, one impact on the logo; never every element.
 - **Talking head and normal video:** voice first and clean (noise reduction, EQ, light compression, -16 to -14
   LUFS), music ducked under it, sparing SFX on pattern breaks and on-screen text.
-- **Voice plus kinetic type and picture cards** (the owner reference, reel DhQvZSLSBUb, 22 s, 2026-12-23; measured on
+- **Voice plus kinetic type and picture cards** (the owner's reference, reel DhQvZSLSBUb, 22 s, 2026-12-23; measured on
   a voice and effects split, not listened to). Dense but orderly, because it is a small vocabulary, not many sounds:
   1. **One visual event = one sound, every time.** New background: a sub drop. Plain word: a dry tick. Box or key
      word: a short tone. Run of pictures: a run of notes. Colour sweeping through a word: a rising shimmer. Typing:
@@ -182,7 +182,7 @@ BigSoundBank. Mix with ffmpeg (start, volume, trim, fades, SFX ducked under voic
 - **AI elements and AI clips:** they arrive silent or with poor sound; add foley that matches what is seen
   (material, size, distance), room tone so it does not feel dead, and match one acoustic space across clips.
 - **Screen recordings and UI:** real UI cues on clicks, toasts and scrolls; typing only where it is seen.
-- **Product and 3D films:** the rules in 1b, sound from the motion (2b); for your team own product reels, see the
+- **Product and 3D films:** the rules in 1b, sound from the motion (2b); for your team's own product reels, see the
   silent rule above.
 
 ## 2e. Tonal sound effects: score the edit in the song's key (from reel Dg0DmSZo3Vp, Multiply Sound, 2026-12-14)
@@ -210,7 +210,7 @@ emotion rises and falls, not the song's own roadmap ("the song's build, drop and
    carry a pitch parameter), and pitch-shift a real recording into the 12 keys with `librosa.effects.pitch_shift`
    (keep shifts within plus or minus 6 semitones so the timbre holds; use the next octave otherwise); (b) free tonal
    recordings with commercial licences from Openverse and Pixabay's "tonal" sound effects (read each file's licence);
-   (c) only then a paid pack (section 3 row), and buying is the owner decision.
+   (c) only then a paid pack (section 3 row), and buying is the owner's decision.
 5. **Mix:** tonal layers sit under the song while it plays (about 10 to 14 dB down), carry the section alone where
    the song is too much and silence is not enough, and the transition peaks on the cut, then hands over. Under a
    voice they duck like music (2c). Check by measurement: the song and the tonal stem must share the key's chroma
@@ -226,7 +226,7 @@ emotion rises and falls, not the song's own roadmap ("the song's build, drop and
 | **earshot** `github.com/Leonxlnx/earshot` (MIT, CPU only) | Makes sound effects in code from plain words (922 designs, many learned from public-domain recordings), builds missing sounds from recorded parts, and LISTENS to files with a model to describe them. CLI, Python, MCP server (20 tools), Claude Code plugin and two skills (`earshot`, `real-sound`). | When nothing fits in the library or Openverse; whole sound kits for an app or film; its listening tool to check a mix in words. INSTALLED 2026-12-06 (`~/.local/bin/earshot`, uv tool, CPU only). Reinstall from GitHub, not PyPI (the PyPI name is another project). Commands (checked on v1.0.0; the reels showed 0.3): `earshot rank "<description>" <files>` and `match` pick which of several library or Openverse candidates fits (this is the "ears" the reels mean); `earshot sfx list`, `earshot sfx render <id> -o w.wav` (for example `whoosh_fast/crisp`), `earshot sfx check <file>` (clicks, clipping, truncation, DC, tails); `earshot kit init --preset calm|crisp|minimal|launch -o audio/kit.json` then `earshot kit render audio/kit.json --out audio/kit` (one sound per role: text, key, land, whoosh, snap, hit, tick, pop, with measured sync points; `kit audition` plays all in one WAV); `earshot forge <recipe>` and `build` for designs the bank lacks; `earshot critique film.mp4` and `earshot sheet film.mp4 -o sheet.png` for the check in section 4. |
 | **Real SFX method** (Clipwing/skills `real-sfx`; public repo with no licence, so read the method, do not copy its code) | Finds every moment in a timeline (cue list, screen recording or the picture), places real recorded sounds on the exact frame at the author's level, keeps music and voice, outputs MP4 plus a separate SFX WAV plus a cue report and self-critique. Free `.skill` download at `clipwing.pro/skills/real-sfx`; also reads HyperFrames compositions. It only ships 78 CC0 UI sounds and never generates sound, so it needs a library (ours, then Openverse) for whooshes and hits. | The workflow to follow: cues, plan, mix, critique, levels. |
 | EditAtlas/skills `sound-design` (Apache-2.0) | Same idea, tied to the EditAtlas service. | Reference only. |
-| **Multiply Sound** `multiplysound.com` (@multiply.sound, about 194K on Instagram) | Paid tonal sound effect collections recorded with real players in all 12 keys, labelled Major, Minor or Universal: Vol 1 (696 sounds), Vol 2 (1,345), Vol 3 (1,116, with loopable "Story Loops"), Ambient Cinematic (1,000+), a Starter Pack (144) and a Drones and Textures pack (240); categories story loops, textures and drones, chord progressions, melodies, tonal hits, risers and transitions. Site says royalty free for client, YouTube, social and commercial work. Prices seen 2026-12-14 in INR: Starter Rs. 3,700, Vol 1 Rs. 18,700, Master Bundle Rs. 56,100. Free packs (24 to 72 sounds) are given out by comment keyword and sit behind a Mailchimp email signup. | The method (2e) is ours for free. Buying a pack, or giving an email for the free one, is the owner decision; never sign up for him. |
+| **Multiply Sound** `multiplysound.com` (@multiply.sound, about 194K on Instagram) | Paid tonal sound effect collections recorded with real players in all 12 keys, labelled Major, Minor or Universal: Vol 1 (696 sounds), Vol 2 (1,345), Vol 3 (1,116, with loopable "Story Loops"), Ambient Cinematic (1,000+), a Starter Pack (144) and a Drones and Textures pack (240); categories story loops, textures and drones, chord progressions, melodies, tonal hits, risers and transitions. Site says royalty free for client, YouTube, social and commercial work. Prices seen 2026-12-14 in INR: Starter Rs. 3,700, Vol 1 Rs. 18,700, Master Bundle Rs. 56,100. Free packs (24 to 72 sounds) are given out by comment keyword and sit behind a Mailchimp email signup. | The method (2e) is ours for free. Buying a pack, or giving an email for the free one, is the owner's decision; never sign up for him. |
 | Pixabay sound effects, search "tonal" | About 100 free tonal hits, braams and drones under the Pixabay licence. | Free tonal layers for 2e; check each file. |
 
 Order of use (the same three tools in all four sound reels, 2026-12-06): real recordings first (our library, then Openverse), `earshot rank` to choose between candidates, the Real SFX method to place them on the frame, earshot `sfx` / `kit` / `forge` only for what no recording covers, then the checks in section 4.
@@ -239,8 +239,8 @@ Order of use (the same three tools in all four sound reels, 2026-12-06): real re
   `ffmpeg -af loudnorm=print_format=json` and `volumedetect`.
 - Then `earshot critique final.mp4` (scorecard against 7 professional launch films: loudness, true peak, arc, ending,
   hits on cuts, onset density, spectrum, stereo, realness, with timestamped fixes; for a 3D motion film add
-  `--profile ~/.claude/skills/sound-design/profiles/the owner-3d-refs-2026-12-06.json`
-  so it scores against the owner own references; `earshot profile <films> -o <file>` builds a new one) and `earshot sheet final.mp4 -o sheet.png` (frames,
+  `--profile ~/.claude/skills/sound-design/profiles/the-owner-3d-refs-2026-12-06.json`
+  so it scores against the owner's own references; `earshot profile <films> -o <file>` builds a new one) and `earshot sheet final.mp4 -o sheet.png` (frames,
   spectrogram, events, loudness on one picture) so the mix is read, not guessed. `earshot sfx check` every
   generated take for clicks and clipping before it goes in.
 - Always export: the mixed MP4, the SFX-only WAV stem, the music-only version when there is music, and a cue list
